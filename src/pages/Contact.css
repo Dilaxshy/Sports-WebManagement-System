@@ -1,0 +1,2475 @@
+
+/* ==================================================
+   SPORTIX - CONTACT US PAGE
+   Midnight Navy + Racing Orange
+================================================== */
+
+.sportix-contact {
+  --navy: #0b1d33;
+  --navy-dark: #081a2c;
+  --orange: #f56600;
+  --orange-dark: #c74700;
+  --orange-light: #fff0e4;
+  --white: #ffffff;
+  --background: #f4f7fa;
+  --text: #10192b;
+  --muted: #475569;
+  --border: #dce4ed;
+  --light-blue: #e8eff6;
+
+  --shadow: 0 4px 14px rgba(11, 29, 51, 0.09);
+
+  --u: clamp(0.95px, 0.09765625vw, 1.35px);
+  --content-width: min(89.4%, 1260px);
+
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--background);
+  color: var(--text);
+
+  font-family:
+    'Plus Jakarta Sans',
+    Inter,
+    Arial,
+    sans-serif;
+
+  font-size: 14px;
+  line-height: 1.45;
+
+  overflow-x: clip;
+}
+
+/* ==================================================
+   01. RESET STYLES
+================================================== */
+
+.sportix-contact *,
+.sportix-contact *::before,
+.sportix-contact *::after {
+  box-sizing: border-box;
+}
+
+.sportix-contact h1,
+.sportix-contact h2,
+.sportix-contact h3,
+.sportix-contact p {
+  margin: 0;
+}
+
+.sportix-contact img {
+  display: block;
+  max-width: 100%;
+}
+
+.sportix-contact a {
+  text-decoration: none;
+}
+
+.sportix-contact button,
+.sportix-contact input,
+.sportix-contact textarea,
+.sportix-contact select {
+  font-family: inherit;
+}
+
+.sportix-contact button {
+  cursor: pointer;
+}
+
+.sportix-contact :is(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary
+):focus-visible {
+  outline: 3px solid #2476c6;
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   02. SHARED BUTTONS
+================================================== */
+
+.sportix-contact .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-height: 32px;
+
+  padding: 7px 16px;
+
+  background: linear-gradient(
+    180deg,
+    #c74700,
+    #ad3e00
+  );
+
+  color: var(--white);
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 750;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sportix-contact .btn:hover {
+  background: #ad3e00;
+
+  transform: translateY(-1px);
+}
+
+.sportix-contact .btn svg {
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+}
+
+.sportix-contact .btn.outline {
+  background: transparent;
+
+  color: var(--navy);
+
+  border: 1px solid var(--navy);
+}
+
+/* ==================================================
+   03. HEADER
+   Same colour theme as homepage
+================================================== */
+
+.sportix-contact > header {
+  position: relative;
+
+  top: auto;
+  z-index: 30;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: none;
+  height: auto;
+
+  min-height: calc(40 * var(--u));
+
+  margin: 0;
+
+  padding:
+    calc(5 * var(--u))
+    5.2%;
+
+  gap: calc(16 * var(--u));
+
+  background: #f8fafc;
+  color: var(--navy);
+
+  border-bottom: 1px solid var(--border);
+
+  box-shadow: none;
+}
+
+.sportix-contact > header .logo {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  color: var(--navy);
+
+  font-weight: 900;
+}
+
+.sportix-contact > header .logo img {
+  display: block;
+
+  width: calc(115 * var(--u));
+  height: auto;
+
+  border-radius: 0;
+
+  object-fit: contain;
+
+  filter:
+    hue-rotate(-105deg)
+    saturate(2.4)
+    brightness(1.2);
+
+  mix-blend-mode: multiply;
+}
+
+.sportix-contact > header nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: calc(30 * var(--u));
+}
+
+.sportix-contact > header nav a {
+  position: relative;
+
+  padding: calc(8 * var(--u)) 0;
+
+  color: var(--text);
+
+  border-bottom: 2px solid transparent;
+
+  font-size: max(11px, calc(11 * var(--u)));
+  font-weight: 750;
+
+  white-space: nowrap;
+}
+
+.sportix-contact > header nav a.active,
+.sportix-contact > header nav a:hover {
+  color: var(--orange-dark);
+}
+
+.sportix-contact > header nav a.active {
+  border-bottom-color: var(--orange);
+}
+
+.sportix-contact > header .headright,
+.sportix-contact > header .head-right {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: calc(12 * var(--u));
+}
+
+.sportix-contact > header .headright > span,
+.sportix-contact > header .lang-toggle {
+  color: var(--navy);
+
+  font-size: max(10px, calc(10 * var(--u)));
+
+  white-space: nowrap;
+}
+
+.sportix-contact > header .btn {
+  min-height: calc(27 * var(--u));
+
+  padding:
+    calc(6 * var(--u))
+    calc(16 * var(--u));
+
+  border-radius: 7px;
+
+  font-size: max(11px, calc(10.5 * var(--u)));
+}
+
+.sportix-contact > header .mobile,
+.sportix-contact > header .mobile-menu {
+  display: none;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 6px;
+
+  color: var(--navy);
+  background: var(--white);
+
+  border: 1px solid var(--border);
+
+  border-radius: 8px;
+}
+
+/* ==================================================
+   04. CONTACT PAGE CONTAINER
+================================================== */
+
+.sportix-contact > .ct-page {
+  display: block;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--background);
+  color: var(--text);
+}
+
+.sportix-contact .ct-page :where(section) {
+  margin: 0;
+}
+
+.sportix-contact .ct-container {
+  width: var(--content-width);
+
+  max-width: 1260px;
+
+  margin: 0 auto;
+  padding: 0 0 18px;
+}
+
+/* ==================================================
+   05. HERO SECTION
+   Text left - Curved photograph right
+================================================== */
+
+.sportix-contact .ct-hero {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+
+  min-height: 205px;
+
+  margin: 0;
+  padding: 0;
+
+  background: linear-gradient(
+    110deg,
+    #f4f7fa,
+    #ffffff
+  );
+
+  overflow: hidden;
+}
+
+.sportix-contact .ct-hero-inner {
+  position: relative;
+
+  z-index: 2;
+
+  width: var(--content-width);
+
+  margin: 0 auto;
+
+  padding: 8px 0 28px;
+}
+
+/* BREADCRUMB */
+
+.sportix-contact .ct-breadcrumb {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  margin-bottom: 20px;
+}
+
+.sportix-contact .ct-breadcrumb a {
+  color: var(--navy);
+}
+
+.sportix-contact .ct-breadcrumb a:hover {
+  color: var(--orange-dark);
+}
+
+.sportix-contact .ct-breadcrumb svg {
+  color: var(--muted);
+}
+
+.sportix-contact .ct-breadcrumb span {
+  color: var(--orange-dark);
+
+  font-weight: 700;
+}
+
+/* HERO TEXT */
+
+.sportix-contact .ct-hero-copy {
+  width: 100%;
+  max-width: 51%;
+
+  padding-left: clamp(0px, 2.7vw, 42px);
+}
+
+.sportix-contact .ct-eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 7px;
+
+  color: var(--orange-dark);
+
+  font-size: 13px;
+  font-weight: 850;
+
+  letter-spacing: 0.3px;
+}
+
+.sportix-contact .ct-eyebrow span {
+  display: inline-block;
+
+  width: 25px;
+  height: 2px;
+
+  background: var(--orange);
+}
+
+.sportix-contact .ct-hero h1 {
+  margin: 0 0 8px;
+
+  color: var(--navy);
+
+  font-size: clamp(28px, 2.9vw, 44px);
+
+  font-weight: 900;
+
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.sportix-contact .ct-hero-copy > p {
+  max-width: 545px;
+
+  color: var(--text);
+
+  font-size: clamp(13px, 1vw, 15px);
+
+  line-height: 1.45;
+}
+
+/* ==================================================
+   06. CURVED SPORTS PHOTOGRAPH
+================================================== */
+
+.sportix-contact .ct-hero-image {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  right: 0;
+
+  z-index: 1;
+
+  width: 50%;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  background: linear-gradient(
+    145deg,
+    #ff9a40,
+    #f56600,
+    #c74700
+  );
+
+  clip-path: polygon(
+    14% 0,
+    100% 0,
+    100% 100%,
+    4% 100%,
+    2% 98%,
+    0.7% 94%,
+    0% 88%,
+    0.3% 78%,
+    1.5% 65%,
+    4% 45%,
+    8% 22%
+  );
+
+  overflow: hidden;
+}
+
+/* Existing photograph */
+
+.sportix-contact .ct-hero-image img {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: calc(100% - 11px);
+
+  max-width: none;
+
+  height: calc(100% - 6px);
+
+  object-fit: cover;
+
+  object-position: center 50%;
+
+  border-radius: 0;
+
+  clip-path: polygon(
+    14% 0,
+    100% 0,
+    100% 100%,
+    4% 100%,
+    2% 98%,
+    0.7% 94%,
+    0% 88%,
+    0.3% 78%,
+    1.5% 65%,
+    4% 45%,
+    8% 22%
+  );
+}
+
+/* ==================================================
+   07. CONTACT INFORMATION STRIP
+================================================== */
+
+.sportix-contact .ct-contact-strip {
+  position: relative;
+
+  z-index: 5;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: center;
+
+  width: var(--content-width);
+
+  min-height: 75px;
+
+  margin: -3px auto 15px;
+
+  padding: 12px 9px;
+
+  background: var(--light-blue);
+
+  border: 1px solid #e1e8ef;
+  border-radius: 13px;
+}
+
+/* INDIVIDUAL CONTACT CARD */
+
+.sportix-contact .ct-contact-card {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 17px;
+
+  padding: 3px 22px;
+
+  border-right: 1px solid #c7d4e0;
+}
+
+.sportix-contact .ct-contact-card:last-child {
+  border-right: none;
+}
+
+.sportix-contact .ct-contact-icon {
+  width: 31px;
+  height: 31px;
+
+  flex-shrink: 0;
+
+  color: var(--orange);
+
+  stroke-width: 1.9;
+}
+
+.sportix-contact .ct-contact-card > div {
+  min-width: 0;
+}
+
+.sportix-contact .ct-contact-card h3 {
+  margin: 0 0 3px;
+
+  color: var(--navy);
+
+  font-size: 14px;
+  font-weight: 850;
+
+  line-height: 1.25;
+}
+
+.sportix-contact .ct-contact-card strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 12px;
+  font-weight: 650;
+
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+}
+
+.sportix-contact .ct-contact-card p {
+  margin-top: 3px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* ==================================================
+   08. MAIN CONTACT GRID
+   Form left - Support cards right
+================================================== */
+
+.sportix-contact .ct-main-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.92fr)
+    minmax(0, 1.08fr);
+
+  align-items: stretch;
+
+  gap: 26px;
+
+  margin: 0 0 18px;
+}
+
+/* ==================================================
+   09. SEND US A MESSAGE FORM
+================================================== */
+
+.sportix-contact .ct-form-panel {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 20px 22px;
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+
+  border-radius: 14px;
+
+  box-shadow: var(--shadow);
+
+  scroll-margin-top: 20px;
+}
+
+/* FORM HEADING */
+
+.sportix-contact .ct-form-heading {
+  margin-bottom: 17px;
+}
+
+.sportix-contact .ct-form-heading h2 {
+  margin-bottom: 5px;
+
+  color: var(--navy);
+
+  font-size: 24px;
+  font-weight: 900;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.5px;
+}
+
+.sportix-contact .ct-form-heading p {
+  max-width: 510px;
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+  line-height: 1.45;
+}
+
+/* FORM GRID */
+
+.sportix-contact .ct-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px 18px;
+
+  margin-bottom: 14px;
+}
+
+/* FORM LABELS */
+
+.sportix-contact .ct-form-panel label {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 6px;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--text);
+
+  font-size: 12px;
+
+  font-weight: 750;
+}
+
+.sportix-contact .ct-required {
+  color: #dc2626;
+
+  font-weight: 800;
+}
+
+/* INPUT FIELDS */
+
+.sportix-contact .ct-form-panel input,
+.sportix-contact .ct-form-panel select,
+.sportix-contact .ct-form-panel textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 9px 12px;
+
+  background: #f5f7fa;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  color: var(--text);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.4;
+
+  outline: none;
+  box-shadow: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.sportix-contact .ct-form-panel input,
+.sportix-contact .ct-form-panel select {
+  min-height: 39px;
+}
+
+/* PLACEHOLDER */
+
+.sportix-contact .ct-form-panel input::placeholder,
+.sportix-contact .ct-form-panel textarea::placeholder {
+  color: #64748b;
+
+  opacity: 1;
+}
+
+/* INPUT FOCUS */
+
+.sportix-contact .ct-form-panel input:focus,
+.sportix-contact .ct-form-panel select:focus,
+.sportix-contact .ct-form-panel textarea:focus {
+  background: #ffffff;
+
+  border-color: var(--orange);
+
+  outline: none;
+
+  box-shadow:
+    0 0 0 3px rgba(245, 102, 0, 0.12);
+}
+
+/* SELECT DROPDOWN */
+
+.sportix-contact .ct-select-wrap {
+  position: relative;
+
+  width: 100%;
+}
+
+.sportix-contact .ct-select-wrap select {
+  appearance: none;
+
+  padding-right: 34px;
+
+  cursor: pointer;
+}
+
+.sportix-contact .ct-select-wrap > svg {
+  position: absolute;
+
+  top: 50%;
+  right: 12px;
+
+  transform: translateY(-50%);
+
+  color: var(--orange-dark);
+
+  pointer-events: none;
+}
+
+/* MESSAGE FIELD */
+
+.sportix-contact .ct-message-field {
+  flex: 1;
+
+  margin-bottom: 14px !important;
+}
+
+.sportix-contact .ct-form-panel textarea {
+  min-height: 95px;
+
+  flex: 1;
+
+  resize: vertical;
+}
+
+/* SEND MESSAGE BUTTON */
+
+.sportix-contact .ct-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 42px;
+
+  padding: 10px 16px;
+
+  gap: 10px;
+
+  background: linear-gradient(
+    180deg,
+    #c74700,
+    #ad3e00
+  );
+
+  color: #ffffff;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  font-weight: 800;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sportix-contact .ct-submit:hover {
+  background: #ad3e00;
+
+  box-shadow:
+    0 4px 12px rgba(199, 71, 0, 0.22);
+
+  transform: translateY(-1px);
+}
+
+.sportix-contact .ct-submit:active {
+  transform: translateY(0);
+}
+
+/* SUBMISSION STATUS */
+
+.sportix-contact .ct-success {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 8px;
+
+  margin-top: 12px;
+
+  padding: 10px 12px;
+
+  background: var(--orange-light);
+
+  border: 1px solid #ffd9bf;
+
+  border-radius: 8px;
+
+  color: var(--navy);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sportix-contact .ct-success svg {
+  flex-shrink: 0;
+
+  color: var(--orange-dark);
+}
+
+.sportix-contact .ct-form-note {
+  display: block;
+
+  margin-top: 8px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+
+  text-align: center;
+}
+
+/* ==================================================
+   10. WHY CONTACT US
+================================================== */
+
+.sportix-contact .ct-side {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 12px;
+}
+
+.sportix-contact .ct-side-heading {
+  padding: 0 2px;
+}
+
+.sportix-contact .ct-side-heading h2 {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 4px;
+
+  color: var(--navy);
+
+  font-size: 22px;
+
+  font-weight: 900;
+
+  line-height: 1.25;
+
+  letter-spacing: -0.4px;
+}
+
+.sportix-contact .ct-title-line {
+  display: inline-block;
+
+  width: 30px;
+  height: 2px;
+
+  flex-shrink: 0;
+
+  background: var(--orange);
+}
+
+.sportix-contact .ct-side-heading p {
+  max-width: 650px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+
+  line-height: 1.45;
+}
+
+/* ==================================================
+   11. SUPPORT SERVICE CARDS
+================================================== */
+
+.sportix-contact .ct-help-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px 14px;
+}
+
+/* SUPPORT CARD */
+
+.sportix-contact .ct-help-card {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  min-height: 77px;
+
+  gap: 18px;
+
+  padding: 13px 18px;
+
+  background: linear-gradient(
+    120deg,
+    #ffffff,
+    #f8fafc
+  );
+
+  border: 1px solid #e0e6ee;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 3px 8px rgba(11, 29, 51, 0.07);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sportix-contact .ct-help-card:hover {
+  border-color: #ffc49b;
+
+  box-shadow:
+    0 5px 14px rgba(11, 29, 51, 0.10);
+}
+
+/* SERVICE ICON */
+
+.sportix-contact .ct-help-icon {
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  color: var(--orange);
+
+  stroke-width: 1.9;
+}
+
+.sportix-contact .ct-help-card > div {
+  min-width: 0;
+}
+
+.sportix-contact .ct-help-card h3 {
+  margin: 0 0 3px;
+
+  color: var(--navy);
+
+  font-size: 14px;
+
+  font-weight: 850;
+
+  line-height: 1.25;
+}
+
+.sportix-contact .ct-help-card p {
+  color: var(--muted);
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+/* ==================================================
+   12. LOCATION AND FAQ GRID
+================================================== */
+
+.sportix-contact .ct-info-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 14px;
+
+  flex: 1;
+}
+
+/* SHARED INFORMATION CARD */
+
+.sportix-contact .ct-location-card,
+.sportix-contact .ct-faq-card {
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 12px;
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  box-shadow:
+    0 3px 9px rgba(11, 29, 51, 0.07);
+}
+
+.sportix-contact .ct-location-card h3,
+.sportix-contact .ct-faq-card h3 {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin: 0 0 9px;
+
+  color: var(--navy);
+
+  font-size: 14px;
+
+  font-weight: 850;
+
+  line-height: 1.25;
+}
+
+.sportix-contact .ct-location-card h3 svg,
+.sportix-contact .ct-faq-card h3 svg {
+  color: var(--orange);
+
+  flex-shrink: 0;
+}
+
+/* ==================================================
+   13. OUR LOCATION MAP
+================================================== */
+
+.sportix-contact .ct-location-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sportix-contact .ct-location-address {
+  margin: 0 0 8px 27px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  line-height: 1.4;
+}
+
+.sportix-contact .ct-map {
+  position: relative;
+
+  width: 100%;
+  min-height: 115px;
+
+  flex: 1;
+
+  background: #e8eff6;
+
+  border: 1px solid var(--border);
+
+  border-radius: 9px;
+
+  overflow: hidden;
+}
+
+.sportix-contact .ct-map iframe {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 115px;
+
+  border: 0;
+
+  border-radius: 0;
+}
+
+.sportix-contact .ct-map-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 4px;
+
+  margin-top: 7px;
+
+  color: var(--orange-dark);
+
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.sportix-contact .ct-map-link:hover {
+  text-decoration: underline;
+}
+
+/* ==================================================
+   14. FREQUENTLY ASKED QUESTIONS
+================================================== */
+
+.sportix-contact .ct-faq-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.sportix-contact .ct-faq-item {
+  margin: 0;
+  padding: 0;
+
+  background: #f5f7fa;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  overflow: hidden;
+}
+
+/* FAQ QUESTION */
+
+.sportix-contact .ct-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  min-height: 36px;
+
+  margin: 0;
+
+  padding: 8px 10px;
+
+  color: var(--text);
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  line-height: 1.35;
+
+  list-style: none;
+
+  cursor: pointer;
+}
+
+.sportix-contact
+.ct-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.sportix-contact .ct-faq-item summary svg {
+  width: 15px;
+  height: 15px;
+
+  flex-shrink: 0;
+
+  color: var(--orange-dark);
+
+  transition: transform 0.2s ease;
+}
+
+.sportix-contact .ct-faq-item[open] {
+  border-color: #ffc49b;
+}
+
+.sportix-contact .ct-faq-item[open] summary {
+  color: var(--orange-dark);
+
+  background: #fff0e4;
+}
+
+.sportix-contact
+.ct-faq-item[open] summary svg {
+  transform: rotate(180deg);
+}
+
+/* FAQ ANSWER */
+
+.sportix-contact .ct-faq-item p {
+  padding: 10px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  line-height: 1.55;
+
+  background: #ffffff;
+}
+
+/* ==================================================
+   15. CONTACT CALL TO ACTION
+   Navy background with orange highlights
+================================================== */
+
+.sportix-contact .ct-cta {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 22px;
+
+  width: 100%;
+
+  min-height: 82px;
+
+  margin: 18px 0 0;
+
+  padding: 16px 25px;
+
+  background: linear-gradient(
+    115deg,
+    #081a2c,
+    #0b1d33,
+    #142f4b
+  );
+
+  color: var(--white);
+
+  border-radius: 13px;
+
+  overflow: hidden;
+}
+
+/* Decorative geometric background */
+
+.sportix-contact .ct-cta::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  right: 23%;
+
+  z-index: -1;
+
+  width: 120px;
+
+  background: rgba(245, 102, 0, 0.07);
+
+  transform: skewX(-35deg);
+}
+
+.sportix-contact .ct-cta::after {
+  content: '';
+
+  position: absolute;
+
+  bottom: 0;
+  right: 0;
+
+  z-index: -1;
+
+  width: 220px;
+  height: 75px;
+
+  background: rgba(245, 102, 0, 0.08);
+
+  clip-path: polygon(
+    0 100%,
+    25% 65%,
+    38% 80%,
+    63% 20%,
+    78% 50%,
+    100% 0,
+    100% 100%
+  );
+}
+
+/* LEFT MESSAGE ICON */
+
+.sportix-contact .ct-cta-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 48px;
+
+  padding-right: 22px;
+
+  border-right: 1px solid #ffffff40;
+}
+
+.sportix-contact .ct-cta-icon svg {
+  width: 36px;
+  height: 36px;
+
+  color: #ff984f;
+
+  stroke-width: 1.9;
+}
+
+/* CTA TEXT */
+
+.sportix-contact .ct-cta-copy {
+  min-width: 0;
+}
+
+.sportix-contact .ct-cta h2 {
+  margin-bottom: 5px;
+
+  color: var(--white);
+
+  font-size: clamp(19px, 1.7vw, 24px);
+
+  font-weight: 900;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.5px;
+}
+
+.sportix-contact .ct-cta h2 span {
+  color: #ff984f;
+}
+
+.sportix-contact .ct-cta p {
+  color: #e2e8f0;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+/* CTA BUTTONS */
+
+.sportix-contact .ct-cta-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.sportix-contact .ct-cta-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 37px;
+
+  padding: 9px 16px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* WHITE CONTACT BUTTON */
+
+.sportix-contact .ct-cta-primary {
+  color: var(--navy);
+
+  background: var(--white);
+
+  border: 1px solid var(--white);
+}
+
+.sportix-contact .ct-cta-primary svg {
+  color: var(--orange-dark);
+}
+
+.sportix-contact .ct-cta-primary:hover {
+  background: var(--orange-light);
+
+  transform: translateY(-1px);
+}
+
+/* EXPLORE VENUES BUTTON */
+
+.sportix-contact .ct-cta-outline {
+  color: var(--white);
+
+  background: transparent;
+
+  border: 1px solid var(--white);
+}
+
+.sportix-contact .ct-cta-outline:hover {
+  background: var(--orange-dark);
+
+  border-color: var(--orange-dark);
+
+  transform: translateY(-1px);
+}
+
+/* ==================================================
+   16. FOOTER
+   Same as homepage and about page
+================================================== */
+
+.sportix-contact > footer {
+  display: block;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+
+  padding:
+    calc(12 * var(--u))
+    6.3%
+    calc(9 * var(--u));
+
+  background: var(--navy-dark);
+
+  color: var(--white);
+
+  border-top: 1px solid #718196;
+}
+
+.sportix-contact > footer .footer-top {
+  display: grid;
+
+  grid-template-columns:
+    minmax(180px, 1.8fr)
+    repeat(4, minmax(0, 1fr));
+
+  align-items: start;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  gap: calc(18 * var(--u));
+}
+
+.sportix-contact > footer .footer-brand {
+  min-width: 0;
+}
+
+.sportix-contact > footer .logo {
+  display: inline-flex;
+
+  margin: 0 0 6px;
+}
+
+.sportix-contact > footer .logo img {
+  width: calc(110 * var(--u));
+  height: auto;
+
+  object-fit: contain;
+
+  border-radius: 0;
+
+  filter:
+    grayscale(1)
+    invert(1)
+    brightness(1.8);
+
+  mix-blend-mode: screen;
+}
+
+.sportix-contact > footer h4 {
+  margin: 0 0 5px;
+
+  color: var(--white);
+
+  font-size: max(12px, calc(11 * var(--u)));
+  font-weight: 800;
+}
+
+.sportix-contact > footer p {
+  color: #dce7f1;
+
+  font-size: max(11px, calc(10 * var(--u)));
+
+  line-height: 1.4;
+}
+
+.sportix-contact > footer .footer-col a {
+  display: block;
+
+  width: fit-content;
+
+  margin: 3px 0;
+
+  color: #f1f5f9;
+
+  font-size: max(11px, calc(10 * var(--u)));
+
+  font-weight: 500;
+
+  line-height: 1.3;
+}
+
+.sportix-contact > footer .footer-col a:hover {
+  color: #ffad75;
+}
+
+/* FOOTER SOCIAL LINKS */
+
+.sportix-contact > footer .footer-social {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-top: 8px;
+}
+
+.sportix-contact > footer .footer-social a {
+  display: grid;
+  place-items: center;
+
+  width: 27px;
+  height: 27px;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  border: 1px solid #ffffff35;
+
+  border-radius: 50%;
+
+  font-size: 9px;
+}
+
+/* FOOTER COPYRIGHT */
+
+.sportix-contact > footer .footer-bottom {
+  width: 100%;
+  max-width: none;
+
+  margin: calc(12 * var(--u)) 0 0;
+
+  padding: calc(8 * var(--u)) 0 0;
+
+  border-top: 1px solid #ffffff35;
+
+  text-align: left;
+}
+
+.sportix-contact > footer .footer-bottom small {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+
+  color: #dce7f1;
+
+  font-size: max(10px, calc(9 * var(--u)));
+}
+
+/* ==================================================
+   17. DEMO PORTAL BUTTON
+================================================== */
+
+body:has(.sportix-contact) .demolink {
+  background: #0b1d33;
+
+  color: #ffffff;
+
+  border-color: #0b1d33;
+}
+
+/* ==================================================
+   18. SMALL DESKTOP / LAPTOP
+================================================== */
+
+@media (max-width: 1150px) {
+
+  .sportix-contact > header nav {
+    gap: 18px;
+  }
+
+  .sportix-contact > header .headright,
+  .sportix-contact > header .head-right {
+    gap: 8px;
+  }
+
+  .sportix-contact .ct-hero-copy {
+    padding-left: 20px;
+  }
+
+  .sportix-contact .ct-contact-card {
+    gap: 10px;
+
+    padding: 4px 12px;
+  }
+
+  .sportix-contact .ct-contact-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .sportix-contact .ct-contact-card h3 {
+    font-size: 13px;
+  }
+
+  .sportix-contact .ct-contact-card strong {
+    font-size: 11px;
+  }
+
+  .sportix-contact .ct-contact-card p {
+    font-size: 10px;
+  }
+
+  .sportix-contact .ct-main-grid {
+    gap: 18px;
+  }
+
+  .sportix-contact .ct-form-panel {
+    padding: 18px;
+  }
+
+  .sportix-contact .ct-help-card {
+    padding: 12px;
+
+    gap: 12px;
+  }
+
+  .sportix-contact .ct-help-icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .sportix-contact .ct-help-card h3 {
+    font-size: 13px;
+  }
+
+  .sportix-contact .ct-help-card p {
+    font-size: 11px;
+  }
+
+  .sportix-contact .ct-faq-card h3 {
+    font-size: 12px;
+  }
+
+  .sportix-contact .ct-cta {
+    padding: 15px 18px;
+
+    gap: 15px;
+  }
+
+  .sportix-contact .ct-cta-actions {
+    gap: 8px;
+  }
+
+  .sportix-contact .ct-cta-actions button {
+    padding: 8px 12px;
+
+    font-size: 11px;
+  }
+
+}
+
+/* ==================================================
+   19. TABLET RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 900px) {
+
+  .sportix-contact {
+    --u: 1px;
+    --content-width: 92%;
+  }
+
+  .sportix-contact > header {
+    min-height: 55px;
+
+    padding: 10px 4%;
+  }
+
+  .sportix-contact > header nav {
+    gap: 12px;
+  }
+
+  .sportix-contact > header .lang-toggle,
+  .sportix-contact > header .headright > span {
+    display: none;
+  }
+
+  /* Hero */
+
+  .sportix-contact .ct-hero {
+    min-height: 235px;
+  }
+
+  .sportix-contact .ct-hero-copy {
+    max-width: 53%;
+
+    padding-left: 0;
+  }
+
+  .sportix-contact .ct-hero h1 {
+    font-size: 34px;
+  }
+
+  .sportix-contact .ct-hero-copy > p {
+    font-size: 13px;
+  }
+
+  .sportix-contact .ct-hero-image {
+    width: 47%;
+  }
+
+  /* Contact information */
+
+  .sportix-contact .ct-contact-strip {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 16px 0;
+
+    padding: 15px 10px;
+  }
+
+  .sportix-contact .ct-contact-card {
+    padding: 5px 18px;
+  }
+
+  .sportix-contact .ct-contact-card:nth-child(2) {
+    border-right: none;
+  }
+
+  .sportix-contact .ct-contact-card h3 {
+    font-size: 14px;
+  }
+
+  .sportix-contact .ct-contact-card strong {
+    font-size: 12px;
+  }
+
+  .sportix-contact .ct-contact-card p {
+    font-size: 11px;
+  }
+
+  /* Main layout */
+
+  .sportix-contact .ct-main-grid {
+    grid-template-columns: 1fr;
+
+    gap: 22px;
+  }
+
+  .sportix-contact .ct-form-panel {
+    padding: 22px;
+  }
+
+  .sportix-contact .ct-form-panel textarea {
+    min-height: 120px;
+  }
+
+  .sportix-contact .ct-side {
+    gap: 14px;
+  }
+
+  .sportix-contact .ct-help-card {
+    min-height: 90px;
+
+    padding: 15px;
+  }
+
+  .sportix-contact .ct-help-card h3 {
+    font-size: 15px;
+  }
+
+  .sportix-contact .ct-help-card p {
+    font-size: 13px;
+  }
+
+  .sportix-contact .ct-faq-card h3 {
+    font-size: 14px;
+  }
+
+  .sportix-contact .ct-map {
+    min-height: 150px;
+  }
+
+  .sportix-contact .ct-map iframe {
+    min-height: 150px;
+  }
+
+  .sportix-contact .ct-faq-item summary {
+    font-size: 12px;
+  }
+
+  /* Contact CTA */
+
+  .sportix-contact .ct-cta {
+    grid-template-columns:
+      auto
+      minmax(0, 1fr);
+
+    padding: 20px;
+  }
+
+  .sportix-contact .ct-cta-actions {
+    grid-column: 2;
+
+    flex-wrap: wrap;
+  }
+
+  .sportix-contact .ct-cta-actions button {
+    min-height: 39px;
+
+    font-size: 12px;
+  }
+
+  /* Footer */
+
+  .sportix-contact > footer {
+    padding: 22px 4%;
+  }
+
+  .sportix-contact > footer .footer-top {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+/* ==================================================
+   20. MOBILE RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 760px) {
+
+  .sportix-contact {
+    --u: 1px;
+    --content-width: 92%;
+  }
+
+  /* HEADER */
+
+  .sportix-contact > header {
+    min-height: 60px;
+
+    padding: 10px 4%;
+
+    gap: 10px;
+  }
+
+  .sportix-contact > header .logo img {
+    width: 115px;
+  }
+
+  .sportix-contact > header nav {
+    display: none;
+  }
+
+  .sportix-contact > header .mobile,
+  .sportix-contact > header .mobile-menu {
+    display: grid;
+    place-items: center;
+  }
+
+  .sportix-contact > header .headright,
+  .sportix-contact > header .head-right {
+    gap: 6px;
+  }
+
+  .sportix-contact > header
+  .headright > .btn.outline,
+
+  .sportix-contact > header
+  .head-right > .btn.outline {
+    display: inline-flex;
+
+    min-height: 33px;
+
+    padding: 7px 10px;
+
+    font-size: 11px;
+  }
+
+  .sportix-contact > header
+  .headright > .btn:not(.outline),
+
+  .sportix-contact > header
+  .head-right > .btn:not(.outline) {
+    display: none;
+  }
+
+  /* MOBILE NAVIGATION */
+
+  .sportix-contact > header nav.open {
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 0;
+
+    padding: 12px 5%;
+
+    background: #ffffff;
+
+    box-shadow: var(--shadow);
+  }
+
+  .sportix-contact > header nav.open a {
+    display: block;
+
+    padding: 12px 5px;
+  }
+
+  /* HERO SECTION */
+
+  .sportix-contact .ct-hero {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+  }
+
+  .sportix-contact .ct-hero-inner {
+    padding: 12px 0 24px;
+  }
+
+  .sportix-contact .ct-breadcrumb {
+    margin-bottom: 18px;
+  }
+
+  .sportix-contact .ct-hero-copy {
+    max-width: 100%;
+
+    padding: 0 5px;
+  }
+
+  .sportix-contact .ct-eyebrow {
+    font-size: 12px;
+
+    margin-bottom: 10px;
+  }
+
+  .sportix-contact .ct-hero h1 {
+    max-width: 500px;
+
+    font-size: clamp(31px, 8vw, 40px);
+
+    line-height: 1.1;
+
+    letter-spacing: -1px;
+  }
+
+  .sportix-contact .ct-hero-copy > p {
+    max-width: 100%;
+
+    font-size: 14px;
+
+    line-height: 1.55;
+  }
+
+  /* MOBILE HERO IMAGE */
+
+  .sportix-contact .ct-hero-image {
+    position: relative;
+
+    top: auto;
+    right: auto;
+    bottom: auto;
+
+    width: 100%;
+    height: 190px;
+
+    background: var(--orange);
+
+    border-bottom: 5px solid var(--orange);
+
+    clip-path: none;
+  }
+
+  .sportix-contact .ct-hero-image img {
+    position: relative;
+
+    top: auto;
+    right: auto;
+
+    width: 100%;
+    height: 100%;
+
+    clip-path: none;
+
+    object-position: center;
+  }
+
+  /* CONTACT INFORMATION STRIP */
+
+  .sportix-contact .ct-contact-strip {
+    width: var(--content-width);
+
+    margin: 14px auto;
+
+    padding: 12px 7px;
+
+    gap: 14px 0;
+  }
+
+  .sportix-contact .ct-contact-card {
+    align-items: flex-start;
+
+    padding: 5px 8px;
+
+    gap: 9px;
+  }
+
+  .sportix-contact .ct-contact-icon {
+    width: 23px;
+    height: 23px;
+  }
+
+  .sportix-contact .ct-contact-card h3 {
+    font-size: 12px;
+  }
+
+  .sportix-contact .ct-contact-card strong {
+    font-size: 11px;
+  }
+
+  .sportix-contact .ct-contact-card p {
+    font-size: 10px;
+  }
+
+  /* CONTACT FORM */
+
+  .sportix-contact .ct-main-grid {
+    gap: 24px;
+  }
+
+  .sportix-contact .ct-form-panel {
+    padding: 18px;
+
+    border-radius: 12px;
+  }
+
+  .sportix-contact .ct-form-heading h2 {
+    font-size: 23px;
+  }
+
+  .sportix-contact .ct-form-heading p {
+    font-size: 13px;
+
+    line-height: 1.55;
+  }
+
+  .sportix-contact .ct-form-grid {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .sportix-contact .ct-form-panel label {
+    font-size: 13px;
+  }
+
+  .sportix-contact .ct-form-panel input,
+  .sportix-contact .ct-form-panel select,
+  .sportix-contact .ct-form-panel textarea {
+    padding: 12px;
+
+    font-size: 16px;
+  }
+
+  .sportix-contact .ct-form-panel input,
+  .sportix-contact .ct-form-panel select {
+    min-height: 45px;
+  }
+
+  .sportix-contact .ct-select-wrap select {
+    padding-right: 34px;
+  }
+
+  .sportix-contact .ct-form-panel textarea {
+    min-height: 120px;
+  }
+
+  .sportix-contact .ct-submit {
+    min-height: 45px;
+  }
+
+  /* SUPPORT SECTION */
+
+  .sportix-contact .ct-side-heading h2 {
+    font-size: 24px;
+  }
+
+  .sportix-contact .ct-side-heading p {
+    font-size: 13px;
+
+    line-height: 1.5;
+  }
+
+  .sportix-contact .ct-help-grid {
+    gap: 10px;
+  }
+
+  .sportix-contact .ct-help-card {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 14px;
+  }
+
+  .sportix-contact .ct-help-icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .sportix-contact .ct-help-card h3 {
+    font-size: 14px;
+  }
+
+  .sportix-contact .ct-help-card p {
+    font-size: 12px;
+
+    line-height: 1.5;
+  }
+
+  /* LOCATION AND FAQ */
+
+  .sportix-contact .ct-info-grid {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  .sportix-contact .ct-location-card,
+  .sportix-contact .ct-faq-card {
+    padding: 15px;
+  }
+
+  .sportix-contact .ct-location-card h3,
+  .sportix-contact .ct-faq-card h3 {
+    font-size: 16px;
+  }
+
+  .sportix-contact .ct-location-address {
+    font-size: 12px;
+  }
+
+  .sportix-contact .ct-map {
+    min-height: 180px;
+  }
+
+  .sportix-contact .ct-map iframe {
+    min-height: 180px;
+  }
+
+  .sportix-contact .ct-map-link {
+    font-size: 12px;
+  }
+
+  .sportix-contact .ct-faq-item summary {
+    min-height: 44px;
+
+    padding: 11px 12px;
+
+    font-size: 12px;
+  }
+
+  .sportix-contact .ct-faq-item p {
+    font-size: 12px;
+  }
+
+  /* CONTACT CTA */
+
+  .sportix-contact .ct-cta {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+
+    margin-top: 22px;
+
+    padding: 22px 18px;
+
+    text-align: center;
+  }
+
+  .sportix-contact .ct-cta-icon {
+    min-height: 0;
+
+    padding: 0;
+
+    border: none;
+  }
+
+  .sportix-contact .ct-cta h2 {
+    font-size: 24px;
+  }
+
+  .sportix-contact .ct-cta p {
+    font-size: 13px;
+  }
+
+  .sportix-contact .ct-cta-actions {
+    grid-column: 1;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 5px;
+  }
+
+  .sportix-contact .ct-cta-actions button {
+    min-height: 40px;
+  }
+
+  /* FOOTER */
+
+  .sportix-contact > footer {
+    padding: 24px 5% 18px;
+  }
+
+  .sportix-contact > footer .footer-top {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+  }
+
+  .sportix-contact > footer .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* ==================================================
+   21. SMALL MOBILE DEVICES
+================================================== */
+
+@media (max-width: 420px) {
+
+  .sportix-contact .ct-hero h1 {
+    font-size: 33px;
+  }
+
+  .sportix-contact .ct-hero-image {
+    height: 165px;
+  }
+
+  .sportix-contact .ct-contact-card {
+    gap: 7px;
+
+    padding: 5px 6px;
+  }
+
+  .sportix-contact .ct-contact-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .sportix-contact .ct-form-panel {
+    padding: 15px;
+  }
+
+  .sportix-contact .ct-help-card {
+    padding: 12px;
+  }
+
+  .sportix-contact .ct-help-card h3 {
+    font-size: 13px;
+  }
+
+  .sportix-contact .ct-cta h2 {
+    font-size: 22px;
+  }
+
+  .sportix-contact .ct-cta-actions {
+    flex-direction: column;
+  }
+
+  .sportix-contact .ct-cta-actions button {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .sportix-contact .ct-hero h1 {
+    font-size: 29px;
+  }
+
+  .sportix-contact .ct-contact-strip {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+  }
+
+  .sportix-contact .ct-contact-card {
+    border-right: none;
+
+    padding: 8px 10px;
+  }
+
+  .sportix-contact .ct-help-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sportix-contact .ct-help-card {
+    flex-direction: row;
+
+    align-items: center;
+  }
+
+}
+
+/* ==================================================
+   22. ACCESSIBILITY
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sportix-contact *,
+  .sportix-contact *::before,
+  .sportix-contact *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}
+
+/* ==================================================
+   END OF CONTACT.CSS
+================================================== */

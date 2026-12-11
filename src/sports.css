@@ -1,0 +1,3128 @@
+
+/* ==================================================
+   SPORTIX - COMPLETE SPORTS PAGE
+
+   Theme: Midnight Navy + Racing Orange
+================================================== */
+
+.sportix-sports {
+  --sp-navy: #0b1d33;
+  --sp-dark: #081a2c;
+  --sp-orange: #f56600;
+  --sp-orange-dark: #c74700;
+  --sp-orange-light: #fff0e4;
+  --sp-white: #ffffff;
+  --sp-background: #f4f7fa;
+  --sp-light: #e8eff6;
+  --sp-text: #10192b;
+  --sp-muted: #475569;
+  --sp-border: #dce4ed;
+
+  --sp-shadow:
+    0 4px 12px rgba(11, 29, 51, 0.09);
+
+  --sp-width: min(92%, 1320px);
+
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--sp-text);
+  background: var(--sp-background);
+
+  font-family:
+    'Plus Jakarta Sans',
+    Inter,
+    Arial,
+    sans-serif;
+
+  font-size: 14px;
+  line-height: 1.45;
+
+  overflow-x: clip;
+}
+
+/* ==================================================
+   01. RESET STYLES
+================================================== */
+
+.sportix-sports *,
+.sportix-sports *::before,
+.sportix-sports *::after {
+  box-sizing: border-box;
+}
+
+.sportix-sports h1,
+.sportix-sports h2,
+.sportix-sports h3,
+.sportix-sports p {
+  margin: 0;
+}
+
+.sportix-sports a {
+  text-decoration: none;
+}
+
+.sportix-sports img {
+  display: block;
+  max-width: 100%;
+}
+
+.sportix-sports button,
+.sportix-sports input,
+.sportix-sports select {
+  font-family: inherit;
+}
+
+.sportix-sports button {
+  cursor: pointer;
+}
+
+.sportix-sports :is(
+  button,
+  select,
+  input,
+  a
+):focus-visible {
+  outline: 3px solid #2476c6;
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   02. MAIN PAGE CONTAINER
+================================================== */
+
+.sportix-sports > .sp-page {
+  display: block;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--sp-background);
+  color: var(--sp-text);
+}
+
+.sportix-sports .sp-page section {
+  margin: 0;
+}
+
+.sportix-sports .sp-container {
+  display: flow-root;
+
+  width: var(--sp-width);
+  max-width: 1320px;
+
+  margin: 0 auto;
+  padding: 0 0 10px;
+}
+
+/* ==================================================
+   03. BUTTONS
+================================================== */
+
+.sportix-sports .sp-btn,
+.sportix-sports .btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 36px;
+
+  padding: 8px 19px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: linear-gradient(
+    180deg,
+    #c74700,
+    #ad3e00
+  );
+
+  color: var(--sp-white);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  line-height: 1.3;
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sportix-sports .sp-btn:hover,
+.sportix-sports .btn:hover {
+  background: #ad3e00;
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+.sportix-sports .sp-btn svg,
+.sportix-sports .btn svg {
+  flex-shrink: 0;
+}
+
+.sportix-sports .sp-btn-primary {
+  color: #ffffff;
+
+  background: linear-gradient(
+    180deg,
+    #c74700,
+    #ad3e00
+  );
+}
+
+.sportix-sports .sp-btn-orange {
+  color: #ffffff;
+
+  background: linear-gradient(
+    180deg,
+    #c74700,
+    #ad3e00
+  );
+
+  border-radius: 30px;
+}
+
+.sportix-sports .sp-btn-orange:hover {
+  background: #a83c00;
+
+  box-shadow:
+    0 5px 14px rgba(245, 102, 0, 0.24);
+}
+
+.sportix-sports .sp-btn-outline {
+  color: #ffffff;
+
+  background: transparent;
+
+  border: 1px solid #ffffff;
+  border-radius: 30px;
+}
+
+.sportix-sports .sp-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.13);
+
+  color: #ffffff;
+}
+
+.sportix-sports .btn.outline {
+  color: var(--sp-navy);
+
+  background: transparent;
+
+  border: 1px solid var(--sp-navy);
+}
+
+/* ==================================================
+   04. WEBSITE HEADER
+   Same as Sportix homepage
+================================================== */
+
+.sportix-sports > header {
+  position: relative;
+
+  top: auto;
+  z-index: 30;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: none;
+  height: auto;
+
+  min-height: clamp(38px, 3.90625vw, 54px);
+
+  margin: 0;
+  padding: clamp(4.75px, .48828125vw, 6.75px) 5.2%;
+
+  gap: clamp(15.2px, 1.5625vw, 21.6px);
+
+  background: #f8fafc;
+  color: var(--sp-navy);
+
+  border-bottom: 1px solid var(--sp-border);
+
+  box-shadow: none;
+}
+
+.sportix-sports > header .logo {
+  display: inline-flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  color: var(--sp-navy);
+  font-weight: 900;
+}
+
+.sportix-sports > header .logo img {
+  display: block;
+
+  width: clamp(109.25px, 11.23046875vw, 155.25px);
+  height: auto;
+
+  object-fit: contain;
+
+  border-radius: 0;
+
+  filter:
+    hue-rotate(-105deg)
+    saturate(2.4)
+    brightness(1.2);
+
+  mix-blend-mode: multiply;
+}
+
+.sportix-sports > header nav {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(28.5px, 2.9296875vw, 40.5px);
+}
+
+.sportix-sports > header nav a {
+  position: relative;
+
+  padding: 8px 0;
+
+  color: var(--sp-text);
+
+  border-bottom: 2px solid transparent;
+
+  font-size: clamp(11px, 1.07421875vw, 14.85px);
+  font-weight: 750;
+
+  white-space: nowrap;
+}
+
+.sportix-sports > header nav a.active,
+.sportix-sports > header nav a:hover {
+  color: var(--sp-orange-dark);
+}
+
+.sportix-sports > header nav a.active {
+  border-bottom-color: var(--sp-orange);
+}
+
+.sportix-sports > header .headright,
+.sportix-sports > header .head-right {
+  display: flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: clamp(11.4px, 1.171875vw, 16.2px);
+}
+
+.sportix-sports > header .headright > span,
+.sportix-sports > header .lang-toggle {
+  color: var(--sp-navy);
+
+  font-size: clamp(10px, .9765625vw, 13.5px);
+
+  white-space: nowrap;
+}
+
+.sportix-sports > header .btn {
+  min-height: clamp(25.65px, 2.63671875vw, 36.45px);
+
+  padding:
+    clamp(5.7px, .5859375vw, 8.1px)
+    clamp(15.2px, 1.5625vw, 21.6px);
+
+  border-radius: 7px;
+
+  font-size: clamp(11px, 1.025390625vw, 14.175px);
+}
+
+.sportix-sports > header .mobile,
+.sportix-sports > header .mobile-menu {
+  display: none;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 6px;
+
+  color: var(--sp-navy);
+  background: var(--sp-white);
+
+  border: 1px solid var(--sp-border);
+  border-radius: 8px;
+}
+
+/* ==================================================
+   05. HERO SECTION
+================================================== */
+
+.sportix-sports .sp-hero {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  max-width: none;
+
+  min-height: clamp(235px, 20vw, 310px);
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  color: #ffffff;
+
+  background: var(--sp-dark);
+}
+
+/* HERO CONTENT */
+
+.sportix-sports .sp-hero-content {
+  position: relative;
+
+  z-index: 3;
+
+  width: var(--sp-width);
+  max-width: 1320px;
+
+  margin: 0 auto;
+
+  padding: 28px 2.5% 46px;
+}
+
+.sportix-sports .sp-hero-copy {
+  max-width: 43%;
+
+  text-align: left;
+}
+
+/* HERO EYEBROW */
+
+.sportix-sports .sp-eyebrow {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  margin-bottom: 8px;
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 850;
+
+  letter-spacing: 0.4px;
+}
+
+.sportix-sports .sp-eyebrow span {
+  display: block;
+
+  width: 39px;
+  height: 2px;
+
+  background: var(--sp-orange);
+}
+
+/* HERO HEADING */
+
+.sportix-sports .sp-hero h1 {
+  margin: 0 0 9px;
+
+  color: #ffffff;
+
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 900;
+
+  line-height: 1.03;
+  letter-spacing: -1.5px;
+}
+
+.sportix-sports .sp-hero h1 em {
+  color: #ff862f;
+
+  font-style: normal;
+}
+
+/* HERO DESCRIPTION */
+
+.sportix-sports .sp-hero p {
+  max-width: 420px;
+
+  margin: 0 0 15px;
+
+  color: #f1f5f9;
+
+  font-size: clamp(13px, 1.15vw, 15px);
+
+  line-height: 1.4;
+}
+
+/* HERO BUTTONS */
+
+.sportix-sports .sp-hero-actions {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 13px;
+}
+
+.sportix-sports .sp-hero-actions .sp-btn {
+  min-height: 35px;
+
+  padding: 8px 20px;
+
+  border-radius: 30px;
+}
+
+/* ==================================================
+   06. SLANTED HERO SPORTS IMAGES
+================================================== */
+
+.sportix-sports .sp-hero-images {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: 41%;
+  right: -5%;
+
+  z-index: -3;
+
+  display: flex;
+
+  transform: skewX(-16deg);
+
+  overflow: hidden;
+}
+
+.sportix-sports .sp-hero-image {
+  position: relative;
+
+  flex: 1;
+
+  min-width: 0;
+
+  border-left: 2px solid #ffffffdd;
+
+  overflow: hidden;
+
+  background: var(--sp-navy);
+}
+
+.sportix-sports .sp-hero-image img {
+  position: absolute;
+
+  top: 0;
+  left: -37%;
+
+  width: 174%;
+  max-width: none;
+
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transform: skewX(16deg);
+
+  border-radius: 0;
+}
+
+/* NAVY GRADIENT OVER HERO */
+
+.sportix-sports .sp-hero-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -2;
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #081a2c 0%,
+    #0b1d33 25%,
+    rgba(11, 29, 51, 0.98) 33%,
+    rgba(11, 29, 51, 0.78) 39%,
+    rgba(11, 29, 51, 0.15) 49%,
+    transparent 66%,
+    rgba(11, 29, 51, 0.08) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* ORANGE DECORATIVE ACCENT */
+
+.sportix-sports .sp-hero-decoration {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+
+  left: 28%;
+
+  z-index: -1;
+
+  width: 15%;
+
+  background: linear-gradient(
+    135deg,
+    transparent,
+    rgba(245, 102, 0, 0.13)
+  );
+
+  clip-path: polygon(
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+
+  pointer-events: none;
+}
+
+/* IMAGE FALLBACK */
+
+.sportix-sports .sp-image-missing {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: #ff984f;
+
+  background: linear-gradient(
+    135deg,
+    #0b1d33,
+    #24435f
+  );
+}
+
+/* ==================================================
+   07. FLOATING SPORTS SEARCH BAR
+================================================== */
+
+.sportix-sports .sp-search {
+  position: relative;
+
+  z-index: 10;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr))
+    minmax(145px, 0.85fr);
+
+  align-items: center;
+
+  gap: 9px;
+
+  width: 90%;
+
+  margin: -24px auto 0;
+
+  padding: 9px 18px;
+
+  min-height: 53px;
+
+  background: #ffffff;
+
+  border: 1px solid #e3e9ef;
+  border-radius: 17px;
+
+  box-shadow:
+    0 5px 18px rgba(11, 29, 51, 0.15);
+}
+
+/* INDIVIDUAL SEARCH FIELD */
+
+.sportix-sports .sp-search-field {
+  display: flex;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 13px;
+
+  padding: 1px 17px;
+
+  border-right: 1px solid var(--sp-border);
+}
+
+.sportix-sports .sp-search-field > svg {
+  width: 24px;
+  height: 24px;
+
+  flex-shrink: 0;
+
+  color: var(--sp-orange);
+
+  stroke-width: 1.8;
+}
+
+.sportix-sports .sp-search-field > div {
+  flex: 1;
+
+  min-width: 0;
+}
+
+/* SEARCH LABELS */
+
+.sportix-sports .sp-search-field label {
+  display: block;
+
+  margin: 0 0 2px;
+  padding: 0;
+
+  color: var(--sp-text);
+
+  font-size: 11px;
+  font-weight: 850;
+}
+
+/* SEARCH SELECT FIELDS */
+
+.sportix-sports .sp-search-field select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  min-height: 20px;
+
+  margin: 0;
+  padding: 0 14px 0 0;
+
+  color: var(--sp-text);
+
+  background: transparent;
+
+  border: 0;
+  border-radius: 0;
+
+  font-size: 11px;
+  font-weight: 550;
+
+  box-shadow: none;
+
+  cursor: pointer;
+}
+
+.sportix-sports .sp-search > button {
+  width: 100%;
+  min-height: 34px;
+
+  padding: 8px 14px;
+}
+
+/* ==================================================
+   08. SECTION HEADINGS
+================================================== */
+
+.sportix-sports .sp-section {
+  padding: 17px 0 7px;
+}
+
+.sportix-sports .sp-section-heading {
+  margin-bottom: 13px;
+
+  text-align: center;
+}
+
+.sportix-sports .sp-heading-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+}
+
+.sportix-sports .sp-heading-line {
+  display: block;
+
+  width: 35px;
+  height: 2px;
+
+  flex-shrink: 0;
+
+  background: var(--sp-orange);
+}
+
+.sportix-sports .sp-heading-row h2 {
+  color: var(--sp-text);
+
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 900;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.8px;
+}
+
+.sportix-sports .sp-heading-row strong {
+  color: var(--sp-orange-dark);
+
+  font-weight: 900;
+}
+
+.sportix-sports .sp-section-heading > p {
+  max-width: 750px;
+
+  margin: 4px auto 0;
+
+  color: var(--sp-muted);
+
+  font-size: 12px;
+
+  line-height: 1.45;
+}
+
+/* ==================================================
+   09. EXPLORE SPORTS CARDS
+
+   Desktop: Four cards per row
+================================================== */
+
+.sportix-sports .sp-sport-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+/* SPORTS CARD */
+
+.sportix-sports .sp-sport-card {
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+
+  height: clamp(128px, 11vw, 170px);
+
+  background: var(--sp-navy);
+
+  border: none;
+  border-radius: 13px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 3px 8px rgba(11, 29, 51, 0.08);
+}
+
+/* SPORTS CARD IMAGE */
+
+.sportix-sports .sp-sport-card > img {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 0;
+
+  transition: transform 0.35s ease;
+}
+
+.sportix-sports .sp-sport-card:hover > img {
+  transform: scale(1.06);
+}
+
+/* DARK NAVY IMAGE OVERLAY */
+
+.sportix-sports .sp-card-shade {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    transparent 5%,
+    rgba(8, 26, 44, 0.05) 30%,
+    rgba(8, 26, 44, 0.50) 58%,
+    rgba(8, 26, 44, 0.96) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* SPORTS CARD INFORMATION */
+
+.sportix-sports .sp-sport-info {
+  position: absolute;
+
+  left: 13px;
+  right: 13px;
+  bottom: 11px;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  color: #ffffff;
+}
+
+.sportix-sports .sp-sport-copy {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.sportix-sports .sp-sport-info h3 {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  margin: 0 0 4px;
+
+  color: #ffffff;
+
+  font-size: clamp(15px, 1.45vw, 20px);
+  font-weight: 850;
+
+  line-height: 1.2;
+}
+
+.sportix-sports .sp-sport-info h3 svg {
+  width: 21px;
+  height: 21px;
+
+  color: #ffffff;
+
+  flex-shrink: 0;
+}
+
+.sportix-sports .sp-sport-info p {
+  max-width: 165px;
+
+  color: #f1f5f9;
+
+  font-size: 11px;
+
+  line-height: 1.3;
+}
+
+/* VIEW VENUES BUTTON */
+
+.sportix-sports .sp-small-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 4px;
+
+  min-height: 24px;
+
+  margin: 0;
+  padding: 5px 10px;
+
+  background: #ffffff;
+  color: var(--sp-navy);
+
+  border: none;
+  border-radius: 25px;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  white-space: nowrap;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.sportix-sports .sp-small-btn:hover {
+  background: var(--sp-orange-dark);
+
+  color: #ffffff;
+}
+
+/* ==================================================
+   10. POPULAR SPORTS IN JAFFNA
+================================================== */
+
+.sportix-sports .sp-popular-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+/* POPULAR SPORTS CARD */
+
+.sportix-sports .sp-popular-card {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 41%)
+    minmax(0, 59%);
+
+  min-width: 0;
+
+  min-height: 145px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #e8eff6
+  );
+
+  border: 1px solid var(--sp-border);
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  transition: box-shadow 0.2s ease;
+}
+
+.sportix-sports .sp-popular-card:hover {
+  box-shadow: var(--sp-shadow);
+}
+
+/* POPULAR SPORTS IMAGE */
+
+.sportix-sports .sp-popular-photo {
+  position: relative;
+
+  min-height: 145px;
+
+  overflow: hidden;
+}
+
+.sportix-sports .sp-popular-photo img {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 0;
+}
+
+/* POPULAR SPORTS CONTENT */
+
+.sportix-sports .sp-popular-info {
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 12px 11px;
+}
+
+.sportix-sports .sp-popular-info h3 {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  margin: 0 0 5px;
+
+  color: var(--sp-text);
+
+  font-size: 14px;
+  font-weight: 850;
+
+  line-height: 1.2;
+}
+
+.sportix-sports .sp-popular-info h3 svg {
+  color: var(--sp-orange);
+
+  flex-shrink: 0;
+}
+
+.sportix-sports .sp-popular-info p {
+  margin: 0 0 7px;
+
+  color: var(--sp-muted);
+
+  font-size: 10px;
+
+  line-height: 1.35;
+}
+
+/* VENUE COUNT AND PRICE */
+
+.sportix-sports .sp-popular-meta {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 5px;
+
+  margin-bottom: 6px;
+
+  color: var(--sp-text);
+
+  font-size: 10px;
+
+  line-height: 1.3;
+}
+
+.sportix-sports .sp-popular-meta svg {
+  color: var(--sp-orange);
+
+  flex-shrink: 0;
+}
+
+.sportix-sports .sp-popular-meta strong {
+  color: var(--sp-navy);
+
+  font-weight: 850;
+}
+
+/* POPULAR SPORTS BUTTON */
+
+.sportix-sports .sp-popular-info .sp-btn {
+  width: 100%;
+
+  min-height: 25px;
+
+  margin-top: auto;
+  padding: 5px 7px;
+
+  border-radius: 25px;
+
+  font-size: 10px;
+}
+
+.sportix-sports .sp-demo-note {
+  margin-top: 7px;
+
+  color: var(--sp-muted);
+
+  font-size: 10px;
+
+  text-align: right;
+}
+
+/* ==================================================
+   11. BROWSE BY EXPERIENCE
+
+   Desktop: Five horizontal cards
+================================================== */
+
+.sportix-sports .sp-experience-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap: 9px;
+}
+
+.sportix-sports .sp-experience-card {
+  display: flex;
+
+  align-items: center;
+
+  min-width: 0;
+
+  min-height: 75px;
+
+  gap: 11px;
+
+  padding: 11px 13px;
+
+  text-align: left;
+
+  color: var(--sp-text);
+
+  background: var(--sp-light);
+
+  border: 1px solid transparent;
+  border-radius: 13px;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.sportix-sports .sp-experience-card:hover {
+  background: var(--sp-orange-light);
+
+  border-color: #ffd0ad;
+
+  transform: translateY(-2px);
+}
+
+.sportix-sports .sp-experience-icon {
+  width: 32px;
+  height: 32px;
+
+  color: var(--sp-orange);
+
+  flex-shrink: 0;
+
+  stroke-width: 1.8;
+}
+
+.sportix-sports .sp-experience-card > div {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.sportix-sports .sp-experience-card h3 {
+  margin-bottom: 4px;
+
+  color: var(--sp-text);
+
+  font-size: 12px;
+  font-weight: 850;
+
+  line-height: 1.2;
+}
+
+.sportix-sports .sp-experience-card p {
+  color: var(--sp-muted);
+
+  font-size: 10px;
+
+  line-height: 1.35;
+}
+
+.sportix-sports .sp-experience-arrow {
+  color: var(--sp-orange-dark);
+
+  flex-shrink: 0;
+}
+
+/* ==================================================
+   12. WHY BOOK BY SPORT
+================================================== */
+
+.sportix-sports .sp-page .sp-why {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 44%)
+    minmax(0, 56%);
+
+  align-items: stretch;
+
+  min-height: 117px;
+
+  margin-top: 15px;
+
+  background: var(--sp-light);
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  scroll-margin-top: 20px;
+}
+
+/* LEFT SIDE IMAGE AND TITLE */
+
+.sportix-sports .sp-why-intro {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  padding: 19px 27px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 29, 51, 0.05) 0%,
+      rgba(11, 29, 51, 0.35) 28%,
+      #0b1d33 50%,
+      #142e48 100%
+    ),
+    url('/images/futsal.jpg')
+    left center / cover no-repeat;
+}
+
+/* ORANGE DIAGONAL ACCENT */
+
+.sportix-sports .sp-why-intro::after {
+  content: '';
+
+  position: absolute;
+
+  right: 0;
+  top: 0;
+  bottom: 0;
+
+  width: 6px;
+
+  background: var(--sp-orange);
+}
+
+.sportix-sports .sp-why-intro > div {
+  width: 60%;
+
+  min-width: 0;
+}
+
+.sportix-sports .sp-why-intro h2 {
+  margin-bottom: 7px;
+
+  color: #ffffff;
+
+  font-size: clamp(19px, 1.9vw, 26px);
+
+  font-weight: 900;
+
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.sportix-sports .sp-why-intro p {
+  color: #e2e8f0;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+/* RIGHT SIDE BENEFITS */
+
+.sportix-sports .sp-benefits {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: center;
+
+  padding: 12px 7px;
+}
+
+.sportix-sports .sp-benefit {
+  min-width: 0;
+
+  padding: 3px 13px;
+
+  text-align: center;
+}
+
+.sportix-sports .sp-benefit + .sp-benefit {
+  border-left: 1px solid #c5d2df;
+}
+
+.sportix-sports .sp-benefit > svg {
+  display: block;
+
+  width: 27px;
+  height: 27px;
+
+  margin: 0 auto 6px;
+
+  color: var(--sp-orange);
+
+  stroke-width: 1.8;
+}
+
+.sportix-sports .sp-benefit h3 {
+  margin-bottom: 4px;
+
+  color: var(--sp-text);
+
+  font-size: 12px;
+  font-weight: 850;
+
+  line-height: 1.2;
+}
+
+.sportix-sports .sp-benefit p {
+  color: var(--sp-muted);
+
+  font-size: 10px;
+
+  line-height: 1.35;
+}
+
+/* ==================================================
+   13. FEATURED VENUES
+
+   Compatible with the existing Cards component
+   and the Cards function inside main.jsx.
+================================================== */
+
+.sportix-sports .sp-featured {
+  width: 100%;
+}
+
+.sportix-sports .sp-featured .cards {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 13px;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* VENUE CARD */
+
+.sportix-sports .sp-featured .venue,
+.sportix-sports .sp-featured .venue-card {
+  position: relative;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+
+  border: 1px solid var(--sp-border);
+  border-radius: 13px;
+
+  box-shadow:
+    0 3px 9px rgba(11, 29, 51, 0.08);
+
+  overflow: hidden;
+}
+
+/* VENUE IMAGE */
+
+.sportix-sports .sp-featured .imagewrap,
+.sportix-sports .sp-featured .venue-card-image {
+  position: relative;
+
+  width: 100%;
+  height: clamp(80px, 8vw, 120px);
+
+  overflow: hidden;
+}
+
+.sportix-sports .sp-featured .imagewrap img,
+.sportix-sports .sp-featured .venue-card-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+
+  border-radius: 0;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* AVAILABLE BADGE */
+
+.sportix-sports .sp-featured .available-badge {
+  position: absolute;
+
+  top: 8px;
+  left: 8px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  min-height: 22px;
+
+  padding: 4px 9px;
+
+  background: #ffffff;
+  color: var(--sp-navy);
+
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  box-shadow: 0 2px 7px #0002;
+}
+
+.sportix-sports .sp-featured .available-badge::before {
+  content: '';
+
+  width: 7px;
+  height: 7px;
+
+  background: var(--sp-orange);
+
+  border-radius: 50%;
+}
+
+/* FAVOURITE BUTTON */
+
+.sportix-sports .sp-featured .heart,
+.sportix-sports .sp-featured .venue-heart {
+  position: absolute;
+
+  top: 8px;
+  right: 8px;
+
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  margin: 0;
+  padding: 6px;
+
+  background: #ffffff;
+  color: var(--sp-navy);
+
+  border: none;
+  border-radius: 50%;
+
+  box-shadow:
+    0 2px 8px rgba(11, 29, 51, 0.15);
+}
+
+.sportix-sports .sp-featured .heart svg,
+.sportix-sports .sp-featured .venue-heart svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sportix-sports .sp-featured .heart.liked,
+.sportix-sports .sp-featured .venue-heart.liked {
+  color: #dc2626;
+
+  background: #fff1f2;
+}
+
+.sportix-sports .sp-featured .heart.liked svg,
+.sportix-sports .sp-featured .venue-heart.liked svg {
+  fill: currentColor;
+}
+
+/* VENUE CARD BODY */
+
+.sportix-sports .sp-featured .pad,
+.sportix-sports .sp-featured .venue-card-body {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  min-height: 100px;
+
+  padding: 9px 12px;
+}
+
+/* VENUE TITLE */
+
+.sportix-sports .sp-featured h3,
+.sportix-sports .sp-featured .venue-card-title {
+  margin: 0 0 3px;
+
+  color: var(--sp-text);
+
+  font-size: 14px;
+  font-weight: 850;
+
+  line-height: 1.25;
+}
+
+/* LOCATION AND DESCRIPTION */
+
+.sportix-sports .sp-featured p,
+.sportix-sports .sp-featured .venue-card-loc {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  margin: 3px 0;
+
+  color: var(--sp-muted);
+
+  font-size: 11px;
+
+  line-height: 1.3;
+}
+
+.sportix-sports .sp-featured p svg,
+.sportix-sports .sp-featured .venue-card-loc svg {
+  width: 13px;
+  height: 13px;
+
+  color: var(--sp-orange);
+}
+
+/* VENUE TAGS */
+
+.sportix-sports .sp-featured .venue-tags,
+.sportix-sports .sp-featured .venue-amenities {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  margin: 3px 0 6px;
+}
+
+.sportix-sports .sp-featured .venue-tag,
+.sportix-sports .sp-featured .pill {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 3px 8px;
+
+  background: #ffe5d2;
+
+  color: #993700;
+
+  border: none;
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.sportix-sports .sp-featured .venue-amenity {
+  color: var(--sp-muted);
+
+  font-size: 10px;
+
+  line-height: 1.4;
+}
+
+/* VENUE PRICE AND BUTTON */
+
+.sportix-sports .sp-featured .spread,
+.sportix-sports .sp-featured .venue-card-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  width: 100%;
+
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.sportix-sports .sp-featured .venue-price,
+.sportix-sports .sp-featured .spread strong {
+  color: var(--sp-navy);
+
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.sportix-sports .sp-featured .venue-price small {
+  color: var(--sp-muted);
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.sportix-sports .sp-featured .btn {
+  min-height: 26px;
+
+  padding: 5px 13px;
+
+  background: var(--sp-orange-dark);
+
+  color: #ffffff;
+
+  border: none;
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.sportix-sports .sp-featured .btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ==================================================
+   14. VENUE PARTNERSHIP BANNER
+================================================== */
+
+.sportix-sports .sp-page .sp-partner-banner {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  min-height: 80px;
+
+  margin-top: 13px;
+
+  padding: 12px 5%;
+
+  color: #ffffff;
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 29, 51, 0.15) 0%,
+      rgba(11, 29, 51, 0.65) 12%,
+      #0b1d33 22%,
+      #0b1d33 82%,
+      rgba(11, 29, 51, 0.40) 100%
+    ),
+    url('/images/badminton.jpg')
+      left center / 30% auto no-repeat,
+    url('/images/court.jpg')
+      right center / 30% auto no-repeat,
+    #0b1d33;
+}
+
+/* ORANGE DECORATIVE SHAPE */
+
+.sportix-sports .sp-partner-banner::after {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  right: 8%;
+
+  z-index: -1;
+
+  width: 90px;
+  height: 100%;
+
+  background: rgba(245, 102, 0, 0.13);
+
+  transform: skewX(-25deg);
+
+  pointer-events: none;
+}
+
+/* PARTNER BANNER CONTENT */
+
+.sportix-sports .sp-banner-copy {
+  position: relative;
+
+  flex: 1;
+
+  min-width: 0;
+
+  margin-left: 12%;
+}
+
+.sportix-sports .sp-banner-copy h2 {
+  margin-bottom: 4px;
+
+  color: #ffffff;
+
+  font-size: clamp(19px, 1.9vw, 26px);
+  font-weight: 900;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.5px;
+}
+
+.sportix-sports .sp-banner-copy p {
+  max-width: 460px;
+
+  color: #e2e8f0;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+/* PARTNERSHIP BUTTONS */
+
+.sportix-sports .sp-banner-actions {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 13px;
+}
+
+.sportix-sports .sp-banner-actions .sp-btn {
+  min-height: 32px;
+
+  padding: 7px 20px;
+
+  border-radius: 30px;
+
+  font-size: 11px;
+}
+
+/* ==================================================
+   15. FINAL BOOKING BANNER
+================================================== */
+
+.sportix-sports .sp-page .sp-final-banner {
+  position: relative;
+
+  min-height: 90px;
+
+  margin-top: 9px;
+  margin-bottom: 0;
+
+  padding: 10px 20px;
+
+  text-align: center;
+
+  color: #ffffff;
+
+  border-radius: 15px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 29, 51, 0.45) 0%,
+      #0b1d33 30%,
+      #0b1d33 68%,
+      rgba(11, 29, 51, 0.20) 100%
+    ),
+    url('/images/tennis.jpg')
+      right center / 40% auto no-repeat,
+    url('/images/futsal.jpg')
+      left center / 40% auto no-repeat,
+    #0b1d33;
+}
+
+.sportix-sports .sp-final-banner h2 {
+  margin-bottom: 4px;
+
+  color: #ffffff;
+
+  font-size: clamp(19px, 2vw, 27px);
+  font-weight: 900;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.6px;
+}
+
+.sportix-sports .sp-final-banner p {
+  margin-bottom: 8px;
+
+  color: #e2e8f0;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+.sportix-sports .sp-final-banner .sp-btn {
+  min-height: 28px;
+
+  padding: 6px 20px;
+
+  border-radius: 25px;
+
+  font-size: 11px;
+}
+
+/* ==================================================
+   16. WEBSITE FOOTER
+
+   Scoped only to this page to prevent conflicts
+================================================== */
+
+.sportix-sports > footer {
+  display: block;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 16px 6.3% 11px;
+
+  color: #ffffff;
+
+  background: var(--sp-dark);
+
+  border-top: 1px solid #718196;
+}
+
+.sportix-sports > footer .footer-top {
+  display: grid;
+
+  grid-template-columns:
+    minmax(180px, 1.8fr)
+    repeat(4, minmax(0, 1fr));
+
+  align-items: start;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  gap: 20px;
+}
+
+.sportix-sports > footer .footer-brand {
+  min-width: 0;
+
+  grid-column: auto;
+}
+
+.sportix-sports > footer .logo {
+  display: inline-flex;
+
+  width: auto;
+
+  margin: 0 0 6px;
+}
+
+.sportix-sports > footer .logo img {
+  width: 115px;
+  height: auto;
+
+  object-fit: contain;
+
+  border-radius: 0;
+
+  filter:
+    grayscale(1)
+    invert(1)
+    brightness(1.8);
+
+  mix-blend-mode: screen;
+}
+
+.sportix-sports > footer h4 {
+  margin: 0 0 5px;
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sportix-sports > footer p,
+.sportix-sports > footer .footer-loc {
+  color: #dce7f1;
+
+  font-size: 11px;
+
+  line-height: 1.4;
+}
+
+.sportix-sports > footer .footer-col a {
+  display: block;
+
+  width: fit-content;
+
+  margin: 3px 0;
+
+  color: #f1f5f9;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  line-height: 1.3;
+}
+
+.sportix-sports > footer .footer-col a:hover {
+  color: #ffad75;
+}
+
+/* FOOTER SOCIAL ICONS */
+
+.sportix-sports > footer .footer-social {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-top: 8px;
+}
+
+.sportix-sports > footer .footer-social a {
+  display: grid;
+  place-items: center;
+
+  width: 27px;
+  height: 27px;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+
+  font-size: 10px;
+}
+
+/* FOOTER COPYRIGHT */
+
+.sportix-sports > footer .footer-bottom {
+  width: 100%;
+  max-width: none;
+
+  margin: 12px 0 0;
+  padding: 8px 0 0;
+
+  border-top: 1px solid #ffffff35;
+
+  text-align: left;
+}
+
+.sportix-sports > footer .footer-bottom small {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  color: #dce7f1;
+
+  border: 0;
+
+  font-size: 10px;
+}
+
+/* ==================================================
+   17. DEMO PORTAL BUTTON
+================================================== */
+
+body:has(.sportix-sports) .demolink {
+  background: #0b1d33;
+
+  color: #ffffff;
+
+  border-color: #0b1d33;
+}
+
+/* ==================================================
+   18. LAPTOP RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 1200px) {
+
+  .sportix-sports > header nav {
+    gap: 18px;
+  }
+
+  .sportix-sports > header .headright,
+  .sportix-sports > header .head-right {
+    gap: 8px;
+  }
+
+  .sportix-sports .sp-search {
+    width: 94%;
+  }
+
+  .sportix-sports .sp-search-field {
+    gap: 9px;
+
+    padding-inline: 11px;
+  }
+
+  .sportix-sports .sp-sport-info {
+    left: 10px;
+    right: 10px;
+  }
+
+  .sportix-sports .sp-sport-info p {
+    font-size: 10px;
+  }
+
+  .sportix-sports .sp-small-btn {
+    padding-inline: 7px;
+
+    font-size: 9px;
+  }
+
+  .sportix-sports .sp-popular-info {
+    padding: 10px 9px;
+  }
+
+  .sportix-sports .sp-experience-card {
+    gap: 8px;
+
+    padding: 10px;
+  }
+
+  .sportix-sports .sp-experience-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .sportix-sports .sp-experience-card h3 {
+    font-size: 11px;
+  }
+
+  .sportix-sports .sp-banner-copy {
+    margin-left: 10%;
+  }
+
+  .sportix-sports .sp-banner-actions {
+    gap: 8px;
+  }
+
+}
+
+/* ==================================================
+   19. SMALL LAPTOP / TABLET
+================================================== */
+
+@media (max-width: 1050px) {
+
+  .sportix-sports .sp-sport-info {
+    flex-wrap: wrap;
+  }
+
+  .sportix-sports .sp-sport-copy {
+    flex-basis: 100%;
+  }
+
+  .sportix-sports .sp-sport-card {
+    height: 150px;
+  }
+
+  .sportix-sports .sp-popular-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .sportix-sports .sp-popular-card,
+  .sportix-sports .sp-popular-photo {
+    min-height: 150px;
+  }
+
+  .sportix-sports .sp-popular-info {
+    padding: 15px;
+  }
+
+  .sportix-sports .sp-popular-info p {
+    font-size: 12px;
+  }
+
+  .sportix-sports .sp-popular-meta {
+    font-size: 11px;
+  }
+
+  .sportix-sports .sp-experience-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .sportix-sports .sp-experience-card {
+    padding: 15px;
+  }
+
+  .sportix-sports .sp-experience-card h3 {
+    font-size: 13px;
+  }
+
+  .sportix-sports .sp-experience-card p {
+    font-size: 11px;
+  }
+
+  .sportix-sports .sp-partner-banner {
+    flex-wrap: wrap;
+  }
+
+  .sportix-sports .sp-banner-copy {
+    flex-basis: 100%;
+  }
+
+  .sportix-sports .sp-banner-actions {
+    margin-left: 10%;
+  }
+
+}
+
+/* ==================================================
+   20. TABLET RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 900px) {
+
+  .sportix-sports {
+    --sp-width: 92%;
+  }
+
+  /* HEADER */
+
+  .sportix-sports > header {
+    min-height: 55px;
+
+    padding: 10px 4%;
+  }
+
+  .sportix-sports > header nav {
+    gap: 12px;
+  }
+
+  .sportix-sports > header .lang-toggle,
+  .sportix-sports > header .headright > span {
+    display: none;
+  }
+
+  /* HERO */
+
+  .sportix-sports .sp-hero {
+    min-height: 290px;
+  }
+
+  .sportix-sports .sp-hero-content {
+    padding: 30px 0 48px;
+  }
+
+  .sportix-sports .sp-hero-copy {
+    max-width: 56%;
+  }
+
+  .sportix-sports .sp-hero h1 {
+    font-size: 37px;
+  }
+
+  .sportix-sports .sp-hero-images {
+    left: 35%;
+  }
+
+  .sportix-sports .sp-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      #081a2c,
+      rgba(11, 29, 51, 0.96) 34%,
+      rgba(11, 29, 51, 0.60) 55%,
+      transparent 100%
+    );
+  }
+
+  /* SEARCH BAR */
+
+  .sportix-sports .sp-search {
+    width: 100%;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    padding: 15px;
+  }
+
+  .sportix-sports .sp-search-field:nth-child(3) {
+    border: none;
+  }
+
+  .sportix-sports .sp-search > button {
+    grid-column: 1 / -1;
+  }
+
+  /* EXPLORE SPORTS */
+
+  .sportix-sports .sp-sport-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+
+  .sportix-sports .sp-sport-card {
+    height: 180px;
+  }
+
+  .sportix-sports .sp-sport-info {
+    flex-wrap: nowrap;
+  }
+
+  .sportix-sports .sp-sport-copy {
+    flex-basis: auto;
+  }
+
+  .sportix-sports .sp-sport-info h3 {
+    font-size: 20px;
+  }
+
+  .sportix-sports .sp-sport-info p {
+    font-size: 12px;
+  }
+
+  .sportix-sports .sp-small-btn {
+    font-size: 11px;
+  }
+
+  /* WHY BOOK */
+
+  .sportix-sports .sp-page .sp-why {
+    grid-template-columns: 1fr;
+  }
+
+  .sportix-sports .sp-why-intro {
+    min-height: 145px;
+
+    padding: 20px 30px;
+  }
+
+  .sportix-sports .sp-why-intro > div {
+    width: 55%;
+  }
+
+  .sportix-sports .sp-benefits {
+    padding: 20px 12px;
+  }
+
+  /* FEATURED VENUES */
+
+  .sportix-sports .sp-featured .cards {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .sportix-sports .sp-featured .imagewrap,
+  .sportix-sports .sp-featured .venue-card-image {
+    height: 140px;
+  }
+
+  /* FOOTER */
+
+  .sportix-sports > footer {
+    padding: 22px 4%;
+  }
+
+  .sportix-sports > footer .footer-top {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+/* ==================================================
+   21. MOBILE RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 760px) {
+
+  .sportix-sports {
+    --sp-width: 92%;
+  }
+
+  /* MOBILE HEADER */
+
+  .sportix-sports > header {
+    min-height: 60px;
+
+    padding: 10px 4%;
+
+    gap: 10px;
+  }
+
+  .sportix-sports > header .logo img {
+    width: 115px;
+  }
+
+  .sportix-sports > header nav {
+    display: none;
+  }
+
+  .sportix-sports > header .mobile,
+  .sportix-sports > header .mobile-menu {
+    display: grid;
+    place-items: center;
+  }
+
+  .sportix-sports > header .headright,
+  .sportix-sports > header .head-right {
+    gap: 6px;
+  }
+
+  .sportix-sports > header
+  .headright > .btn.outline,
+
+  .sportix-sports > header
+  .head-right > .btn.outline {
+    display: inline-flex;
+
+    min-height: 33px;
+
+    padding: 7px 10px;
+
+    font-size: 11px;
+  }
+
+  .sportix-sports > header
+  .headright > .btn:not(.outline),
+
+  .sportix-sports > header
+  .head-right > .btn:not(.outline) {
+    display: none;
+  }
+
+  /* MOBILE MENU */
+
+  .sportix-sports > header nav.open {
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 0;
+
+    padding: 12px 5%;
+
+    background: #ffffff;
+
+    box-shadow: var(--sp-shadow);
+  }
+
+  .sportix-sports > header nav.open a {
+    display: block;
+
+    padding: 12px 5px;
+  }
+
+  /* MOBILE HERO */
+
+  .sportix-sports .sp-hero {
+    min-height: 340px;
+  }
+
+  .sportix-sports .sp-hero-content {
+    padding: 32px 2% 48px;
+  }
+
+  .sportix-sports .sp-hero-copy {
+    max-width: 100%;
+  }
+
+  .sportix-sports .sp-hero-images {
+    left: 15%;
+    right: -20%;
+
+    opacity: 0.52;
+  }
+
+  .sportix-sports .sp-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(8, 26, 44, 0.98),
+      rgba(11, 29, 51, 0.83) 55%,
+      rgba(11, 29, 51, 0.46)
+    );
+  }
+
+  .sportix-sports .sp-eyebrow {
+    font-size: 11px;
+  }
+
+  .sportix-sports .sp-hero h1 {
+    font-size: clamp(32px, 8vw, 44px);
+
+    letter-spacing: -1.1px;
+
+    line-height: 1.07;
+  }
+
+  .sportix-sports .sp-hero p {
+    max-width: 350px;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+  }
+
+  .sportix-sports .sp-hero-actions {
+    gap: 9px;
+  }
+
+  .sportix-sports .sp-hero-actions .sp-btn {
+    min-height: 40px;
+
+    padding: 9px 14px;
+
+    font-size: 12px;
+  }
+
+  /* MOBILE SEARCH */
+
+  .sportix-sports .sp-search {
+    grid-template-columns: 1fr;
+
+    width: 100%;
+
+    gap: 9px;
+
+    margin-top: -25px;
+
+    padding: 14px;
+  }
+
+  .sportix-sports .sp-search-field,
+  .sportix-sports .sp-search-field:nth-child(3) {
+    padding: 7px 5px 10px;
+
+    border-right: 0;
+
+    border-bottom: 1px solid var(--sp-border);
+  }
+
+  .sportix-sports .sp-search-field label {
+    font-size: 12px;
+  }
+
+  .sportix-sports .sp-search-field select {
+    min-height: 28px;
+
+    font-size: 13px;
+  }
+
+  .sportix-sports .sp-search > button {
+    grid-column: auto;
+
+    min-height: 43px;
+
+    margin-top: 3px;
+  }
+
+  /* MOBILE SECTION HEADINGS */
+
+  .sportix-sports .sp-section {
+    padding: 24px 0 4px;
+  }
+
+  .sportix-sports .sp-section-heading {
+    margin-bottom: 15px;
+  }
+
+  .sportix-sports .sp-heading-row {
+    gap: 10px;
+  }
+
+  .sportix-sports .sp-heading-line {
+    width: 21px;
+  }
+
+  .sportix-sports .sp-heading-row h2 {
+    font-size: 23px;
+  }
+
+  .sportix-sports .sp-section-heading > p {
+    font-size: 12px;
+
+    margin-top: 6px;
+  }
+
+  /* MOBILE SPORTS CARDS */
+
+  .sportix-sports .sp-sport-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .sportix-sports .sp-sport-card {
+    height: 180px;
+
+    border-radius: 11px;
+  }
+
+  .sportix-sports .sp-sport-info {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+
+    gap: 7px;
+  }
+
+  .sportix-sports .sp-sport-info h3 {
+    font-size: 15px;
+  }
+
+  .sportix-sports .sp-sport-info h3 svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .sportix-sports .sp-sport-info p {
+    font-size: 11px;
+  }
+
+  .sportix-sports .sp-small-btn {
+    min-height: 30px;
+
+    padding: 5px 10px;
+
+    font-size: 10px;
+  }
+
+  /* MOBILE POPULAR SPORTS */
+
+  .sportix-sports .sp-popular-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .sportix-sports .sp-popular-card {
+    display: flex;
+
+    flex-direction: column;
+  }
+
+  .sportix-sports .sp-popular-photo {
+    height: 125px;
+
+    min-height: 125px;
+  }
+
+  .sportix-sports .sp-popular-info {
+    flex: 1;
+
+    padding: 12px;
+  }
+
+  .sportix-sports .sp-popular-info h3 {
+    font-size: 15px;
+  }
+
+  .sportix-sports .sp-popular-info p {
+    font-size: 11px;
+  }
+
+  .sportix-sports .sp-popular-meta {
+    font-size: 10px;
+  }
+
+  .sportix-sports .sp-popular-info .sp-btn {
+    min-height: 32px;
+
+    margin-top: auto;
+  }
+
+  /* MOBILE EXPERIENCE CARDS */
+
+  .sportix-sports .sp-experience-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .sportix-sports .sp-experience-card {
+    min-height: 105px;
+
+    align-items: flex-start;
+
+    gap: 8px;
+
+    padding: 13px 10px;
+  }
+
+  .sportix-sports .sp-experience-card h3 {
+    font-size: 12px;
+  }
+
+  .sportix-sports .sp-experience-card p {
+    font-size: 11px;
+  }
+
+  .sportix-sports .sp-experience-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .sportix-sports .sp-experience-arrow {
+    display: none;
+  }
+
+  /* MOBILE WHY BOOK SECTION */
+
+  .sportix-sports .sp-page .sp-why {
+    grid-template-columns: 1fr;
+
+    margin-top: 24px;
+  }
+
+  .sportix-sports .sp-why-intro {
+    min-height: 155px;
+
+    justify-content: flex-start;
+
+    padding: 24px;
+  }
+
+  .sportix-sports .sp-why-intro > div {
+    width: 100%;
+  }
+
+  .sportix-sports .sp-why-intro h2 {
+    font-size: 24px;
+  }
+
+  .sportix-sports .sp-why-intro p {
+    max-width: 250px;
+
+    font-size: 13px;
+  }
+
+  .sportix-sports .sp-why-intro {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(11, 29, 51, 0.95),
+        rgba(11, 29, 51, 0.62)
+      ),
+      url('/images/futsal.jpg')
+        center / cover no-repeat;
+  }
+
+  .sportix-sports .sp-why-intro::after {
+    top: auto;
+    bottom: 0;
+
+    width: 100%;
+    height: 4px;
+  }
+
+  .sportix-sports .sp-benefits {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px 0;
+
+    padding: 20px 10px;
+  }
+
+  .sportix-sports .sp-benefit:nth-child(3) {
+    border-left: 0;
+  }
+
+  .sportix-sports .sp-benefit h3 {
+    font-size: 13px;
+  }
+
+  .sportix-sports .sp-benefit p {
+    font-size: 11px;
+  }
+
+  /* MOBILE FEATURED VENUES */
+
+  .sportix-sports .sp-featured .cards {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  .sportix-sports .sp-featured .imagewrap,
+  .sportix-sports .sp-featured .venue-card-image {
+    height: 170px;
+  }
+
+  .sportix-sports .sp-featured .pad,
+  .sportix-sports .sp-featured .venue-card-body {
+    padding: 14px;
+  }
+
+  .sportix-sports .sp-featured h3 {
+    font-size: 17px;
+  }
+
+  .sportix-sports .sp-featured p {
+    font-size: 12px;
+  }
+
+  .sportix-sports .sp-featured .btn {
+    min-height: 36px;
+
+    font-size: 12px;
+  }
+
+  /* MOBILE PARTNERSHIP BANNER */
+
+  .sportix-sports .sp-page .sp-partner-banner {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 16px;
+
+    margin-top: 23px;
+
+    padding: 24px 20px;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(11, 29, 51, 0.96),
+        rgba(11, 29, 51, 0.70)
+      ),
+      url('/images/badminton.jpg')
+        center / cover no-repeat;
+  }
+
+  .sportix-sports .sp-banner-copy {
+    margin: 0;
+  }
+
+  .sportix-sports .sp-banner-copy h2 {
+    font-size: 24px;
+  }
+
+  .sportix-sports .sp-banner-copy p {
+    font-size: 13px;
+  }
+
+  .sportix-sports .sp-banner-actions {
+    flex-wrap: wrap;
+
+    margin: 0;
+
+    gap: 10px;
+  }
+
+  .sportix-sports .sp-banner-actions .sp-btn {
+    min-height: 37px;
+
+    padding-inline: 15px;
+
+    font-size: 11px;
+  }
+
+  /* MOBILE FINAL CTA */
+
+  .sportix-sports .sp-page .sp-final-banner {
+    min-height: 145px;
+
+    margin-top: 12px;
+    margin-bottom: 10px;
+
+    padding: 23px 17px;
+
+    background:
+      linear-gradient(
+        90deg,
+        rgba(11, 29, 51, 0.92),
+        rgba(11, 29, 51, 0.82)
+      ),
+      url('/images/tennis.jpg')
+        center / cover no-repeat;
+  }
+
+  .sportix-sports .sp-final-banner h2 {
+    font-size: 24px;
+
+    line-height: 1.15;
+  }
+
+  .sportix-sports .sp-final-banner p {
+    margin: 8px 0 12px;
+
+    font-size: 13px;
+  }
+
+  .sportix-sports .sp-final-banner .sp-btn {
+    min-height: 39px;
+
+    padding-inline: 14px;
+  }
+
+  /* MOBILE FOOTER */
+
+  .sportix-sports > footer {
+    padding: 24px 5% 18px;
+  }
+
+  .sportix-sports > footer .footer-top {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+  }
+
+  .sportix-sports > footer .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* ==================================================
+   22. SMALL MOBILE DEVICES
+================================================== */
+
+@media (max-width: 420px) {
+
+  .sportix-sports .sp-hero h1 {
+    font-size: 33px;
+  }
+
+  .sportix-sports .sp-hero-actions .sp-btn {
+    padding-inline: 11px;
+
+    font-size: 11px;
+  }
+
+  .sportix-sports .sp-sport-card {
+    height: 175px;
+  }
+
+  .sportix-sports .sp-sport-info h3 {
+    font-size: 14px;
+  }
+
+  .sportix-sports .sp-popular-info {
+    padding: 10px;
+  }
+
+  .sportix-sports .sp-popular-info h3 {
+    font-size: 13px;
+  }
+
+  .sportix-sports .sp-popular-meta {
+    font-size: 10px;
+  }
+
+  .sportix-sports .sp-experience-card {
+    flex-direction: column;
+  }
+
+  .sportix-sports .sp-banner-actions {
+    width: 100%;
+  }
+
+  .sportix-sports .sp-banner-actions .sp-btn {
+    flex: 1;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .sportix-sports .sp-hero h1 {
+    font-size: 29px;
+  }
+
+  .sportix-sports .sp-hero-actions {
+    gap: 8px;
+  }
+
+  .sportix-sports .sp-heading-row h2 {
+    font-size: 21px;
+  }
+
+  .sportix-sports .sp-heading-line {
+    width: 15px;
+  }
+
+  .sportix-sports .sp-popular-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sportix-sports .sp-banner-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .sportix-sports .sp-banner-actions .sp-btn {
+    width: 100%;
+  }
+
+}
+
+/* ==================================================
+   23. ACCESSIBILITY
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sportix-sports *,
+  .sportix-sports *::before,
+  .sportix-sports *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}
+
+@media (min-width: 1151px) and (max-width: 1200px) {
+  .sportix-sports > header nav {
+    gap: clamp(28.5px, 2.9296875vw, 40.5px);
+  }
+
+  .sportix-sports > header .headright,
+  .sportix-sports > header .head-right {
+    gap: clamp(11.4px, 1.171875vw, 16.2px);
+  }
+}
+
+@media (max-width: 900px) {
+  .sportix-sports > header {
+    gap: 16px;
+  }
+
+  .sportix-sports > header .logo img {
+    width: 115px;
+  }
+
+  .sportix-sports > header nav {
+    gap: 12px;
+  }
+
+  .sportix-sports > header .headright,
+  .sportix-sports > header .head-right {
+    gap: 12px;
+  }
+
+  .sportix-sports > header .btn {
+    min-height: 27px;
+    padding: 6px 16px;
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 760px) {
+  .sportix-sports > header {
+    min-height: 55px;
+    padding: 10px 4%;
+    gap: 16px;
+  }
+
+  .sportix-sports > header nav,
+  .sportix-sports > header nav.open {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .sportix-sports > header nav.open a {
+    display: inline;
+    padding: 8px 0;
+  }
+
+  .sportix-sports > header .headright > .btn.outline,
+  .sportix-sports > header .head-right > .btn.outline {
+    min-height: 27px;
+    padding: 6px 16px;
+    font-size: 11px;
+  }
+
+  .sportix-sports > header .mobile,
+  .sportix-sports > header .mobile-menu {
+    display: none;
+  }
+
+  .sportix-sports > header .headright > .btn:not(.outline),
+  .sportix-sports > header .head-right > .btn:not(.outline) {
+    display: inline-flex;
+  }
+}
+
+/* ==================================================
+   END OF SPORTS.CSS
+================================================== */

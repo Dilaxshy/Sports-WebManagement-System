@@ -1,0 +1,1954 @@
+
+/* ==========================================
+   SPORTIX - ABOUT US PAGE
+   Theme: Midnight Navy + Racing Orange
+========================================== */
+
+.sportix-about {
+  --navy: #0b1d33;
+  --navy-dark: #081a2c;
+  --orange: #f56600;
+  --orange-dark: #c74700;
+  --orange-light: #fff0e4;
+  --white: #ffffff;
+  --background: #f4f7fa;
+  --text: #10192b;
+  --muted: #475569;
+  --border: #dce4ed;
+
+  --u: clamp(0.95px, 0.09765625vw, 1.35px);
+  --content-width: min(90%, 1288px);
+
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--background);
+  color: var(--text);
+
+  font-family:
+    'Plus Jakarta Sans',
+    Inter,
+    Arial,
+    sans-serif;
+
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* ==========================================
+   01. RESET STYLES
+========================================== */
+
+.sportix-about *,
+.sportix-about *::before,
+.sportix-about *::after {
+  box-sizing: border-box;
+}
+
+.sportix-about h1,
+.sportix-about h2,
+.sportix-about h3,
+.sportix-about p {
+  margin: 0;
+}
+
+.sportix-about a {
+  text-decoration: none;
+}
+
+.sportix-about button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sportix-about img {
+  display: block;
+  max-width: 100%;
+}
+
+.sportix-about :is(a, button):focus-visible {
+  outline: 3px solid #2476c6;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   02. BUTTONS
+========================================== */
+
+.sportix-about .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: calc(36 * var(--u));
+
+  padding:
+    calc(8 * var(--u))
+    calc(23 * var(--u));
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  background: linear-gradient(
+    180deg,
+    #e95800,
+    #bd4200
+  );
+
+  color: #ffffff;
+
+  font-size: max(12px, calc(12 * var(--u)));
+  font-weight: 750;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sportix-about .btn:hover {
+  background: #ad3e00;
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+.sportix-about .btn svg {
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+}
+
+.sportix-about .btn.outline {
+  background: transparent;
+
+  color: var(--navy);
+
+  border: 1px solid var(--navy);
+}
+
+/* ==========================================
+   03. HEADER
+   Same design as homepage
+========================================== */
+
+.sportix-about > header {
+  position: relative;
+
+  top: auto;
+  z-index: 30;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: none;
+  height: auto;
+
+  min-height: calc(40 * var(--u));
+
+  margin: 0;
+
+  padding:
+    calc(5 * var(--u))
+    5.2%;
+
+  gap: calc(16 * var(--u));
+
+  background: #f8fafc;
+  color: var(--navy);
+
+  border-bottom: 1px solid var(--border);
+
+  box-shadow: none;
+}
+
+.sportix-about > header .logo {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  color: var(--navy);
+
+  font-weight: 900;
+}
+
+.sportix-about > header .logo img {
+  display: block;
+
+  width: calc(115 * var(--u));
+  height: auto;
+
+  border-radius: 0;
+
+  object-fit: contain;
+
+  /* Recolour the existing green logo */
+
+  filter:
+    hue-rotate(-105deg)
+    saturate(2.4)
+    brightness(1.2);
+
+  mix-blend-mode: multiply;
+}
+
+.sportix-about > header nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: calc(30 * var(--u));
+}
+
+.sportix-about > header nav a {
+  position: relative;
+
+  padding: calc(8 * var(--u)) 0;
+
+  color: var(--text);
+
+  border-bottom: 2px solid transparent;
+
+  font-size: max(11px, calc(11 * var(--u)));
+  font-weight: 750;
+
+  white-space: nowrap;
+}
+
+.sportix-about > header nav a.active,
+.sportix-about > header nav a:hover {
+  color: var(--orange-dark);
+}
+
+.sportix-about > header nav a.active {
+  border-bottom-color: var(--orange);
+}
+
+.sportix-about > header .headright,
+.sportix-about > header .head-right {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: calc(12 * var(--u));
+}
+
+.sportix-about > header .headright > span,
+.sportix-about > header .lang-toggle {
+  color: var(--navy);
+
+  font-size: max(10px, calc(10 * var(--u)));
+
+  white-space: nowrap;
+}
+
+.sportix-about > header .btn {
+  min-height: calc(27 * var(--u));
+
+  padding:
+    calc(6 * var(--u))
+    calc(16 * var(--u));
+
+  border-radius: 7px;
+
+  font-size: max(11px, calc(10.5 * var(--u)));
+}
+
+.sportix-about > header .mobile,
+.sportix-about > header .mobile-menu {
+  display: none;
+
+  width: 36px;
+  height: 36px;
+
+  padding: 6px;
+
+  color: var(--navy);
+  background: var(--white);
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* ==========================================
+   04. ABOUT PAGE CONTAINER
+========================================== */
+
+.sportix-about > .about-page {
+  --u: clamp(0.95px, 0.084vw, 1.15px);
+
+  display: block;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--background);
+  color: var(--text);
+}
+
+.sportix-about .about-page section {
+  margin: 0;
+}
+
+/* ==========================================
+   05. ABOUT HERO SECTION
+   Original layout with navy background
+========================================== */
+
+.sportix-about .about-hero {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  max-width: none;
+
+  min-height: calc(237 * var(--u));
+
+  margin: 0;
+
+  padding:
+    calc(32 * var(--u))
+    6.3%;
+
+  background: var(--navy-dark);
+
+  color: var(--white);
+
+  overflow: hidden;
+}
+
+/* Existing badminton image */
+
+.sportix-about .about-hero-image {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: -3;
+
+  width: 72%;
+  max-width: none;
+  height: 100%;
+
+  margin: 0;
+
+  border-radius: 0;
+
+  object-fit: cover;
+  object-position: center 53%;
+
+  /* Changes green court lighting to blue */
+
+  filter:
+    hue-rotate(55deg)
+    saturate(0.95);
+}
+
+/* Continuous navy gradient */
+
+.sportix-about .about-hero-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -2;
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #081a2c 0%,
+    #081a2c 24%,
+    rgba(8, 26, 44, 0.97) 30%,
+    rgba(8, 26, 44, 0.75) 42%,
+    rgba(8, 26, 44, 0.28) 65%,
+    rgba(8, 26, 44, 0.02) 100%
+  );
+
+  pointer-events: none;
+}
+
+.sportix-about .about-hero-inner {
+  position: relative;
+
+  width: 100%;
+  max-width: 1260px;
+
+  margin: 0 auto;
+}
+
+.sportix-about .about-eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: calc(14 * var(--u));
+
+  margin-bottom: calc(8 * var(--u));
+
+  color: var(--white);
+
+  font-size: calc(14 * var(--u));
+  font-weight: 800;
+
+  letter-spacing: 0.3px;
+}
+
+.sportix-about .about-eyebrow span {
+  display: inline-block;
+
+  width: calc(38 * var(--u));
+  height: 2px;
+
+  background: var(--orange);
+}
+
+.sportix-about .about-hero h1 {
+  margin: 0 0 calc(13 * var(--u));
+
+  color: var(--white);
+
+  font-size: calc(43 * var(--u));
+  font-weight: 900;
+
+  line-height: 1.02;
+  letter-spacing: -1.6px;
+}
+
+.sportix-about .about-hero h1 em {
+  color: #ff862f;
+
+  font-style: normal;
+}
+
+.sportix-about .about-hero p {
+  max-width: calc(490 * var(--u));
+
+  color: #f1f5f9;
+
+  font-size: max(14px, calc(14 * var(--u)));
+
+  line-height: 1.45;
+}
+
+/* ==========================================
+   06. CONTENT WIDTH
+========================================== */
+
+.sportix-about .about-content {
+  width: var(--content-width);
+  max-width: 1288px;
+
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* ==========================================
+   07. ABOUT SPORTIX INTRODUCTION
+   Text left - Football image right
+========================================== */
+
+.sportix-about .about-intro {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.78fr)
+    minmax(0, 1.22fr);
+
+  align-items: center;
+
+  gap: calc(48 * var(--u));
+
+  padding:
+    calc(38 * var(--u))
+    0
+    calc(33 * var(--u));
+}
+
+.sportix-about .about-copy {
+  min-width: 0;
+}
+
+/* Section heading */
+
+.sportix-about .about-copy h2,
+.sportix-about .about-section-heading h2,
+.sportix-about .journey-content > h2 {
+  display: flex;
+  align-items: center;
+
+  gap: calc(15 * var(--u));
+
+  margin: 0 0 calc(13 * var(--u));
+
+  color: var(--text);
+
+  font-size: calc(27 * var(--u));
+  font-weight: 900;
+
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.sportix-about .about-copy h2 strong {
+  color: var(--orange-dark);
+
+  font-weight: 900;
+}
+
+.sportix-about .about-copy h2 > span:not(.about-rule) {
+  order: 0;
+}
+
+.sportix-about .about-copy h2 > .about-rule {
+  order: 1;
+}
+
+/* Orange horizontal line */
+
+.sportix-about .about-rule {
+  display: inline-block;
+
+  width: calc(40 * var(--u));
+  height: 2px;
+
+  flex-shrink: 0;
+
+  background: var(--orange);
+}
+
+.sportix-about .about-copy p {
+  margin: 0 0 calc(12 * var(--u));
+
+  color: var(--text);
+
+  font-size: max(14px, calc(14 * var(--u)));
+
+  line-height: 1.43;
+}
+
+.sportix-about .about-copy .btn {
+  margin-top: calc(3 * var(--u));
+
+  min-height: calc(36 * var(--u));
+
+  padding:
+    calc(8 * var(--u))
+    calc(23 * var(--u));
+}
+
+/* Football photograph */
+
+.sportix-about .about-intro-photo {
+  width: 100%;
+
+  height: calc(260 * var(--u));
+
+  border-radius: calc(15 * var(--u));
+
+  overflow: hidden;
+}
+
+.sportix-about .about-intro-photo img {
+  width: 112%;
+  max-width: none;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: left 55%;
+
+  border-radius: 0;
+}
+
+/* ==========================================
+   08. MISSION, VISION AND VALUES
+========================================== */
+
+.sportix-about .about-pillars {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: calc(20 * var(--u));
+
+  padding:
+    0
+    0
+    calc(26 * var(--u));
+}
+
+.sportix-about .about-pillar {
+  min-width: 0;
+
+  min-height: calc(185 * var(--u));
+
+  padding:
+    calc(20 * var(--u))
+    calc(26 * var(--u));
+
+  background: var(--white);
+
+  border: 1px solid #e3e9ef;
+
+  border-radius: calc(14 * var(--u));
+
+  box-shadow:
+    0 3px 13px rgba(11, 29, 51, 0.06);
+}
+
+/* Middle vision card */
+
+.sportix-about .about-pillar.vision {
+  background: #fff0e4;
+
+  border-color: #ffd9bf;
+
+  box-shadow: none;
+}
+
+/* Icons */
+
+.sportix-about .about-pillar .pillar-icon {
+  display: block;
+
+  width: calc(35 * var(--u));
+  height: calc(35 * var(--u));
+
+  margin-bottom: calc(8 * var(--u));
+
+  color: var(--orange);
+
+  stroke-width: 1.8;
+}
+
+.sportix-about .about-pillar h3 {
+  margin: 0 0 calc(8 * var(--u));
+
+  color: var(--text);
+
+  font-size: calc(20 * var(--u));
+  font-weight: 850;
+
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+}
+
+.sportix-about .about-pillar p {
+  color: var(--text);
+
+  font-size: max(13px, calc(13 * var(--u)));
+
+  line-height: 1.45;
+}
+
+/* Our Values list */
+
+.sportix-about .about-pillar ul {
+  list-style: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+.sportix-about .about-pillar li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: calc(8 * var(--u));
+
+  margin-bottom: calc(6 * var(--u));
+
+  color: var(--text);
+
+  font-size: max(10.5px, calc(10.5 * var(--u)));
+
+  line-height: 1.4;
+}
+
+.sportix-about .about-pillar li:last-child {
+  margin-bottom: 0;
+}
+
+.sportix-about .about-pillar li strong {
+  font-weight: 850;
+}
+
+.sportix-about .about-pillar li svg {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+
+  flex-shrink: 0;
+
+  margin-top: 1px;
+
+  color: var(--orange);
+
+  stroke-width: 3;
+}
+
+/* ==========================================
+   09. WHAT WE DO
+   Four services in one horizontal row
+========================================== */
+
+.sportix-about .about-services {
+  padding:
+    0
+    0
+    calc(26 * var(--u));
+}
+
+.sportix-about .about-section-heading h2 {
+  margin-bottom: calc(6 * var(--u));
+
+  font-size: calc(25 * var(--u));
+}
+
+.sportix-about .about-section-heading > p {
+  max-width: calc(500 * var(--u));
+
+  margin:
+    0
+    0
+    calc(14 * var(--u))
+    calc(22 * var(--u));
+
+  color: var(--text);
+
+  font-size: max(13px, calc(13 * var(--u)));
+
+  line-height: 1.4;
+}
+
+.sportix-about .about-service-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  margin-top: calc(15 * var(--u));
+}
+
+.sportix-about .about-service {
+  position: relative;
+
+  min-width: 0;
+
+  padding:
+    0
+    calc(15 * var(--u))
+    calc(4 * var(--u));
+
+  text-align: center;
+}
+
+/* Vertical dividers between services */
+
+.sportix-about .about-service
++ .about-service::before {
+  content: '';
+
+  position: absolute;
+
+  top: calc(10 * var(--u));
+  bottom: calc(5 * var(--u));
+  left: 0;
+
+  width: 1px;
+
+  background: var(--border);
+}
+
+.sportix-about .about-service > svg {
+  display: block;
+
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+
+  margin:
+    0
+    auto
+    calc(7 * var(--u));
+
+  color: var(--orange);
+
+  stroke-width: 1.8;
+}
+
+.sportix-about .about-service h3 {
+  margin: 0 0 calc(5 * var(--u));
+
+  color: var(--text);
+
+  font-size: calc(15 * var(--u));
+  font-weight: 850;
+
+  line-height: 1.3;
+}
+
+.sportix-about .about-service p {
+  max-width: calc(185 * var(--u));
+
+  margin: 0 auto;
+
+  color: var(--text);
+
+  font-size: max(12px, calc(12 * var(--u)));
+
+  line-height: 1.4;
+}
+
+/* ==========================================
+   10. OUR JOURNEY SECTION
+   Image left - Timeline right
+========================================== */
+
+.sportix-about .about-journey-section {
+  width: 100%;
+
+  background: #f8fafc;
+
+  scroll-margin-top: 20px;
+}
+
+.sportix-about .about-journey {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.69fr)
+    minmax(0, 1.31fr);
+
+  align-items: center;
+
+  gap: calc(44 * var(--u));
+
+  width: min(92%, 1320px);
+
+  margin: 0 auto;
+
+  padding:
+    calc(20 * var(--u))
+    0
+    calc(18 * var(--u));
+}
+
+/* Badminton journey photograph */
+
+.sportix-about .about-journey-photo {
+  width: 100%;
+
+  height: calc(225 * var(--u));
+
+  border-radius: calc(15 * var(--u));
+
+  overflow: hidden;
+}
+
+.sportix-about .about-journey-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: 57% center;
+
+  border-radius: 0;
+
+  filter:
+    hue-rotate(55deg)
+    saturate(0.95);
+}
+
+.sportix-about .journey-content {
+  min-width: 0;
+}
+
+.sportix-about .journey-content > h2 {
+  margin-bottom: calc(6 * var(--u));
+
+  font-size: calc(24 * var(--u));
+}
+
+.sportix-about .journey-content > p {
+  max-width: calc(530 * var(--u));
+
+  margin:
+    0
+    0
+    calc(15 * var(--u))
+    calc(30 * var(--u));
+
+  color: var(--text);
+
+  font-size: max(12px, calc(12.5 * var(--u)));
+
+  line-height: 1.4;
+}
+
+/* ==========================================
+   11. JOURNEY TIMELINE
+========================================== */
+
+.sportix-about .journey-timeline {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: start;
+
+  gap: calc(8 * var(--u));
+
+  margin-top: calc(15 * var(--u));
+}
+
+/* Orange timeline connecting line */
+
+.sportix-about .journey-timeline::before {
+  content: '';
+
+  position: absolute;
+
+  top: calc(20 * var(--u));
+  left: 12.5%;
+  right: 12.5%;
+
+  height: 2px;
+
+  background: var(--orange);
+}
+
+.sportix-about .journey-timeline article {
+  position: relative;
+
+  min-width: 0;
+
+  padding: 0 calc(3 * var(--u));
+
+  text-align: center;
+}
+
+/* Small dots between timeline markers */
+
+.sportix-about .journey-timeline
+article:not(:last-child)::after {
+  content: '';
+
+  position: absolute;
+
+  top: calc(17 * var(--u));
+  right: calc(-8 * var(--u));
+
+  width: calc(7 * var(--u));
+  height: calc(7 * var(--u));
+
+  background: var(--orange-dark);
+
+  border-radius: 50%;
+}
+
+/* Circular icons */
+
+.sportix-about .journey-marker {
+  position: relative;
+
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+
+  margin:
+    0
+    auto
+    calc(10 * var(--u));
+
+  background: var(--white);
+  color: var(--orange);
+
+  border: 1.5px solid var(--orange);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 2px 7px rgba(11, 29, 51, 0.08);
+}
+
+.sportix-about .journey-marker svg {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+
+  stroke-width: 2;
+}
+
+.sportix-about .journey-timeline h3 {
+  margin: 0 0 calc(5 * var(--u));
+
+  color: var(--text);
+
+  font-size: max(11px, calc(12 * var(--u)));
+  font-weight: 850;
+
+  line-height: 1.3;
+}
+
+.sportix-about .journey-timeline p {
+  margin: 0 auto;
+
+  max-width: calc(125 * var(--u));
+
+  color: var(--text);
+
+  font-size: max(11px, calc(11 * var(--u)));
+
+  line-height: 1.4;
+}
+
+/* ==========================================
+   12. SPORTS COMMUNITY BANNER
+========================================== */
+
+.sportix-about .about-bottom {
+  width: min(92%, 1320px);
+
+  margin: 0 auto;
+
+  padding: 0 0 calc(13 * var(--u));
+}
+
+.sportix-about .about-cta {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+
+  grid-template-columns:
+    39%
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: calc(20 * var(--u));
+
+  width: 100%;
+
+  min-height: calc(115 * var(--u));
+
+  margin: 0;
+
+  padding:
+    calc(13 * var(--u))
+    6%;
+
+  background: var(--navy-dark);
+  color: var(--white);
+
+  border-radius: calc(15 * var(--u));
+
+  overflow: hidden;
+}
+
+/* Football photograph on left */
+
+.sportix-about .about-cta-image {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  z-index: -3;
+
+  width: 47%;
+  max-width: none;
+  height: 100%;
+
+  border-radius: 0;
+
+  object-fit: cover;
+  object-position: center 75%;
+}
+
+/* Navy fade over photograph */
+
+.sportix-about .about-cta-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -2;
+
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    rgba(11, 29, 51, 0.02) 0%,
+    rgba(11, 29, 51, 0.15) 23%,
+    rgba(11, 29, 51, 0.60) 34%,
+    #0b1d33 46%,
+    #0b1d33 100%
+  );
+
+  pointer-events: none;
+}
+
+/* Community heading */
+
+.sportix-about .about-cta-copy {
+  position: relative;
+
+  grid-column: 2;
+
+  min-width: 0;
+}
+
+.sportix-about .about-cta h2 {
+  margin: 0 0 calc(7 * var(--u));
+
+  color: var(--white);
+
+  font-size: calc(24 * var(--u));
+  font-weight: 900;
+
+  letter-spacing: -0.8px;
+  line-height: 1.1;
+}
+
+.sportix-about .about-cta h2 em {
+  color: #ff862f;
+
+  font-style: normal;
+}
+
+.sportix-about .about-cta p {
+  max-width: calc(300 * var(--u));
+
+  color: #e2e8f0;
+
+  font-size: max(12px, calc(12 * var(--u)));
+
+  line-height: 1.4;
+}
+
+/* Right side button */
+
+.sportix-about .about-cta-action {
+  position: relative;
+
+  grid-column: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: calc(70 * var(--u));
+
+  padding-left: calc(24 * var(--u));
+
+  border-left: 1px solid #ffffff35;
+}
+
+.sportix-about .about-cta .btn {
+  min-height: calc(38 * var(--u));
+
+  padding:
+    calc(9 * var(--u))
+    calc(25 * var(--u));
+
+  background: linear-gradient(
+    180deg,
+    #e95800,
+    #bd4200
+  );
+
+  border: 1px solid transparent;
+  border-radius: 30px;
+
+  color: var(--white);
+
+  font-size: max(12px, calc(12.5 * var(--u)));
+  font-weight: 850;
+
+  box-shadow:
+    0 4px 16px rgba(245, 102, 0, 0.23);
+}
+
+.sportix-about .about-cta .btn:hover {
+  background: var(--orange-dark);
+}
+
+/* ==========================================
+   13. FOOTER
+   Same theme as homepage
+========================================== */
+
+.sportix-about > footer {
+  display: block;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+
+  padding:
+    calc(12 * var(--u))
+    6.3%
+    calc(9 * var(--u));
+
+  background: var(--navy-dark);
+
+  color: var(--white);
+
+  border-top: 1px solid #718196;
+}
+
+.sportix-about > footer .footer-top {
+  display: grid;
+
+  grid-template-columns:
+    minmax(180px, 1.8fr)
+    repeat(4, minmax(0, 1fr));
+
+  align-items: start;
+
+  width: 100%;
+  max-width: none;
+
+  gap: calc(18 * var(--u));
+
+  margin: 0;
+  padding: 0;
+}
+
+.sportix-about > footer .footer-brand {
+  min-width: 0;
+}
+
+.sportix-about > footer .logo {
+  display: inline-flex;
+
+  margin: 0 0 calc(6 * var(--u));
+}
+
+.sportix-about > footer .logo img {
+  width: calc(110 * var(--u));
+  height: auto;
+
+  border-radius: 0;
+
+  object-fit: contain;
+
+  filter:
+    grayscale(1)
+    invert(1)
+    brightness(1.8);
+
+  mix-blend-mode: screen;
+}
+
+.sportix-about > footer h4 {
+  margin: 0 0 calc(5 * var(--u));
+
+  color: var(--white);
+
+  font-size: max(12px, calc(11 * var(--u)));
+  font-weight: 800;
+}
+
+.sportix-about > footer .footer-col a {
+  display: block;
+
+  width: fit-content;
+
+  margin: 3px 0;
+
+  color: #f1f5f9;
+
+  font-size: max(11px, calc(10 * var(--u)));
+  font-weight: 500;
+
+  line-height: 1.3;
+}
+
+.sportix-about > footer .footer-col a:hover {
+  color: #ffad75;
+}
+
+.sportix-about > footer p {
+  color: #dce7f1;
+
+  font-size: max(11px, calc(10 * var(--u)));
+
+  line-height: 1.4;
+}
+
+/* Social media */
+
+.sportix-about > footer .footer-social {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-top: 8px;
+}
+
+.sportix-about > footer .footer-social a {
+  display: grid;
+  place-items: center;
+
+  width: 27px;
+  height: 27px;
+
+  margin: 0;
+
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+
+  color: var(--white);
+
+  font-size: 9px;
+}
+
+/* Copyright */
+
+.sportix-about > footer .footer-bottom {
+  width: 100%;
+  max-width: none;
+
+  margin: calc(12 * var(--u)) 0 0;
+
+  padding: calc(8 * var(--u)) 0 0;
+
+  border-top: 1px solid #ffffff35;
+
+  text-align: left;
+}
+
+.sportix-about > footer .footer-bottom small {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+
+  color: #dce7f1;
+
+  font-size: max(10px, calc(9 * var(--u)));
+}
+
+/* ==========================================
+   14. DEMO PORTALS BUTTON
+========================================== */
+
+body:has(.sportix-about) .demolink {
+  background: #0b1d33;
+  color: #ffffff;
+  border-color: #0b1d33;
+}
+
+/* ==========================================
+   15. LAPTOP RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1150px) {
+
+  .sportix-about > header nav {
+    gap: 18px;
+  }
+
+  .sportix-about > header .headright,
+  .sportix-about > header .head-right {
+    gap: 8px;
+  }
+
+  .sportix-about .about-intro {
+    gap: 30px;
+  }
+
+  .sportix-about .about-pillar {
+    padding: 18px 20px;
+  }
+
+  .sportix-about .about-journey {
+    gap: 26px;
+  }
+
+  .sportix-about .about-cta-action {
+    padding-left: 15px;
+  }
+
+}
+
+/* ==========================================
+   16. TABLET RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+  .sportix-about {
+    --u: 1px;
+    --content-width: 92%;
+  }
+
+  .sportix-about > .about-page {
+    --u: 1px;
+  }
+
+  .sportix-about > header {
+    min-height: 55px;
+
+    padding: 10px 4%;
+  }
+
+  .sportix-about > header nav {
+    gap: 12px;
+  }
+
+  .sportix-about > header .lang-toggle,
+  .sportix-about > header .headright > span {
+    display: none;
+  }
+
+  .sportix-about .about-hero {
+    min-height: 250px;
+
+    padding: 30px 5%;
+  }
+
+  .sportix-about .about-hero-image {
+    width: 82%;
+  }
+
+  .sportix-about .about-hero h1 {
+    font-size: 40px;
+  }
+
+  .sportix-about .about-intro {
+    gap: 22px;
+
+    padding: 30px 0;
+  }
+
+  .sportix-about .about-intro-photo {
+    height: 250px;
+  }
+
+  .sportix-about .about-copy p {
+    font-size: 13px;
+  }
+
+  .sportix-about .about-pillars {
+    gap: 12px;
+  }
+
+  .sportix-about .about-pillar {
+    min-height: 190px;
+
+    padding: 16px;
+  }
+
+  .sportix-about .about-pillar h3 {
+    font-size: 18px;
+  }
+
+  .sportix-about .about-pillar p {
+    font-size: 12px;
+  }
+
+  .sportix-about .about-service {
+    padding-inline: 10px;
+  }
+
+  .sportix-about .about-journey {
+    grid-template-columns:
+      35%
+      minmax(0, 1fr);
+
+    gap: 20px;
+  }
+
+  .sportix-about .about-cta {
+    grid-template-columns:
+      28%
+      minmax(0, 1fr)
+      auto;
+
+    gap: 14px;
+
+    padding: 20px 4%;
+  }
+
+  .sportix-about .about-cta h2 {
+    font-size: 22px;
+  }
+
+  .sportix-about .about-cta-action {
+    padding-left: 12px;
+  }
+
+  .sportix-about > footer {
+    padding: 22px 4%;
+  }
+
+  .sportix-about > footer .footer-top {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+/* ==========================================
+   17. MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 760px) {
+
+  .sportix-about {
+    --u: 1px;
+    --content-width: 92%;
+  }
+
+  /* Header */
+
+  .sportix-about > header {
+    min-height: 60px;
+
+    padding: 10px 4%;
+
+    gap: 10px;
+  }
+
+  .sportix-about > header .logo img {
+    width: 115px;
+  }
+
+  .sportix-about > header nav {
+    display: none;
+  }
+
+  .sportix-about > header .mobile,
+  .sportix-about > header .mobile-menu {
+    display: grid;
+    place-items: center;
+  }
+
+  .sportix-about > header .headright,
+  .sportix-about > header .head-right {
+    gap: 6px;
+  }
+
+  .sportix-about > header
+  .headright > .btn.outline,
+
+  .sportix-about > header
+  .head-right > .btn.outline {
+    display: inline-flex;
+
+    min-height: 33px;
+
+    padding: 7px 10px;
+
+    font-size: 11px;
+  }
+
+  .sportix-about > header
+  .headright > .btn:not(.outline),
+
+  .sportix-about > header
+  .head-right > .btn:not(.outline) {
+    display: none;
+  }
+
+  /* Mobile navigation menu */
+
+  .sportix-about > header nav.open {
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+
+    padding: 12px 5%;
+
+    background: var(--white);
+
+    box-shadow:
+      0 5px 15px rgba(11, 29, 51, 0.12);
+  }
+
+  .sportix-about > header nav.open a {
+    padding: 12px 5px;
+  }
+
+  /* Hero */
+
+  .sportix-about .about-hero {
+    min-height: 275px;
+
+    padding: 30px 5%;
+  }
+
+  .sportix-about .about-hero-image {
+    width: 100%;
+
+    object-position: 65% center;
+  }
+
+  .sportix-about .about-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(8, 26, 44, 0.97),
+      rgba(8, 26, 44, 0.80) 60%,
+      rgba(8, 26, 44, 0.38)
+    );
+  }
+
+  .sportix-about .about-eyebrow {
+    font-size: 12px;
+  }
+
+  .sportix-about .about-hero h1 {
+    font-size: clamp(32px, 8.5vw, 43px);
+
+    line-height: 1.06;
+
+    letter-spacing: -1px;
+  }
+
+  .sportix-about .about-hero p {
+    max-width: 330px;
+
+    font-size: 14px;
+  }
+
+  .sportix-about .desktop-break {
+    display: none;
+  }
+
+  /* About introduction */
+
+  .sportix-about .about-intro {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+
+    padding: 26px 0;
+  }
+
+  .sportix-about .about-intro-photo {
+    height: 210px;
+
+    grid-row: 1;
+  }
+
+  .sportix-about .about-copy h2,
+  .sportix-about .about-section-heading h2,
+  .sportix-about .journey-content > h2 {
+    gap: 10px;
+
+    font-size: 24px;
+  }
+
+  .sportix-about .about-rule {
+    width: 28px;
+  }
+
+  .sportix-about .about-copy p {
+    font-size: 14px;
+
+    line-height: 1.6;
+  }
+
+  .sportix-about .about-copy .btn {
+    min-height: 39px;
+  }
+
+  /* Mission, vision and values */
+
+  .sportix-about .about-pillars {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+
+    padding-bottom: 25px;
+  }
+
+  .sportix-about .about-pillar {
+    min-height: 0;
+
+    padding: 20px;
+  }
+
+  .sportix-about .about-pillar h3 {
+    font-size: 20px;
+  }
+
+  .sportix-about .about-pillar p {
+    font-size: 14px;
+  }
+
+  .sportix-about .about-pillar li {
+    font-size: 13px;
+  }
+
+  /* What We Do */
+
+  .sportix-about .about-services {
+    padding-bottom: 25px;
+  }
+
+  .sportix-about .about-section-heading > p {
+    margin-left: 0;
+
+    font-size: 13px;
+  }
+
+  .sportix-about .about-service-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    row-gap: 25px;
+
+    margin-top: 20px;
+  }
+
+  .sportix-about .about-service {
+    padding-inline: 10px;
+  }
+
+  .sportix-about .about-service:nth-child(3)::before {
+    display: none;
+  }
+
+  .sportix-about .about-service h3 {
+    font-size: 14px;
+  }
+
+  .sportix-about .about-service p {
+    font-size: 12px;
+  }
+
+  /* Our Journey */
+
+  .sportix-about .about-journey {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+
+    padding: 20px 0 25px;
+  }
+
+  .sportix-about .about-journey-photo {
+    height: 210px;
+  }
+
+  .sportix-about .journey-content > p {
+    margin-left: 0;
+
+    font-size: 13px;
+  }
+
+  .sportix-about .journey-timeline {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px 12px;
+  }
+
+  .sportix-about .journey-timeline::before,
+  .sportix-about .journey-timeline article::after {
+    display: none;
+  }
+
+  .sportix-about .journey-marker {
+    width: 44px;
+    height: 44px;
+  }
+
+  .sportix-about .journey-timeline h3 {
+    font-size: 13px;
+  }
+
+  .sportix-about .journey-timeline p {
+    max-width: 150px;
+
+    font-size: 12px;
+  }
+
+  /* Community banner */
+
+  .sportix-about .about-cta {
+    grid-template-columns: 1fr;
+
+    gap: 16px;
+
+    min-height: 210px;
+
+    padding: 25px 20px;
+
+    border-radius: 14px;
+  }
+
+  .sportix-about .about-cta-image {
+    width: 100%;
+  }
+
+  .sportix-about .about-cta-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(11, 29, 51, 0.94),
+      rgba(11, 29, 51, 0.77)
+    );
+  }
+
+  .sportix-about .about-cta-copy {
+    grid-column: 1;
+  }
+
+  .sportix-about .about-cta h2 {
+    font-size: 26px;
+  }
+
+  .sportix-about .about-cta p {
+    font-size: 13px;
+  }
+
+  .sportix-about .about-cta-action {
+    grid-column: 1;
+
+    justify-content: flex-start;
+
+    min-height: 0;
+
+    padding: 0;
+
+    border: none;
+  }
+
+  .sportix-about .about-cta .btn {
+    min-height: 40px;
+  }
+
+  /* Footer */
+
+  .sportix-about > footer {
+    padding: 24px 5% 18px;
+  }
+
+  .sportix-about > footer .footer-top {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+  }
+
+  .sportix-about > footer .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* ==========================================
+   18. SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 420px) {
+
+  .sportix-about .about-hero {
+    min-height: 260px;
+  }
+
+  .sportix-about .about-hero h1 {
+    font-size: 35px;
+  }
+
+  .sportix-about .about-intro-photo,
+  .sportix-about .about-journey-photo {
+    height: 190px;
+  }
+
+  .sportix-about .about-service {
+    padding-inline: 7px;
+  }
+
+  .sportix-about .about-service h3 {
+    font-size: 13px;
+  }
+
+  .sportix-about .about-cta h2 {
+    font-size: 24px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .sportix-about .about-hero h1 {
+    font-size: 30px;
+  }
+
+  .sportix-about .about-pillars {
+    gap: 12px;
+  }
+
+  .sportix-about .about-pillar {
+    padding: 16px;
+  }
+
+}
+
+/* ==========================================
+   19. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sportix-about *,
+  .sportix-about *::before,
+  .sportix-about *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}
+
+/* ==========================================
+   END OF ABOUT.CSS
+========================================== */

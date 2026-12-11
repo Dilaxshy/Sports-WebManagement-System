@@ -1,0 +1,2264 @@
+
+/* ==========================================
+   VENUE DETAILS AND COURT BOOKING
+
+   Midnight Navy + Racing Orange
+========================================== */
+
+#root main.sportix-venue-detail {
+  --vd-navy: #0b1d33;
+  --vd-dark: #081a2c;
+  --vd-orange: #f56600;
+  --vd-orange-dark: #c74700;
+  --vd-orange-light: #fff0e4;
+  --vd-white: #ffffff;
+  --vd-background: #f4f7fa;
+  --vd-text: #10192b;
+  --vd-muted: #475569;
+  --vd-border: #dce4ed;
+
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 70vh;
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+  color: var(--vd-text);
+
+  font-family:
+    'Plus Jakarta Sans',
+    Inter,
+    Arial,
+    sans-serif;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   01. RESET STYLES
+========================================== */
+
+.sportix-venue-detail *,
+.sportix-venue-detail *::before,
+.sportix-venue-detail *::after {
+  box-sizing: border-box;
+}
+
+.sportix-venue-detail
+:is(h1, h2, h3, p, section, dl, dd) {
+  margin: 0;
+}
+
+.sportix-venue-detail img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.sportix-venue-detail a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sportix-venue-detail
+:is(button, input, select) {
+  font-family: inherit;
+}
+
+.sportix-venue-detail button {
+  cursor: pointer;
+}
+
+.sportix-venue-detail button:disabled {
+  cursor: not-allowed;
+}
+
+.sportix-venue-detail
+:is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--vd-orange);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   02. PAGE CONTAINER
+========================================== */
+
+.sportix-venue-detail .vd-container {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+
+  margin: 0 auto;
+  padding: 22px 2.8% 42px;
+}
+
+/* ==========================================
+   03. BREADCRUMB
+========================================== */
+
+.sportix-venue-detail .vd-breadcrumb {
+  position: static;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  width: 100%;
+
+  margin: 0 0 18px;
+  padding: 0;
+
+  color: var(--vd-muted);
+  background: transparent;
+
+  font-size: 13px;
+}
+
+.sportix-venue-detail .vd-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--vd-navy);
+}
+
+.sportix-venue-detail
+.vd-breadcrumb a:first-child {
+  color: var(--vd-orange-dark);
+}
+
+.sportix-venue-detail .vd-breadcrumb strong {
+  color: var(--vd-navy);
+  font-weight: 750;
+}
+
+/* ==========================================
+   04. MAIN TWO-COLUMN LAYOUT
+========================================== */
+
+.sportix-venue-detail .vd-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 2.15fr)
+    minmax(330px, 1fr);
+
+  align-items: start;
+
+  gap: 28px;
+  width: 100%;
+}
+
+.sportix-venue-detail
+:is(.vd-information, .vd-booking-column) {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   05. VENUE OVERVIEW
+========================================== */
+
+.sportix-venue-detail .vd-overview {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.55fr)
+    minmax(0, 1fr);
+
+  align-items: start;
+  gap: 20px;
+  width: 100%;
+}
+
+/* ==========================================
+   06. PHOTO GALLERY
+========================================== */
+
+.sportix-venue-detail .vd-gallery {
+  min-width: 0;
+  width: 100%;
+}
+
+.sportix-venue-detail .vd-gallery-main {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  background: var(--vd-background);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(11, 29, 51, 0.08);
+}
+
+#root .sportix-venue-detail .vd-main-photo {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 0;
+  filter: none;
+}
+
+/* IMAGE PLACEHOLDER */
+
+.sportix-venue-detail .vd-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: 100%;
+  height: 100%;
+
+  background: #e8eff6;
+  color: var(--vd-muted);
+
+  font-size: 12px;
+}
+
+/* ==========================================
+   07. FAVOURITE BUTTON
+========================================== */
+
+#root .sportix-venue-detail .vd-heart {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  color: #ffffff;
+  background: rgba(8, 26, 44, 0.65);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+
+  backdrop-filter: blur(5px);
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+#root .sportix-venue-detail .vd-heart:hover,
+#root .sportix-venue-detail .vd-heart.is-favourite {
+  color: #ffffff;
+  background: var(--vd-orange-dark);
+}
+
+/* ==========================================
+   08. GALLERY ARROWS
+========================================== */
+
+#root .sportix-venue-detail .vd-gallery-arrow {
+  position: absolute;
+  top: 50%;
+
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  transform: translateY(-50%);
+
+  color: var(--vd-navy);
+  background: #ffffff;
+
+  border: 0;
+  border-radius: 50%;
+
+  box-shadow:
+    0 3px 9px rgba(0, 0, 0, 0.16);
+}
+
+.sportix-venue-detail .vd-prev {
+  left: 12px;
+}
+
+.sportix-venue-detail .vd-next {
+  right: 12px;
+}
+
+#root .sportix-venue-detail
+.vd-gallery-arrow:hover {
+  background: var(--vd-orange-dark);
+  color: #ffffff;
+}
+
+/* IMAGE COUNT */
+
+.sportix-venue-detail .vd-image-count {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+
+  padding: 5px 10px;
+
+  color: #ffffff;
+  background: rgba(8, 26, 44, 0.75);
+
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* ==========================================
+   09. GALLERY THUMBNAILS
+========================================== */
+
+.sportix-venue-detail .vd-thumbnails {
+  display: flex;
+
+  gap: 8px;
+
+  width: 100%;
+  margin-top: 8px;
+  padding: 2px;
+
+  overflow-x: auto;
+}
+
+#root .sportix-venue-detail .vd-thumbnail {
+  flex: 0 0 calc((100% - 32px) / 5);
+
+  min-width: 60px;
+  max-width: 110px;
+  aspect-ratio: 1.55;
+
+  margin: 0;
+  padding: 2px;
+
+  background: #ffffff;
+
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+
+  overflow: hidden;
+  box-shadow: none;
+}
+
+#root .sportix-venue-detail
+.vd-thumbnail.active {
+  border-color: var(--vd-orange);
+}
+
+.sportix-venue-detail .vd-thumbnail img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ==========================================
+   10. VENUE INFORMATION
+========================================== */
+
+.sportix-venue-detail .vd-venue-info {
+  min-width: 0;
+
+  padding: 4px 0 0;
+}
+
+#root .sportix-venue-detail .vd-venue-info h1 {
+  margin: 0 0 12px;
+
+  color: var(--vd-navy);
+
+  font-size: clamp(26px, 2vw, 36px);
+  font-weight: 850;
+
+  letter-spacing: -0.8px;
+  line-height: 1.16;
+
+  overflow-wrap: anywhere;
+}
+
+/* VENUE RATING */
+
+.sportix-venue-detail .vd-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 7px;
+  margin: 0 0 9px;
+
+  font-size: 14px;
+}
+
+.sportix-venue-detail .vd-rating > svg {
+  flex-shrink: 0;
+  color: #ed9c00;
+}
+
+.sportix-venue-detail .vd-rating strong {
+  color: var(--vd-navy);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.sportix-venue-detail .vd-rating span {
+  color: var(--vd-muted);
+}
+
+.sportix-venue-detail .vd-not-rated {
+  margin-bottom: 9px;
+  font-size: 13px;
+  color: var(--vd-muted);
+}
+
+/* VENUE LOCATION */
+
+.sportix-venue-detail .vd-location {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  margin-bottom: 15px;
+
+  color: var(--vd-muted);
+  font-size: 15px;
+}
+
+.sportix-venue-detail .vd-location svg {
+  flex-shrink: 0;
+  color: var(--vd-orange-dark);
+}
+
+/* SPORT TAGS */
+
+.sportix-venue-detail .vd-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  margin-bottom: 18px;
+}
+
+.sportix-venue-detail .vd-tags > span {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 12px;
+
+  color: #923500;
+  background: var(--vd-orange-light);
+
+  border-radius: 25px;
+
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* VENUE DESCRIPTION */
+
+.sportix-venue-detail .vd-description {
+  margin-bottom: 23px;
+
+  color: #334155;
+
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   11. AMENITIES
+========================================== */
+
+.sportix-venue-detail .vd-amenities {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.sportix-venue-detail .vd-amenity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  flex: 1 1 43px;
+
+  gap: 7px;
+  max-width: 80px;
+
+  text-align: center;
+}
+
+.sportix-venue-detail .vd-amenity svg {
+  color: var(--vd-orange-dark);
+  stroke-width: 1.8;
+}
+
+.sportix-venue-detail .vd-amenity span {
+  color: var(--vd-navy);
+
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.sportix-venue-detail .vd-data-note {
+  display: block;
+  margin-top: 9px;
+
+  color: var(--vd-muted);
+  font-size: 11px;
+}
+
+/* ==========================================
+   12. SECTION HEADINGS
+========================================== */
+
+.sportix-venue-detail .vd-section {
+  margin-top: 24px;
+  width: 100%;
+}
+
+.sportix-venue-detail .vd-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin: 0 0 13px;
+}
+
+#root .sportix-venue-detail .vd-section-heading h2 {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+  margin: 0;
+
+  color: var(--vd-navy);
+
+  font-size: clamp(19px, 1.5vw, 24px);
+  font-weight: 850;
+
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+}
+
+.sportix-venue-detail .vd-heading-line {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 28px;
+  height: 3px;
+
+  background: var(--vd-orange);
+
+  border-radius: 4px;
+}
+
+/* ==========================================
+   13. COURT OPTIONS
+========================================== */
+
+.sportix-venue-detail .vd-courts {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 13px;
+  width: 100%;
+}
+
+#root .sportix-venue-detail .vd-court-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  width: 100%;
+  min-width: 0;
+
+  margin: 0;
+  padding: 12px;
+
+  color: var(--vd-navy);
+  background: #ffffff;
+
+  border: 1.5px solid var(--vd-border);
+  border-radius: 14px;
+
+  text-align: left;
+  white-space: normal;
+
+  box-shadow:
+    0 3px 10px rgba(11, 29, 51, 0.04);
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#root .sportix-venue-detail .vd-court-card:hover {
+  border-color: var(--vd-orange);
+}
+
+#root .sportix-venue-detail .vd-court-card.active {
+  background: #fff8f2;
+  border-color: var(--vd-orange);
+
+  box-shadow:
+    0 4px 14px rgba(245, 102, 0, 0.08);
+}
+
+/* COURT IMAGE */
+
+.sportix-venue-detail .vd-court-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 2.2;
+
+  background: var(--vd-background);
+
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.sportix-venue-detail .vd-court-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* COURT SELECTION INDICATOR */
+
+.sportix-venue-detail .vd-court-check {
+  position: absolute;
+
+  top: 7px;
+  right: 7px;
+
+  display: grid;
+  place-items: center;
+
+  width: 23px;
+  height: 23px;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  border: 1.5px solid #94a3b8;
+  border-radius: 50%;
+}
+
+.sportix-venue-detail
+.vd-court-card.active .vd-court-check {
+  color: #ffffff;
+  background: var(--vd-orange-dark);
+  border-color: var(--vd-orange-dark);
+}
+
+/* COURT INFORMATION */
+
+.sportix-venue-detail .vd-court-body {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  padding-top: 11px;
+}
+
+#root .sportix-venue-detail .vd-court-body h3 {
+  margin: 0 0 4px;
+
+  color: var(--vd-navy);
+
+  font-size: 17px;
+  font-weight: 800;
+
+  overflow-wrap: anywhere;
+}
+
+#root .sportix-venue-detail .vd-court-body p {
+  margin: 0 0 12px;
+
+  color: var(--vd-muted);
+
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.sportix-venue-detail .vd-court-price {
+  margin-top: auto;
+  padding: 8px 5px;
+
+  background: var(--vd-background);
+  color: var(--vd-navy);
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+.sportix-venue-detail
+.vd-court-card.active .vd-court-price {
+  background: #ffe6d4;
+}
+
+.sportix-venue-detail .vd-court-price strong {
+  font-size: 15px;
+  font-weight: 850;
+}
+
+/* ==========================================
+   14. VENUE FACILITIES
+========================================== */
+
+.sportix-venue-detail .vd-facilities {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+.sportix-venue-detail .vd-facility {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+  padding: 9px 12px;
+
+  color: var(--vd-navy);
+  background: #ffffff;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sportix-venue-detail .vd-facility svg {
+  color: var(--vd-orange-dark);
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   15. LOCATION AND REVIEWS
+========================================== */
+
+.sportix-venue-detail .vd-location-reviews {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.05fr);
+
+  gap: 20px;
+  margin-top: 26px;
+}
+
+.sportix-venue-detail .vd-location-review-item {
+  min-width: 0;
+}
+
+/* ==========================================
+   16. MAP PANEL
+========================================== */
+
+.sportix-venue-detail .vd-map-panel {
+  background: #ffffff;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+.sportix-venue-detail .vd-map-panel iframe {
+  display: block;
+
+  width: 100%;
+  height: 175px;
+
+  border: none;
+
+  background: #e8eff6;
+}
+
+.sportix-venue-detail .vd-map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 9px;
+  padding: 12px;
+}
+
+.sportix-venue-detail .vd-map-address {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: var(--vd-navy);
+  font-size: 12px;
+}
+
+.sportix-venue-detail .vd-map-address svg {
+  flex-shrink: 0;
+  color: var(--vd-orange-dark);
+}
+
+.sportix-venue-detail .vd-map-link {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+  padding: 6px 9px;
+
+  color: var(--vd-orange-dark);
+
+  border: 1px solid var(--vd-orange-dark);
+  border-radius: 6px;
+
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.sportix-venue-detail .vd-map-link:hover {
+  color: #ffffff;
+  background: var(--vd-orange-dark);
+}
+
+.sportix-venue-detail .vd-map-note {
+  display: block;
+  padding: 0 12px 10px;
+
+  color: var(--vd-muted);
+  font-size: 10px;
+}
+
+/* ==========================================
+   17. REVIEW PANEL
+========================================== */
+
+.sportix-venue-detail .vd-review-panel {
+  padding: 14px;
+
+  background: #ffffff;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 12px;
+}
+
+.sportix-venue-detail .vd-rating-overview {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr);
+
+  align-items: center;
+  gap: 16px;
+}
+
+.sportix-venue-detail .vd-rating-score > strong {
+  color: var(--vd-navy);
+
+  font-size: 34px;
+  font-weight: 850;
+}
+
+.sportix-venue-detail .vd-rating-score > span {
+  font-size: 16px;
+  color: var(--vd-muted);
+}
+
+.sportix-venue-detail .vd-rating-score > small {
+  display: block;
+
+  margin-top: 6px;
+
+  color: var(--vd-muted);
+  font-size: 11px;
+}
+
+/* STAR GROUP */
+
+.sportix-venue-detail .vd-stars {
+  display: flex;
+  align-items: center;
+
+  gap: 2px;
+  color: #ed9c00;
+}
+
+/* RATING PROGRESS BARS */
+
+.sportix-venue-detail .vd-rating-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sportix-venue-detail .vd-rating-row {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+  font-size: 11px;
+}
+
+.sportix-venue-detail .vd-rating-row > svg {
+  color: #ed9c00;
+  flex-shrink: 0;
+}
+
+.sportix-venue-detail .vd-rating-track {
+  flex: 1;
+
+  height: 6px;
+
+  background: #e2e8f0;
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.sportix-venue-detail .vd-rating-track > div {
+  height: 100%;
+
+  background: var(--vd-orange);
+  border-radius: 20px;
+}
+
+.sportix-venue-detail .vd-rating-row small {
+  width: 28px;
+
+  text-align: right;
+  font-size: 10px;
+}
+
+.sportix-venue-detail .vd-review-note {
+  margin: 8px 0;
+
+  color: var(--vd-muted);
+  font-size: 11px;
+}
+
+/* INDIVIDUAL REVIEW */
+
+.sportix-venue-detail .vd-review {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin-top: 13px;
+  padding-top: 13px;
+
+  border-top: 1px solid var(--vd-border);
+}
+
+.sportix-venue-detail .vd-review-avatar {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 35px;
+  height: 35px;
+
+  color: #ffffff;
+  background: var(--vd-navy);
+
+  border-radius: 50%;
+
+  font-weight: 750;
+}
+
+.sportix-venue-detail .vd-review-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sportix-venue-detail .vd-review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 7px;
+  margin-bottom: 3px;
+}
+
+.sportix-venue-detail .vd-review-top strong {
+  font-size: 13px;
+}
+
+.sportix-venue-detail .vd-review-content small {
+  color: var(--vd-muted);
+  font-size: 10px;
+}
+
+.sportix-venue-detail .vd-review-content p {
+  margin-top: 5px;
+
+  font-size: 13px;
+  line-height: 1.55;
+
+  overflow-wrap: anywhere;
+}
+
+.sportix-venue-detail .vd-empty-reviews {
+  margin-top: 15px;
+  padding: 12px;
+
+  color: var(--vd-muted);
+  background: var(--vd-background);
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* REVIEW NAVIGATION */
+
+.sportix-venue-detail .vd-review-navigation {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 7px;
+  margin-top: 8px;
+}
+
+#root .sportix-venue-detail
+.vd-review-navigation button {
+  display: grid;
+  place-items: center;
+
+  width: 26px;
+  height: 26px;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--vd-background);
+  color: var(--vd-navy);
+
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+/* ==========================================
+   18. STICKY BOOKING PANEL
+========================================== */
+
+.sportix-venue-detail .vd-booking-column {
+  position: sticky;
+  top: 95px;
+}
+
+.sportix-venue-detail .vd-booking-card {
+  width: 100%;
+
+  background: #ffffff;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 15px;
+
+  box-shadow:
+    0 8px 26px rgba(11, 29, 51, 0.09);
+
+  overflow: hidden;
+}
+
+/* BOOKING PANEL HEADER */
+
+.sportix-venue-detail .vd-booking-header {
+  position: relative;
+
+  min-height: 95px;
+
+  padding: 19px 22px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      120deg,
+      #0b1d33,
+      #173a55
+    );
+
+  overflow: hidden;
+}
+
+#root .sportix-venue-detail .vd-booking-header h2 {
+  position: relative;
+
+  margin: 0 0 6px;
+
+  color: #ffffff;
+
+  font-size: 25px;
+  font-weight: 850;
+
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+}
+
+.sportix-venue-detail .vd-booking-header p {
+  position: relative;
+
+  max-width: 240px;
+
+  color: #e2e8f0;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sportix-venue-detail .vd-booking-watermark {
+  position: absolute;
+
+  right: 15px;
+  top: 6px;
+
+  color: #ff8a24;
+  opacity: 0.22;
+
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
+
+/* ==========================================
+   19. BOOKING FORM
+========================================== */
+
+#root .sportix-venue-detail .vd-booking-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  gap: 15px;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sportix-venue-detail .vd-field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+#root .sportix-venue-detail .vd-field > label {
+  display: block;
+  margin: 0;
+  padding: 0;
+
+  color: var(--vd-navy);
+
+  font-size: 15px;
+  font-weight: 750;
+}
+
+/* ==========================================
+   20. BOOKING INPUTS
+========================================== */
+
+.sportix-venue-detail .vd-input-wrapper {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+
+  min-height: 43px;
+
+  padding: 0 12px;
+
+  background: #fbfcfe;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+}
+
+.sportix-venue-detail .vd-input-wrapper > svg {
+  flex-shrink: 0;
+  color: var(--vd-orange-dark);
+}
+
+#root .sportix-venue-detail
+.vd-input-wrapper :is(select, input) {
+  display: block;
+  flex: 1;
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  height: 42px;
+
+  margin: 0;
+  padding: 0 2px;
+
+  color: var(--vd-navy);
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  outline: none;
+  box-shadow: none;
+
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sportix-venue-detail
+.vd-input-wrapper:focus-within {
+  background: #ffffff;
+
+  border-color: var(--vd-orange);
+
+  box-shadow:
+    0 0 0 3px rgba(245, 102, 0, 0.1);
+}
+
+/* ==========================================
+   21. TIME SLOT SECTION
+========================================== */
+
+.sportix-venue-detail .vd-time-fieldset {
+  width: 100%;
+  min-width: 0;
+  min-inline-size: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+}
+
+.sportix-venue-detail .vd-time-fieldset legend {
+  margin-bottom: 9px;
+
+  color: var(--vd-navy);
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* SLOT LEGEND */
+
+.sportix-venue-detail .vd-slot-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-bottom: 12px;
+}
+
+.sportix-venue-detail .vd-slot-legend > span {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  color: var(--vd-muted);
+  font-size: 11px;
+}
+
+.sportix-venue-detail .vd-dot {
+  display: block;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+}
+
+.sportix-venue-detail .vd-dot.available {
+  background: #16a34a;
+}
+
+.sportix-venue-detail .vd-dot.unavailable {
+  background: #cbd5e1;
+}
+
+.sportix-venue-detail .vd-dot.selected {
+  background: var(--vd-orange);
+}
+
+/* ==========================================
+   22. TIME SLOT GRID
+========================================== */
+
+.sportix-venue-detail .vd-slots {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 8px;
+  width: 100%;
+}
+
+#root .sportix-venue-detail .vd-slot {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  min-height: 38px;
+
+  margin: 0;
+  padding: 7px 3px;
+
+  color: var(--vd-navy);
+  background: #ffffff;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  box-shadow: none;
+
+  font-size: 13px;
+  font-weight: 650;
+
+  text-align: center;
+  white-space: nowrap;
+}
+
+#root .sportix-venue-detail
+.vd-slot:not(:disabled):hover {
+  border-color: var(--vd-orange);
+  background: var(--vd-orange-light);
+}
+
+#root .sportix-venue-detail .vd-slot.active {
+  color: #ffffff;
+
+  background: var(--vd-orange-dark);
+
+  border-color: var(--vd-orange-dark);
+}
+
+#root .sportix-venue-detail .vd-slot.active:hover {
+  color: #ffffff;
+  background: #a83c00;
+}
+
+#root .sportix-venue-detail .vd-slot:disabled {
+  color: #94a3b8;
+  background: #e9eef3;
+
+  border-color: #e2e8f0;
+
+  text-decoration: line-through;
+
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.sportix-venue-detail .vd-no-slots {
+  margin-top: 10px;
+
+  color: #9a3412;
+  font-size: 12px;
+}
+
+/* ==========================================
+   23. BOOKING SUMMARY
+========================================== */
+
+.sportix-venue-detail .vd-summary {
+  width: 100%;
+
+  margin: 3px 0 0;
+  padding: 14px;
+
+  background: #f8fafc;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 12px;
+}
+
+#root .sportix-venue-detail .vd-summary h3 {
+  margin-bottom: 12px;
+
+  color: var(--vd-navy);
+
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.sportix-venue-detail .vd-summary dl {
+  display: grid;
+
+  grid-template-columns:
+    minmax(65px, 0.65fr)
+    minmax(0, 1.35fr);
+
+  gap: 7px 12px;
+
+  font-size: 12px;
+}
+
+.sportix-venue-detail .vd-summary dt {
+  color: var(--vd-muted);
+}
+
+.sportix-venue-detail .vd-summary dd {
+  margin: 0;
+
+  color: var(--vd-navy);
+  font-weight: 650;
+
+  overflow-wrap: anywhere;
+}
+
+/* TOTAL PRICE */
+
+.sportix-venue-detail .vd-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 14px;
+  padding: 12px;
+
+  background: #ffe8d8;
+  color: var(--vd-navy);
+
+  border-radius: 9px;
+}
+
+.sportix-venue-detail .vd-total > span {
+  color: #963600;
+
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.sportix-venue-detail .vd-total > strong {
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 900;
+}
+
+/* ==========================================
+   24. BOOK NOW BUTTON
+========================================== */
+
+#root .sportix-venue-detail .vd-book-now {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 11px;
+
+  width: 100%;
+  max-width: none;
+
+  min-height: 49px;
+
+  margin: 0;
+  padding: 12px 17px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    110deg,
+    #d95000,
+    #b94200
+  );
+
+  border: 0;
+  border-radius: 10px;
+
+  font-size: 17px;
+  font-weight: 800;
+
+  box-shadow:
+    0 4px 12px rgba(199, 71, 0, 0.16);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+#root .sportix-venue-detail .vd-book-now:hover {
+  background: #a83c00;
+  transform: translateY(-1px);
+}
+
+.sportix-venue-detail .vd-booking-note {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  gap: 5px;
+
+  color: var(--vd-muted);
+
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.sportix-venue-detail .vd-booking-note svg {
+  flex-shrink: 0;
+}
+
+/* VALIDATION ERROR */
+
+.sportix-venue-detail .vd-error {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 8px;
+  padding: 11px;
+
+  background: #fff1f2;
+  color: #9f1239;
+
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+
+  font-size: 12px;
+}
+
+.sportix-venue-detail .vd-error svg {
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   25. SIMILAR VENUES
+========================================== */
+
+.sportix-venue-detail .vd-similar-section {
+  margin-top: 30px;
+  padding-top: 19px;
+
+  border-top: 1px solid var(--vd-border);
+}
+
+.sportix-venue-detail .vd-similar-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 17px;
+}
+
+.sportix-venue-detail .vd-similar-card {
+  min-width: 0;
+
+  background: #ffffff;
+
+  border: 1px solid var(--vd-border);
+  border-radius: 13px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 4px 13px rgba(11, 29, 51, 0.06);
+
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sportix-venue-detail .vd-similar-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 9px 20px rgba(11, 29, 51, 0.1);
+}
+
+.sportix-venue-detail .vd-similar-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 2.5;
+
+  background: var(--vd-background);
+}
+
+.sportix-venue-detail .vd-similar-image > a {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.sportix-venue-detail .vd-similar-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  border-radius: 0;
+}
+
+#root .sportix-venue-detail
+.vd-similar-image .vd-heart {
+  top: 9px;
+  right: 9px;
+
+  width: 33px;
+  height: 33px;
+}
+
+/* SIMILAR VENUE BODY */
+
+.sportix-venue-detail .vd-similar-body {
+  padding: 13px;
+}
+
+.sportix-venue-detail .vd-similar-name {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--vd-navy);
+
+  font-size: 16px;
+  font-weight: 850;
+
+  line-height: 1.3;
+}
+
+.sportix-venue-detail
+.vd-similar-body .vd-location {
+  margin-bottom: 9px;
+  font-size: 12px;
+}
+
+.sportix-venue-detail .vd-similar-body .vd-tags {
+  margin-bottom: 10px;
+}
+
+.sportix-venue-detail .vd-similar-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+.sportix-venue-detail .vd-similar-bottom strong {
+  color: var(--vd-navy);
+
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.sportix-venue-detail .vd-similar-bottom small {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.sportix-venue-detail .vd-similar-bottom a {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 7px 11px;
+
+  color: #ffffff;
+  background: var(--vd-navy);
+
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.sportix-venue-detail .vd-similar-bottom a:hover {
+  background: var(--vd-orange-dark);
+}
+
+/* VIEW ALL BUTTONS */
+
+.sportix-venue-detail .vd-view-all,
+#root .sportix-venue-detail .vd-text-button {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  width: auto;
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  color: var(--vd-orange-dark);
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  font-size: 12px;
+  font-weight: 750;
+}
+
+/* ==========================================
+   26. VENUE NOT FOUND
+========================================== */
+
+.sportix-venue-detail .vd-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 18px;
+
+  width: 100%;
+  max-width: 480px;
+
+  margin: auto;
+  padding: 70px 24px;
+
+  text-align: center;
+}
+
+.sportix-venue-detail .vd-not-found > svg {
+  color: var(--vd-orange-dark);
+}
+
+/* ==========================================
+   27. LAPTOP RESPONSIVE
+========================================== */
+
+@media (max-width: 1250px) {
+
+  .sportix-venue-detail .vd-container {
+    padding-inline: 2.5%;
+  }
+
+  .sportix-venue-detail .vd-layout {
+    grid-template-columns:
+      minmax(0, 1.9fr)
+      minmax(315px, 1fr);
+
+    gap: 18px;
+  }
+
+  .sportix-venue-detail .vd-overview {
+    gap: 15px;
+  }
+
+  #root .sportix-venue-detail .vd-venue-info h1 {
+    font-size: 24px;
+  }
+
+  .sportix-venue-detail .vd-description {
+    font-size: 13px;
+  }
+
+  #root .sportix-venue-detail .vd-booking-form {
+    padding: 16px;
+    gap: 13px;
+  }
+
+  .sportix-venue-detail .vd-courts {
+    gap: 10px;
+  }
+
+  #root .sportix-venue-detail .vd-court-card {
+    padding: 10px;
+  }
+
+  .sportix-venue-detail .vd-location-reviews {
+    gap: 12px;
+  }
+
+  .sportix-venue-detail .vd-rating-overview {
+    gap: 10px;
+  }
+
+}
+
+/* ==========================================
+   28. SMALL LAPTOP
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .sportix-venue-detail .vd-overview {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .sportix-venue-detail .vd-venue-info {
+    padding: 0 2px;
+  }
+
+  .sportix-venue-detail .vd-gallery-main {
+    aspect-ratio: 2 / 1;
+  }
+
+  .sportix-venue-detail .vd-amenities {
+    justify-content: flex-start;
+  }
+
+  .sportix-venue-detail .vd-amenity {
+    flex: 0 1 65px;
+  }
+
+  .sportix-venue-detail .vd-location-reviews {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 20px;
+  }
+
+  .sportix-venue-detail .vd-map-panel iframe {
+    height: 210px;
+  }
+
+  .sportix-venue-detail .vd-similar-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+/* ==========================================
+   29. TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 900px) {
+
+  .sportix-venue-detail .vd-container {
+    max-width: 780px;
+
+    padding: 17px 20px 30px;
+  }
+
+  .sportix-venue-detail .vd-layout {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 25px;
+  }
+
+  .sportix-venue-detail .vd-overview {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .sportix-venue-detail .vd-gallery-main {
+    aspect-ratio: 16 / 9;
+  }
+
+  #root .sportix-venue-detail .vd-venue-info h1 {
+    font-size: 30px;
+  }
+
+  .sportix-venue-detail .vd-location-reviews {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  /* Booking panel scrolls with the page */
+
+  .sportix-venue-detail .vd-booking-column {
+    position: static;
+  }
+
+  #root .sportix-venue-detail .vd-booking-form {
+    padding: 24px;
+    gap: 18px;
+  }
+
+  #root .sportix-venue-detail .vd-slot {
+    min-height: 43px;
+    font-size: 14px;
+  }
+
+  .sportix-venue-detail .vd-similar-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* ==========================================
+   30. MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .sportix-venue-detail .vd-container {
+    padding: 15px 14px 26px;
+  }
+
+  .sportix-venue-detail .vd-breadcrumb {
+    gap: 6px;
+
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+
+  .sportix-venue-detail .vd-layout {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+  }
+
+  .sportix-venue-detail .vd-information {
+    display: contents;
+  }
+
+  .sportix-venue-detail .vd-overview {
+    order: 0;
+
+    width: 100%;
+    gap: 16px;
+  }
+
+  /* Booking form immediately follows
+     venue overview on mobile. */
+
+  .sportix-venue-detail .vd-booking-column {
+    order: 1;
+  }
+
+  .sportix-venue-detail .vd-section {
+    order: 2;
+
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .sportix-venue-detail .vd-location-reviews {
+    order: 3;
+
+    width: 100%;
+
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 20px;
+    margin-top: 0;
+  }
+
+  .sportix-venue-detail .vd-gallery-main {
+    aspect-ratio: 1.55;
+    border-radius: 13px;
+  }
+
+  #root .sportix-venue-detail .vd-thumbnail {
+    flex-basis: calc((100% - 24px) / 4);
+
+    min-width: 65px;
+  }
+
+  .sportix-venue-detail .vd-venue-info {
+    padding: 0;
+  }
+
+  #root .sportix-venue-detail .vd-venue-info h1 {
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .sportix-venue-detail .vd-rating {
+    margin-bottom: 9px;
+  }
+
+  .sportix-venue-detail .vd-description {
+    font-size: 14px;
+  }
+
+  .sportix-venue-detail .vd-tags {
+    margin-bottom: 12px;
+  }
+
+  .sportix-venue-detail .vd-amenities {
+    gap: 11px;
+  }
+
+  .sportix-venue-detail .vd-amenity {
+    flex: 0 1 58px;
+  }
+
+  #root .sportix-venue-detail
+  .vd-section-heading h2 {
+    font-size: 19px;
+    gap: 8px;
+  }
+
+  .sportix-venue-detail .vd-heading-line {
+    width: 20px;
+  }
+
+  /* Mobile court cards */
+
+  .sportix-venue-detail .vd-courts {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  #root .sportix-venue-detail .vd-court-card {
+    padding: 9px;
+    border-radius: 11px;
+  }
+
+  .sportix-venue-detail .vd-court-image {
+    aspect-ratio: 1.7;
+  }
+
+  #root .sportix-venue-detail .vd-court-body h3 {
+    font-size: 15px;
+  }
+
+  #root .sportix-venue-detail .vd-court-body p {
+    font-size: 11px;
+  }
+
+  .sportix-venue-detail .vd-court-price {
+    font-size: 10px;
+  }
+
+  .sportix-venue-detail .vd-court-price strong {
+    font-size: 12px;
+  }
+
+  .sportix-venue-detail .vd-facilities {
+    gap: 7px;
+  }
+
+  .sportix-venue-detail .vd-facility {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  /* Booking panel */
+
+  .sportix-venue-detail .vd-booking-header {
+    padding: 19px;
+  }
+
+  #root .sportix-venue-detail
+  .vd-booking-header h2 {
+    font-size: 25px;
+  }
+
+  #root .sportix-venue-detail .vd-booking-form {
+    padding: 17px;
+    gap: 15px;
+  }
+
+  .sportix-venue-detail .vd-input-wrapper {
+    min-height: 47px;
+  }
+
+  #root .sportix-venue-detail
+  .vd-input-wrapper :is(input, select) {
+    height: 46px;
+
+    font-size: 16px;
+  }
+
+  .sportix-venue-detail .vd-slots {
+    gap: 7px;
+  }
+
+  #root .sportix-venue-detail .vd-slot {
+    font-size: 12px;
+    min-height: 43px;
+  }
+
+  .sportix-venue-detail .vd-total > strong {
+    font-size: 21px;
+  }
+
+  #root .sportix-venue-detail .vd-book-now {
+    min-height: 52px;
+  }
+
+  .sportix-venue-detail .vd-summary dl {
+    font-size: 13px;
+  }
+
+  /* Location and reviews */
+
+  .sportix-venue-detail .vd-map-panel iframe {
+    height: 200px;
+  }
+
+  .sportix-venue-detail .vd-review-panel {
+    padding: 15px;
+  }
+
+  /* Similar venues */
+
+  .sportix-venue-detail .vd-similar-section {
+    margin-top: 23px;
+  }
+
+  .sportix-venue-detail .vd-similar-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 11px;
+  }
+
+  .sportix-venue-detail .vd-similar-image {
+    aspect-ratio: 1.6;
+  }
+
+  .sportix-venue-detail .vd-similar-body {
+    padding: 10px;
+  }
+
+  .sportix-venue-detail .vd-similar-name {
+    font-size: 14px;
+  }
+
+  .sportix-venue-detail .vd-similar-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sportix-venue-detail .vd-similar-bottom a {
+    justify-content: center;
+  }
+
+}
+
+/* ==========================================
+   31. SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 360px) {
+
+  .sportix-venue-detail .vd-container {
+    padding-inline: 10px;
+  }
+
+  #root .sportix-venue-detail .vd-venue-info h1 {
+    font-size: 24px;
+  }
+
+  #root .sportix-venue-detail .vd-booking-form {
+    padding: 13px;
+  }
+
+  .sportix-venue-detail .vd-slots {
+    gap: 5px;
+  }
+
+  #root .sportix-venue-detail .vd-slot {
+    font-size: 11px;
+  }
+
+  .sportix-venue-detail .vd-slot-legend {
+    gap: 5px;
+  }
+
+  .sportix-venue-detail
+  .vd-slot-legend > span {
+    font-size: 9px;
+  }
+
+  .sportix-venue-detail .vd-courts,
+  .sportix-venue-detail .vd-similar-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .sportix-venue-detail .vd-similar-image {
+    aspect-ratio: 2 / 1;
+  }
+
+}
+
+/* ==========================================
+   32. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sportix-venue-detail *,
+  .sportix-venue-detail *::before,
+  .sportix-venue-detail *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .sportix-venue-detail .vd-similar-card:hover,
+  .sportix-venue-detail .vd-book-now:hover {
+    transform: none !important;
+  }
+
+}
+
+/* ==========================================
+   END OF VENUEDETAIL.CSS
+========================================== */

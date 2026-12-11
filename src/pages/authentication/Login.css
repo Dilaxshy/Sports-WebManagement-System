@@ -1,0 +1,1654 @@
+
+/* ==================================================
+   SPORTIX - CENTERED LOGIN PAGE
+   Midnight Navy + Racing Orange + Cool Gray
+================================================== */
+
+main.sportix-login-v2 {
+  --slogin-navy: #0b1d33;
+  --slogin-orange: #f56600;
+  --slogin-orange-dark: #c74700;
+  --slogin-white: #ffffff;
+  --slogin-background: #f4f7fa;
+  --slogin-text: #10192b;
+  --slogin-muted: #475569;
+  --slogin-border: #aeb8cb;
+
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  max-width: none;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  margin: 0;
+
+  padding: clamp(8px, 2.4vh, 22px) 20px;
+
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #d8deea 0%,
+    #e8ebf2 43%,
+    #f4f4f8 77%,
+    #e5e9f1 100%
+  );
+
+  color: var(--slogin-text);
+
+  font-family:
+    'Plus Jakarta Sans',
+    Inter,
+    Arial,
+    sans-serif;
+
+  line-height: 1.5;
+
+  overflow: hidden;
+}
+
+/* ==================================================
+   01. RESET STYLES
+================================================== */
+
+.sportix-login-v2 *,
+.sportix-login-v2 *::before,
+.sportix-login-v2 *::after {
+  box-sizing: border-box;
+}
+
+.sportix-login-v2 h1,
+.sportix-login-v2 h2,
+.sportix-login-v2 h3,
+.sportix-login-v2 p {
+  margin: 0;
+}
+
+.sportix-login-v2 section {
+  margin: 0;
+}
+
+.sportix-login-v2 button,
+.sportix-login-v2 input {
+  font-family: inherit;
+}
+
+.sportix-login-v2 button {
+  cursor: pointer;
+}
+
+.sportix-login-v2 a {
+  text-decoration: none;
+}
+
+.sportix-login-v2 img {
+  display: block;
+  max-width: 100%;
+}
+
+.sportix-login-v2 button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.sportix-login-v2
+:is(a, button):focus-visible {
+  outline: 3px solid #2476c6;
+  outline-offset: 4px;
+}
+
+body:has(.sportix-login-v2) .demolink {
+  display: none;
+}
+
+/* ==================================================
+   02. PAGE BACKGROUND
+================================================== */
+
+.sportix-login-v2 .slogin-background {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+/* ==================================================
+   03. RIGHT BADMINTON BACKGROUND
+================================================== */
+
+.sportix-login-v2 .slogin-photo {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 28.2%;
+  height: 100%;
+
+  background-image:
+    url('/images/login-side.jpg');
+
+  background-repeat: no-repeat;
+
+  background-position: right bottom;
+
+  background-size: 100% 100%;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 8%,
+    #000000 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 8%,
+    #000000 100%
+  );
+}
+
+/* ==================================================
+   04. LEFT SIDE DECORATIVE CURVES
+================================================== */
+
+.sportix-login-v2 .slogin-curves {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 28.3%;
+  height: 100%;
+
+  overflow: visible;
+
+  pointer-events: none;
+}
+
+/* ==================================================
+   05. CENTERED LOGIN CARD
+
+   Matches the selected reference layout.
+================================================== */
+
+.sportix-login-v2 .slogin-card {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  width: clamp(420px, 40vw, 580px);
+
+  max-width: 100%;
+
+  min-width: 0;
+
+  margin: 0;
+
+  padding:
+    clamp(20px, 3.2vh, 38px)
+    clamp(26px, 3.2vw, 46px)
+    clamp(18px, 2.6vh, 28px);
+
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.93) 0%,
+    rgba(248, 249, 253, 0.95) 45%,
+    rgba(235, 240, 248, 0.95) 100%
+  );
+
+  border: 1.5px solid rgba(
+    255, 255, 255, 0.95
+  );
+
+  border-radius: clamp(22px, 2.6vw, 38px);
+
+  box-shadow:
+    0 25px 55px rgba(11, 29, 51, 0.20),
+    0 5px 15px rgba(11, 29, 51, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* ==================================================
+   06. SPORTIX LOGO
+================================================== */
+
+.sportix-login-v2 .slogin-logo {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(180px, 17vw, 250px);
+
+  height: clamp(42px, 5.5vh, 58px);
+
+  margin: 0 auto
+    clamp(14px, 2.6vh, 24px);
+
+  padding: 0;
+
+  background: transparent;
+}
+
+.sportix-login-v2 .slogin-logo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+
+  margin: 0;
+
+  object-fit: contain;
+
+  border-radius: 0;
+
+  mix-blend-mode: multiply;
+}
+
+/* ==================================================
+   07. WELCOME BACK HEADING
+================================================== */
+
+.sportix-login-v2 .slogin-heading {
+  width: 100%;
+
+  margin-bottom:
+    clamp(14px, 2.5vh, 24px);
+
+  text-align: center;
+}
+
+/* MAIN TITLE */
+
+.sportix-login-v2 .slogin-heading h1 {
+  margin: 0 0 8px;
+
+  color: var(--slogin-navy);
+
+  font-size: clamp(30px, 3vw, 44px);
+
+  font-weight: 850;
+
+  line-height: 1.12;
+
+  letter-spacing: -1.6px;
+}
+
+/* DESCRIPTION */
+
+.sportix-login-v2 .slogin-heading p {
+  max-width: 100%;
+
+  margin: 0 auto;
+
+  color: #343a53;
+
+  font-size: clamp(14px, 1.25vw, 18px);
+
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  letter-spacing: -0.2px;
+}
+
+/* ==================================================
+   08. LOGIN FORM
+================================================== */
+
+.sportix-login-v2 .slogin-form {
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  gap: clamp(10px, 1.4vh, 15px);
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+
+  box-shadow: none;
+}
+
+/* ==================================================
+   09. FORM FIELD
+================================================== */
+
+.sportix-login-v2 .slogin-field {
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  min-width: 0;
+
+  gap: 6px;
+}
+
+/* FORM LABEL */
+
+.sportix-login-v2 .slogin-field > label {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--slogin-text);
+
+  font-size: clamp(14px, 1.1vw, 16px);
+
+  font-weight: 750;
+
+  line-height: 1.3;
+}
+
+/* ==================================================
+   10. EMAIL & PASSWORD INPUT
+================================================== */
+
+.sportix-login-v2 .slogin-input {
+  display: flex;
+
+  align-items: center;
+
+  gap: clamp(10px, 1vw, 16px);
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: clamp(46px, 6vh, 56px);
+
+  padding: 0 clamp(
+    12px,
+    1.2vw,
+    18px
+  );
+
+  background: rgba(
+    255, 255, 255, 0.40
+  );
+
+  border: 1px solid #a9b3ce;
+
+  border-radius: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+/* EMAIL AND LOCK ICONS */
+
+.sportix-login-v2 .slogin-input > svg {
+  flex-shrink: 0;
+
+  width: clamp(19px, 1.7vw, 23px);
+
+  height: clamp(19px, 1.7vw, 23px);
+
+  color: #454a60;
+
+  stroke-width: 2;
+}
+
+/* INPUT TEXT */
+
+.sportix-login-v2 .slogin-input > input {
+  display: block;
+
+  flex: 1;
+
+  width: 100%;
+
+  min-width: 0;
+
+  height: clamp(44px, 5.7vh, 54px);
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--slogin-navy);
+
+  background: transparent;
+
+  border: none;
+
+  border-radius: 0;
+
+  outline: none;
+
+  box-shadow: none;
+
+  font-size: clamp(15px, 1.2vw, 17px);
+
+  font-weight: 400;
+}
+
+.sportix-login-v2
+.slogin-input > input::placeholder {
+  color: #626c88;
+
+  opacity: 1;
+}
+
+/* INPUT FOCUS */
+
+.sportix-login-v2 .slogin-input:focus-within {
+  background: rgba(
+    255, 255, 255, 0.90
+  );
+
+  border-color: var(--slogin-orange);
+
+  box-shadow:
+    0 0 0 3px rgba(
+      245, 102, 0, 0.10
+    );
+}
+
+/* ==================================================
+   11. PASSWORD VISIBILITY BUTTON
+================================================== */
+
+.sportix-login-v2 .slogin-password-toggle {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 36px;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  color: #454a60;
+
+  border: none;
+
+  border-radius: 6px;
+}
+
+.sportix-login-v2
+.slogin-password-toggle:hover {
+  color: var(--slogin-orange-dark);
+}
+
+/* ==================================================
+   12. REMEMBER ME AND FORGOT PASSWORD
+================================================== */
+
+.sportix-login-v2 .slogin-options {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  width: 100%;
+
+  margin: 0 0 clamp(5px, 0.8vh, 9px);
+}
+
+/* REMEMBER ME */
+
+.sportix-login-v2 .slogin-remember {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--slogin-text);
+
+  font-size: clamp(13px, 1.05vw, 16px);
+
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+/* CHECKBOX */
+
+.sportix-login-v2
+.slogin-remember input[type='checkbox'] {
+  appearance: auto;
+
+  flex-shrink: 0;
+
+  width: clamp(18px, 1.6vw, 22px);
+
+  height: clamp(18px, 1.6vw, 22px);
+
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  accent-color: var(--slogin-orange);
+
+  cursor: pointer;
+}
+
+/* FORGOT PASSWORD */
+
+.sportix-login-v2 .slogin-link {
+  color: var(--slogin-orange-dark);
+
+  font-size: clamp(13px, 1.05vw, 16px);
+
+  font-weight: 600;
+
+  text-decoration: underline;
+
+  text-underline-offset: 4px;
+}
+
+.sportix-login-v2 .slogin-link:hover {
+  color: #9b3700;
+}
+
+/* ==================================================
+   13. MAIN LOGIN BUTTON
+================================================== */
+
+.sportix-login-v2 .slogin-submit {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  align-self: center;
+
+  width: 86%;
+
+  min-height: clamp(46px, 6vh, 54px);
+
+  margin: 0;
+  padding: 12px 20px;
+
+  background: linear-gradient(
+    110deg,
+    #e95b00 0%,
+    #dc5000 45%,
+    #b94200 100%
+  );
+
+  color: #ffffff;
+
+  border: 1px solid transparent;
+
+  border-radius: 14px;
+
+  font-size: clamp(17px, 1.3vw, 19px);
+
+  font-weight: 750;
+
+  line-height: 1.3;
+
+  box-shadow:
+    0 2px 5px rgba(
+      199, 71, 0, 0.10
+    );
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sportix-login-v2 .slogin-submit:hover {
+  background: linear-gradient(
+    110deg,
+    #d95000,
+    #ac3c00
+  );
+
+  box-shadow:
+    0 6px 15px rgba(
+      199, 71, 0, 0.20
+    );
+
+  transform: translateY(-1px);
+}
+
+.sportix-login-v2 .slogin-submit:active {
+  transform: translateY(0);
+}
+
+/* ==================================================
+   14. OR DIVIDER
+================================================== */
+
+.sportix-login-v2 .slogin-divider {
+  display: flex;
+
+  align-items: center;
+
+  gap: clamp(18px, 2vw, 30px);
+
+  width: 100%;
+
+  margin: clamp(12px, 1.7vh, 16px) 0;
+}
+
+.sportix-login-v2 .slogin-divider span {
+  flex: 1;
+
+  height: 1px;
+
+  background: #a5aec2;
+}
+
+.sportix-login-v2 .slogin-divider p {
+  color: #343a53;
+
+  font-size: clamp(15px, 1.2vw, 17px);
+
+  font-weight: 600;
+}
+
+/* ==================================================
+   15. CONTINUE WITH GOOGLE BUTTON
+================================================== */
+
+.sportix-login-v2 .slogin-google {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  width: 100%;
+
+  min-height: clamp(46px, 5.7vh, 54px);
+
+  margin: 0;
+  padding: 12px 18px;
+
+  background: rgba(
+    255, 255, 255, 0.30
+  );
+
+  color: #222943;
+
+  border: 1px solid #7f89a6;
+
+  border-radius: 14px;
+
+  font-size: clamp(15px, 1.25vw, 17px);
+
+  font-weight: 750;
+
+  line-height: 1.3;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sportix-login-v2 .slogin-google svg {
+  width: 27px;
+  height: 27px;
+
+  flex-shrink: 0;
+}
+
+.sportix-login-v2
+.slogin-google:not(:disabled):hover {
+  background: #ffffff;
+
+  border-color: var(--slogin-navy);
+
+  box-shadow:
+    0 3px 10px rgba(
+      11, 29, 51, 0.06
+    );
+}
+
+/* ==================================================
+   16. CREATE ACCOUNT SECTION
+================================================== */
+
+.sportix-login-v2 .slogin-register {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  width: 100%;
+
+  min-height: clamp(42px, 5vh, 50px);
+
+  margin-top: clamp(14px, 2vh, 20px);
+
+  padding: 9px 12px;
+
+  background: rgba(
+    221, 226, 237, 0.60
+  );
+
+  color: #30364c;
+
+  border-radius: 14px;
+
+  font-size: clamp(13px, 1.15vw, 17px);
+
+  text-align: center;
+}
+
+.sportix-login-v2 .slogin-register a {
+  color: var(--slogin-orange-dark);
+
+  font-weight: 700;
+
+  text-decoration: underline;
+
+  text-underline-offset: 4px;
+}
+
+.sportix-login-v2 .slogin-register a:hover {
+  color: #9b3700;
+}
+
+/* ==================================================
+   17. INFORMATION MESSAGE
+================================================== */
+
+.sportix-login-v2 .slogin-message {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  width: 100%;
+
+  margin-top: 12px;
+
+  padding: 12px 14px;
+
+  background: #fff0e4;
+
+  color: #963600;
+
+  border: 1px solid #ffd2b3;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+.sportix-login-v2 .slogin-message svg {
+  flex-shrink: 0;
+}
+
+/* ==================================================
+   18. DEMO AUTHENTICATION NOTICE
+================================================== */
+
+.sportix-login-v2 .slogin-demo-note {
+  margin-top: 12px;
+
+  color: #64748b;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+
+  text-align: center;
+}
+
+/* ==================================================
+   19. LARGE SCREEN RESPONSIVE
+================================================== */
+
+@media (min-width: 1700px) {
+
+  .sportix-login-v2 .slogin-card {
+    width: 580px;
+  }
+
+}
+
+/* ==================================================
+   20. LAPTOP RESPONSIVE
+================================================== */
+
+@media (max-width: 1200px) {
+
+  .sportix-login-v2 .slogin-card {
+    width: clamp(420px, 46vw, 530px);
+
+    padding-inline: 28px;
+  }
+
+  .sportix-login-v2 .slogin-heading h1 {
+    font-size: 36px;
+  }
+
+  .sportix-login-v2 .slogin-heading p {
+    font-size: 16px;
+  }
+
+  .sportix-login-v2 .slogin-photo {
+    width: 29%;
+
+    background-size: cover;
+  }
+
+  .sportix-login-v2 .slogin-register {
+    font-size: 15px;
+  }
+
+}
+
+/* ==================================================
+   21. TABLET RESPONSIVE
+================================================== */
+
+@media (max-width: 900px) {
+
+  main.sportix-login-v2 {
+    padding: 16px;
+  }
+
+  .sportix-login-v2 .slogin-card {
+    width: 490px;
+
+    padding: 26px 28px 20px;
+
+    border-radius: 26px;
+  }
+
+  .sportix-login-v2 .slogin-photo {
+    width: 45%;
+
+    opacity: 0.65;
+  }
+
+  .sportix-login-v2 .slogin-curves {
+    width: 40%;
+  }
+
+  .sportix-login-v2 .slogin-logo {
+    width: 210px;
+    height: 50px;
+
+    margin-bottom: 18px;
+  }
+
+  .sportix-login-v2 .slogin-heading h1 {
+    font-size: 35px;
+  }
+
+  .sportix-login-v2 .slogin-heading p {
+    font-size: 15px;
+  }
+
+  .sportix-login-v2 .slogin-field > label {
+    font-size: 14px;
+  }
+
+  .sportix-login-v2 .slogin-input {
+    min-height: 48px;
+  }
+
+  .sportix-login-v2 .slogin-submit {
+    min-height: 48px;
+
+    font-size: 17px;
+  }
+
+  .sportix-login-v2 .slogin-google {
+    min-height: 47px;
+
+    font-size: 15px;
+  }
+
+}
+
+/* ==================================================
+   22. MOBILE RESPONSIVE
+================================================== */
+
+@media (max-width: 600px) {
+
+  main.sportix-login-v2 {
+    min-height: 100svh;
+
+    padding: 14px 16px;
+
+    background: linear-gradient(
+      145deg,
+      #dfe4ee,
+      #f4f7fa,
+      #e5eaf2
+    );
+  }
+
+  /* CENTER LOGIN CARD */
+
+  .sportix-login-v2 .slogin-card {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 22px 20px 18px;
+
+    border-radius: 23px;
+  }
+
+  /* SOFT BACKGROUND IMAGE */
+
+  .sportix-login-v2 .slogin-photo {
+    width: 80%;
+
+    opacity: 0.28;
+
+    background-size: cover;
+
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000000
+    );
+
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000000
+    );
+  }
+
+  .sportix-login-v2 .slogin-curves {
+    width: 45%;
+  }
+
+  /* LOGO */
+
+  .sportix-login-v2 .slogin-logo {
+    width: 180px;
+    height: 46px;
+
+    margin-bottom: 16px;
+  }
+
+  /* HEADING */
+
+  .sportix-login-v2 .slogin-heading {
+    margin-bottom: 18px;
+  }
+
+  .sportix-login-v2 .slogin-heading h1 {
+    font-size: 33px;
+
+    letter-spacing: -0.9px;
+  }
+
+  .sportix-login-v2 .slogin-heading p {
+    max-width: 320px;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+  }
+
+  .sportix-login-v2
+  .slogin-desktop-break {
+    display: none;
+  }
+
+  /* FORM */
+
+  .sportix-login-v2 .slogin-form {
+    gap: 12px;
+  }
+
+  .sportix-login-v2 .slogin-field {
+    gap: 5px;
+  }
+
+  .sportix-login-v2 .slogin-field > label {
+    font-size: 14px;
+  }
+
+  .sportix-login-v2 .slogin-input {
+    min-height: 46px;
+
+    padding-inline: 12px;
+
+    gap: 11px;
+
+    border-radius: 11px;
+  }
+
+  .sportix-login-v2 .slogin-input > input {
+    height: 44px;
+
+    font-size: 16px;
+  }
+
+  .sportix-login-v2 .slogin-input > svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .sportix-login-v2 .slogin-password-toggle {
+    width: 29px;
+  }
+
+  .sportix-login-v2
+  .slogin-password-toggle svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  /* OPTIONS */
+
+  .sportix-login-v2 .slogin-options {
+    gap: 7px;
+
+    margin-bottom: 4px;
+  }
+
+  .sportix-login-v2 .slogin-remember {
+    gap: 7px;
+
+    font-size: 12px;
+  }
+
+  .sportix-login-v2
+  .slogin-remember input[type='checkbox'] {
+    width: 19px;
+    height: 19px;
+  }
+
+  .sportix-login-v2 .slogin-link {
+    font-size: 12px;
+  }
+
+  /* LOGIN BUTTON */
+
+  .sportix-login-v2 .slogin-submit {
+    min-height: 46px;
+
+    border-radius: 11px;
+
+    font-size: 17px;
+  }
+
+  /* DIVIDER */
+
+  .sportix-login-v2 .slogin-divider {
+    margin: 12px 0;
+
+    gap: 18px;
+  }
+
+  .sportix-login-v2 .slogin-divider p {
+    font-size: 14px;
+  }
+
+  /* GOOGLE BUTTON */
+
+  .sportix-login-v2 .slogin-google {
+    min-height: 46px;
+
+    gap: 12px;
+
+    border-radius: 11px;
+
+    font-size: 14px;
+  }
+
+  .sportix-login-v2 .slogin-google svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  /* REGISTER */
+
+  .sportix-login-v2 .slogin-register {
+    min-height: 42px;
+
+    margin-top: 12px;
+
+    gap: 5px;
+
+    padding: 8px;
+
+    border-radius: 11px;
+
+    font-size: 12px;
+  }
+
+}
+
+/* ==================================================
+   23. SMALL MOBILE DEVICES
+================================================== */
+
+@media (max-width: 360px) {
+
+  main.sportix-login-v2 {
+    padding: 12px;
+  }
+
+  .sportix-login-v2 .slogin-card {
+    padding: 20px 16px 16px;
+  }
+
+  .sportix-login-v2 .slogin-heading h1 {
+    font-size: 30px;
+  }
+
+  .sportix-login-v2 .slogin-heading p {
+    font-size: 13px;
+  }
+
+  .sportix-login-v2 .slogin-options {
+    gap: 6px;
+  }
+
+  .sportix-login-v2 .slogin-remember,
+  .sportix-login-v2 .slogin-link {
+    font-size: 11px;
+  }
+
+}
+
+/* ==================================================
+   24. COMPACT TABLET AND LAPTOP HEIGHTS
+================================================== */
+
+@media (min-height: 561px) and (max-height: 700px) and (min-width: 601px) {
+
+  main.sportix-login-v2 {
+    padding: 6px 16px;
+  }
+
+  .sportix-login-v2 .slogin-card {
+    padding: 14px 28px 12px;
+  }
+
+  .sportix-login-v2 .slogin-logo {
+    width: 175px;
+    height: 36px;
+    margin-bottom: 9px;
+  }
+
+  .sportix-login-v2 .slogin-heading {
+    margin-bottom: 10px;
+  }
+
+  .sportix-login-v2 .slogin-heading h1 {
+    margin-bottom: 5px;
+    font-size: 32px;
+  }
+
+  .sportix-login-v2 .slogin-heading p {
+    font-size: 14px;
+  }
+
+  .sportix-login-v2 .slogin-form {
+    gap: 8px;
+  }
+
+  .sportix-login-v2 .slogin-field {
+    gap: 4px;
+  }
+
+  .sportix-login-v2 .slogin-field > label {
+    font-size: 14px;
+  }
+
+  .sportix-login-v2 .slogin-input {
+    min-height: 42px;
+  }
+
+  .sportix-login-v2 .slogin-input > input {
+    height: 40px;
+  }
+
+  .sportix-login-v2 .slogin-options {
+    margin: 0;
+  }
+
+  .sportix-login-v2 .slogin-submit,
+  .sportix-login-v2 .slogin-google {
+    min-height: 42px;
+  }
+
+  .sportix-login-v2 .slogin-divider {
+    margin: 8px 0;
+  }
+
+  .sportix-login-v2 .slogin-register {
+    min-height: 38px;
+    margin-top: 8px;
+    padding: 7px 10px;
+  }
+
+  .sportix-login-v2 .slogin-demo-note {
+    margin-top: 6px;
+  }
+
+  .sportix-login-v2 .slogin-message {
+    margin-top: 6px;
+    padding: 8px 10px;
+  }
+
+}
+
+/* ==================================================
+   25. SHORT VIEWPORTS
+================================================== */
+
+@media (max-height: 560px) and (min-width: 601px) {
+
+  main.sportix-login-v2 {
+    padding: 8px 16px;
+  }
+
+  .sportix-login-v2 .slogin-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: 22px;
+    row-gap: 5px;
+    width: min(820px, 100%);
+    padding: 14px 22px;
+    border-radius: 24px;
+  }
+
+  .sportix-login-v2 .slogin-logo {
+    grid-column: 1;
+    grid-row: 1;
+    width: 165px;
+    height: 36px;
+    margin: 0 auto 2px;
+  }
+
+  .sportix-login-v2 .slogin-heading {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .sportix-login-v2 .slogin-heading h1 {
+    margin-bottom: 4px;
+    font-size: 29px;
+    letter-spacing: -0.8px;
+  }
+
+  .sportix-login-v2 .slogin-heading p {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .sportix-login-v2 .slogin-form {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: 7px;
+  }
+
+  .sportix-login-v2 .slogin-field {
+    gap: 4px;
+  }
+
+  .sportix-login-v2 .slogin-field > label {
+    font-size: 13px;
+  }
+
+  .sportix-login-v2 .slogin-input {
+    min-height: 40px;
+    padding-inline: 10px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+
+  .sportix-login-v2 .slogin-input > input {
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .sportix-login-v2 .slogin-input > svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sportix-login-v2 .slogin-password-toggle {
+    width: 28px;
+    height: 30px;
+  }
+
+  .sportix-login-v2 .slogin-password-toggle svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .sportix-login-v2 .slogin-options {
+    gap: 6px;
+    margin: 0;
+  }
+
+  .sportix-login-v2 .slogin-remember,
+  .sportix-login-v2 .slogin-link {
+    font-size: 12px;
+  }
+
+  .sportix-login-v2 .slogin-remember {
+    gap: 6px;
+  }
+
+  .sportix-login-v2 .slogin-remember input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sportix-login-v2 .slogin-submit {
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+
+  .sportix-login-v2 .slogin-divider {
+    grid-column: 2;
+    grid-row: 3;
+    gap: 12px;
+    margin: 5px 0;
+  }
+
+  .sportix-login-v2 .slogin-divider p {
+    font-size: 13px;
+  }
+
+  .sportix-login-v2 .slogin-google {
+    grid-column: 2;
+    grid-row: 4;
+    min-height: 40px;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .sportix-login-v2 .slogin-google svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sportix-login-v2 .slogin-register {
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 34px;
+    margin: 5px 0 0;
+    padding: 6px 8px;
+    gap: 4px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .sportix-login-v2 .slogin-demo-note {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 0;
+    font-size: 9px;
+  }
+
+  .sportix-login-v2 .slogin-message {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    margin-top: 0;
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+}
+
+/* ==================================================
+   26. SHORT MOBILE VIEWPORTS
+================================================== */
+
+@media (max-height: 560px) and (max-width: 600px) {
+
+  main.sportix-login-v2 {
+    padding: 4px 12px;
+  }
+
+  .sportix-login-v2 .slogin-card {
+    padding: 7px 14px;
+    border-radius: 18px;
+  }
+
+  .sportix-login-v2 .slogin-logo {
+    width: 145px;
+    height: 28px;
+    margin-bottom: 4px;
+  }
+
+  .sportix-login-v2 .slogin-heading {
+    margin-bottom: 6px;
+  }
+
+  .sportix-login-v2 .slogin-heading h1 {
+    margin-bottom: 2px;
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  .sportix-login-v2 .slogin-heading p {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .sportix-login-v2 .slogin-form {
+    gap: 5px;
+  }
+
+  .sportix-login-v2 .slogin-field {
+    gap: 2px;
+  }
+
+  .sportix-login-v2 .slogin-field > label {
+    font-size: 12px;
+    line-height: 1.1;
+  }
+
+  .sportix-login-v2 .slogin-input {
+    min-height: 36px;
+    padding-inline: 9px;
+    gap: 8px;
+  }
+
+  .sportix-login-v2 .slogin-input > input {
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .sportix-login-v2 .slogin-input > svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sportix-login-v2 .slogin-password-toggle {
+    width: 26px;
+    height: 28px;
+  }
+
+  .sportix-login-v2 .slogin-password-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sportix-login-v2 .slogin-options {
+    gap: 5px;
+    margin: 0;
+  }
+
+  .sportix-login-v2 .slogin-remember,
+  .sportix-login-v2 .slogin-link {
+    font-size: 11px;
+  }
+
+  .sportix-login-v2 .slogin-remember {
+    gap: 5px;
+  }
+
+  .sportix-login-v2 .slogin-remember input[type='checkbox'] {
+    width: 15px;
+    height: 15px;
+  }
+
+  .sportix-login-v2 .slogin-submit {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .sportix-login-v2 .slogin-divider {
+    margin: 4px 0;
+    gap: 12px;
+  }
+
+  .sportix-login-v2 .slogin-divider p {
+    font-size: 12px;
+  }
+
+  .sportix-login-v2 .slogin-google {
+    min-height: 36px;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .sportix-login-v2 .slogin-google svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .sportix-login-v2 .slogin-register {
+    min-height: 30px;
+    margin-top: 4px;
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+
+  .sportix-login-v2 .slogin-demo-note {
+    margin-top: 2px;
+    font-size: 9px;
+  }
+
+  .sportix-login-v2 .slogin-message {
+    margin-top: 5px;
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+
+}
+
+/* ==================================================
+   27. ACCESSIBILITY
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sportix-login-v2 *,
+  .sportix-login-v2 *::before,
+  .sportix-login-v2 *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+}
+
+/* FORGOT PASSWORD POPUP TRIGGER */
+
+#root .sportix-login-v2
+.slogin-forgot-trigger {
+  display: inline-block;
+
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  color: #c74700;
+
+  border: none;
+  border-radius: 0;
+
+  box-shadow: none;
+
+  font: inherit;
+  font-weight: 600;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  cursor: pointer;
+}
+
+#root .sportix-login-v2
+.slogin-forgot-trigger:hover {
+  color: #963600;
+}
+
+/* ==================================================
+   END OF LOGIN.CSS
+================================================== */

@@ -1,0 +1,2979 @@
+
+/* ==================================================
+   SPORTIX - COMPLETE HOMEPAGE
+   Midnight Navy + Racing Orange
+================================================== */
+
+.sportix-home {
+  --navy: #0b1d33;
+  --navy-dark: #081a2c;
+  --orange: #f56600;
+  --orange-dark: #c74700;
+  --orange-light: #fff0e4;
+  --white: #ffffff;
+  --background: #f4f7fa;
+  --light-blue: #e8eff6;
+  --text: #10192b;
+  --muted: #475569;
+  --border: #dce4ed;
+  --gold: #ffb400;
+  --shadow: 0 4px 12px rgba(11, 29, 51, 0.11);
+
+  --u: clamp(0.95px, 0.09765625vw, 1.35px);
+  --content-width: min(89.4%, 1288px);
+
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+
+  background: var(--background);
+  color: var(--text);
+
+  font-family:
+    'Plus Jakarta Sans',
+    Inter,
+    Arial,
+    sans-serif;
+
+  font-size: max(12px, calc(11 * var(--u)));
+  line-height: 1.4;
+
+  overflow-x: clip;
+}
+
+/* ==================================================
+   01. RESET HOMEPAGE STYLES
+================================================== */
+
+.sportix-home *,
+.sportix-home *::before,
+.sportix-home *::after {
+  box-sizing: border-box;
+}
+
+.sportix-home h1,
+.sportix-home h2,
+.sportix-home h3,
+.sportix-home p {
+  margin: 0;
+}
+
+.sportix-home a {
+  text-decoration: none;
+}
+
+.sportix-home img {
+  max-width: 100%;
+}
+
+.sportix-home button,
+.sportix-home input,
+.sportix-home select {
+  font-family: inherit;
+}
+
+.sportix-home button {
+  cursor: pointer;
+}
+
+.sportix-home :is(
+  a,
+  button,
+  input,
+  select,
+  summary
+):focus-visible {
+  outline: 3px solid #2476c6;
+  outline-offset: 3px;
+}
+
+.sportix-home .spx-accent {
+  color: var(--orange-dark);
+}
+
+/* ==================================================
+   02. BUTTONS
+================================================== */
+
+.sportix-home .spx-btn,
+.sportix-home .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: calc(30 * var(--u));
+
+  padding:
+    calc(7 * var(--u))
+    calc(15 * var(--u));
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: linear-gradient(
+    180deg,
+    #e95800,
+    #bd4200
+  );
+
+  color: #ffffff;
+
+  font-size: max(11px, calc(11 * var(--u)));
+  font-weight: 750;
+  line-height: 1.3;
+
+  white-space: nowrap;
+  box-shadow: none;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sportix-home .spx-btn:hover,
+.sportix-home .btn:hover {
+  background: #ad3e00;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.sportix-home .spx-btn svg,
+.sportix-home .btn svg {
+  width: calc(15 * var(--u));
+  height: calc(15 * var(--u));
+  flex-shrink: 0;
+}
+
+.sportix-home .btn.outline,
+.sportix-home .spx-btn.spx-outline {
+  background: transparent;
+  border: 1px solid var(--navy);
+  color: var(--navy);
+}
+
+/* ==================================================
+   03. HEADER / NAVIGATION
+================================================== */
+
+.sportix-home > header {
+  position: relative;
+  z-index: 30;
+  top: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: calc(40 * var(--u));
+
+  margin: 0;
+  padding: calc(5 * var(--u)) 5.2%;
+  gap: calc(16 * var(--u));
+
+  background: #f8fafc;
+  color: var(--navy);
+
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.sportix-home > header .logo {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  color: var(--navy);
+  font-weight: 900;
+}
+
+.sportix-home > header .logo img {
+  display: block;
+
+  width: calc(115 * var(--u));
+  height: auto;
+
+  border-radius: 0;
+  object-fit: contain;
+
+  filter:
+    hue-rotate(-105deg)
+    saturate(2.4)
+    brightness(1.2);
+
+  mix-blend-mode: multiply;
+}
+
+.sportix-home > header nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: calc(30 * var(--u));
+}
+
+.sportix-home > header nav a {
+  position: relative;
+
+  padding: calc(8 * var(--u)) 0;
+
+  border-bottom: 2px solid transparent;
+
+  color: var(--text);
+
+  font-size: max(11px, calc(11 * var(--u)));
+  font-weight: 750;
+
+  white-space: nowrap;
+}
+
+.sportix-home > header nav a.active,
+.sportix-home > header nav a:hover {
+  color: var(--orange-dark);
+}
+
+.sportix-home > header nav a.active {
+  border-bottom-color: var(--orange);
+}
+
+.sportix-home > header .head-right,
+.sportix-home > header .headright {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  gap: calc(12 * var(--u));
+}
+
+.sportix-home > header .lang-toggle,
+.sportix-home > header .headright > span {
+  color: var(--navy);
+  font-size: max(10px, calc(10 * var(--u)));
+  white-space: nowrap;
+}
+
+.sportix-home > header .btn {
+  min-height: calc(27 * var(--u));
+
+  padding:
+    calc(6 * var(--u))
+    calc(16 * var(--u));
+
+  border-radius: 7px;
+
+  font-size: max(11px, calc(10.5 * var(--u)));
+}
+
+.sportix-home > header .btn.outline {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.sportix-home > header .mobile,
+.sportix-home > header .mobile-menu {
+  display: none;
+
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  color: var(--navy);
+  background: var(--white);
+}
+
+/* ==================================================
+   04. HERO SECTION
+   Independent class names prevent global CSS conflicts
+================================================== */
+
+.sportix-home > .spx-hero {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  max-width: none;
+
+  min-height: calc(235 * var(--u));
+
+  margin: 0;
+  padding:
+    calc(25 * var(--u))
+    0
+    calc(39 * var(--u));
+
+  background: var(--navy-dark);
+
+  color: #ffffff;
+
+  overflow: hidden;
+}
+
+/* HERO BACKGROUND IMAGE */
+
+.sportix-home .spx-hero-photo {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: -3;
+
+  display: block;
+
+  width: 70%;
+  max-width: none;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  border-radius: 0;
+
+  object-fit: cover;
+  object-position: center;
+
+  /* Changes the original green image
+     into a cooler blue-toned image */
+
+  filter:
+    hue-rotate(55deg)
+    saturate(0.95);
+}
+
+/* FULL-WIDTH NAVY GRADIENT */
+
+.sportix-home .spx-hero-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+
+  z-index: -2;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    #081a2c 0%,
+    #081a2c 27%,
+    rgba(8, 26, 44, 0.98) 31%,
+    rgba(8, 26, 44, 0.65) 42%,
+    rgba(8, 26, 44, 0.20) 62%,
+    rgba(8, 26, 44, 0.02) 100%
+  );
+}
+
+/* ORANGE TRIANGLE */
+
+.sportix-home .spx-hero-shape {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  z-index: -1;
+
+  width: calc(75 * var(--u));
+  height: 65%;
+
+  background: linear-gradient(
+    135deg,
+    #a33c00,
+    #ff7900
+  );
+
+  clip-path: polygon(
+    0 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+/* HERO CONTENT */
+
+.sportix-home .spx-hero-inner {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: var(--content-width);
+  max-width: none;
+
+  margin: 0 auto;
+  padding: 0 2%;
+}
+
+.sportix-home .spx-hero-content {
+  width: 100%;
+  max-width: 46%;
+
+  text-align: left;
+}
+
+.sportix-home .spx-hero-label {
+  display: inline-flex;
+  align-items: center;
+
+  gap: calc(12 * var(--u));
+
+  margin-bottom: calc(7 * var(--u));
+
+  color: #ffffff;
+
+  font-size: max(12px, calc(12.5 * var(--u)));
+  font-weight: 850;
+
+  letter-spacing: 0.2px;
+}
+
+.sportix-home .spx-hero-label::after {
+  content: '';
+
+  width: calc(35 * var(--u));
+  height: 2px;
+
+  background: var(--orange);
+}
+
+.sportix-home .spx-hero h1 {
+  margin: 0 0 calc(9 * var(--u));
+
+  color: #ffffff;
+
+  font-size: calc(38 * var(--u));
+  font-weight: 900;
+
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.sportix-home .spx-hero p {
+  max-width: calc(330 * var(--u));
+
+  margin-bottom: calc(13 * var(--u));
+
+  color: #f1f5f9;
+
+  font-size: max(13px, calc(12.5 * var(--u)));
+  font-weight: 500;
+
+  line-height: 1.35;
+}
+
+.sportix-home .spx-hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: calc(13 * var(--u));
+}
+
+.sportix-home .spx-hero-buttons .spx-btn {
+  min-height: calc(32 * var(--u));
+
+  padding:
+    calc(7 * var(--u))
+    calc(18 * var(--u));
+
+  border-radius: 30px;
+}
+
+.sportix-home .spx-hero .spx-outline,
+.sportix-home .spx-partner .spx-outline {
+  color: #ffffff;
+  background: transparent;
+  border-color: #ffffff;
+}
+
+.sportix-home .spx-hero .spx-outline:hover,
+.sportix-home .spx-partner .spx-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ==================================================
+   05. MAIN CONTENT
+================================================== */
+
+.sportix-home > .spx-main {
+  display: flow-root;
+
+  width: var(--content-width);
+  max-width: 1288px;
+
+  margin: 0 auto;
+  padding: 0;
+}
+
+.sportix-home .spx-main > .spx-section {
+  width: 100%;
+
+  margin: calc(18 * var(--u)) 0 0;
+  padding: 0;
+}
+
+/* ==================================================
+   06. FLOATING SEARCH BAR
+================================================== */
+
+.sportix-home .spx-search {
+  position: relative;
+  z-index: 10;
+
+  width: 90%;
+
+  margin:
+    calc(-25 * var(--u))
+    auto
+    calc(7 * var(--u));
+}
+
+.sportix-home .spx-search .searchbar {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr))
+    auto;
+
+  align-items: center;
+
+  width: 100%;
+  max-width: none;
+
+  min-height: calc(45 * var(--u));
+
+  margin: 0;
+  padding:
+    calc(7 * var(--u))
+    calc(13 * var(--u));
+
+  gap: 0;
+
+  background: #ffffff;
+
+  border: 1px solid #e8edf3;
+  border-radius: calc(16 * var(--u));
+
+  box-shadow:
+    0 6px 18px rgba(11, 29, 51, 0.16);
+}
+
+/* Support both existing search bar structures */
+
+.sportix-home .spx-search .searchbar > label,
+.sportix-home .spx-search .searchbar-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0 calc(12 * var(--u));
+
+  border-right: 1px solid var(--border);
+
+  color: var(--navy);
+
+  font-size: max(11px, calc(10 * var(--u)));
+  font-weight: 750;
+}
+
+/* Place sport before location for legacy Searchbar */
+
+.sportix-home .spx-search .searchbar > label:nth-child(1) {
+  order: 2;
+}
+
+.sportix-home .spx-search .searchbar > label:nth-child(2) {
+  order: 1;
+}
+
+.sportix-home .spx-search .searchbar > label:nth-child(3) {
+  order: 3;
+}
+
+.sportix-home .spx-search .searchbar > label:nth-child(4) {
+  order: 4;
+}
+
+.sportix-home .spx-search .searchbar-field label {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  margin: 0;
+
+  color: var(--text);
+  font-size: max(11px, calc(10 * var(--u)));
+}
+
+.sportix-home .spx-search .searchbar svg {
+  color: var(--orange);
+
+  width: calc(17 * var(--u));
+  height: calc(17 * var(--u));
+}
+
+.sportix-home .spx-search .searchbar input,
+.sportix-home .spx-search .searchbar select {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 21px;
+
+  margin: 2px 0 0;
+  padding: 2px 0;
+
+  background: transparent;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+
+  color: var(--text);
+
+  font-size: max(11px, calc(10.5 * var(--u)));
+  font-weight: 600;
+}
+
+.sportix-home .spx-search .searchbar .btn {
+  order: 5;
+
+  min-height: calc(31 * var(--u));
+
+  margin-left: calc(12 * var(--u));
+
+  padding:
+    calc(7 * var(--u))
+    calc(16 * var(--u));
+}
+
+.sportix-home .spx-search .searchbar .btn svg {
+  color: #ffffff;
+}
+
+/* ==================================================
+   07. BENEFITS BAR
+================================================== */
+
+.sportix-home .spx-benefits {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: center;
+
+  width: 97%;
+
+  min-height: calc(48 * var(--u));
+
+  margin: 0 auto;
+
+  padding:
+    calc(7 * var(--u))
+    calc(8 * var(--u));
+
+  background: var(--light-blue);
+
+  border-radius: calc(13 * var(--u));
+}
+
+.sportix-home .spx-benefit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  gap: calc(10 * var(--u));
+
+  padding: calc(5 * var(--u));
+
+  border-right: 1px solid #c5d2df;
+}
+
+.sportix-home .spx-benefit:last-child {
+  border-right: none;
+}
+
+.sportix-home .spx-benefit > svg {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+
+  color: var(--orange);
+  stroke-width: 1.9;
+
+  flex-shrink: 0;
+}
+
+.sportix-home .spx-benefit strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: max(11px, calc(10.5 * var(--u)));
+  font-weight: 850;
+
+  line-height: 1.25;
+}
+
+.sportix-home .spx-benefit p {
+  margin-top: 2px;
+
+  color: var(--muted);
+
+  font-size: max(10px, calc(9.5 * var(--u)));
+
+  line-height: 1.25;
+}
+
+/* ==================================================
+   08. SECTION HEADINGS
+================================================== */
+
+.sportix-home .spx-heading {
+  min-width: 0;
+}
+
+.sportix-home .spx-heading-line {
+  display: flex;
+  align-items: center;
+
+  gap: calc(10 * var(--u));
+}
+
+.sportix-home .spx-heading h2 {
+  color: var(--text);
+
+  font-size: calc(21 * var(--u));
+  font-weight: 900;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.045em;
+}
+
+.sportix-home .spx-line {
+  display: block;
+
+  width: calc(32 * var(--u));
+  height: 2px;
+
+  flex-shrink: 0;
+
+  background: var(--orange);
+}
+
+.sportix-home .spx-heading p {
+  margin-top: 4px;
+  padding-left: calc(42 * var(--u));
+
+  color: var(--muted);
+
+  font-size: max(11px, calc(11 * var(--u)));
+
+  line-height: 1.4;
+}
+
+.sportix-home .spx-heading-center {
+  text-align: center;
+}
+
+.sportix-home .spx-heading-center .spx-heading-line {
+  justify-content: center;
+
+  gap: calc(18 * var(--u));
+}
+
+.sportix-home .spx-heading-center h2 {
+  font-size: calc(29 * var(--u));
+}
+
+.sportix-home .spx-heading-center p {
+  padding-left: 0;
+}
+
+.sportix-home .spx-section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: calc(11 * var(--u));
+}
+
+.sportix-home .spx-view-all {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 5px;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: var(--orange-dark);
+
+  font-size: max(11px, calc(11 * var(--u)));
+  font-weight: 850;
+}
+
+.sportix-home .spx-view-all:hover {
+  text-decoration: underline;
+}
+
+/* ==================================================
+   09. FIND YOUR GAME
+================================================== */
+
+.sportix-home .spx-sports-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  gap: calc(7 * var(--u));
+
+  margin-top: calc(13 * var(--u));
+}
+
+.sportix-home .spx-sport-card {
+  position: relative;
+  isolation: isolate;
+
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 1.08;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+
+  border-radius: calc(11 * var(--u));
+
+  background: var(--navy);
+
+  text-align: left;
+
+  overflow: hidden;
+}
+
+.sportix-home .spx-sport-card img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+
+  border-radius: 0;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.3s ease;
+}
+
+.sportix-home .spx-sport-card::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.02) 10%,
+    rgba(0, 0, 0, 0.10) 45%,
+    rgba(0, 0, 0, 0.90) 100%
+  );
+}
+
+.sportix-home .spx-sport-card:hover img {
+  transform: scale(1.08);
+}
+
+.sportix-home .spx-sport-label {
+  position: absolute;
+
+  bottom: calc(9 * var(--u));
+  left: calc(12 * var(--u));
+  right: 5px;
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 3px;
+
+  color: #ffffff;
+}
+
+.sportix-home .spx-sport-label strong {
+  font-size: max(13px, calc(13 * var(--u)));
+  font-weight: 850;
+
+  line-height: 1.2;
+}
+
+.sportix-home .spx-sport-label svg {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+
+  color: #ffffff;
+}
+
+/* ==================================================
+   10. FEATURED VENUE CARDS
+================================================== */
+
+.sportix-home .spx-venues {
+  width: 100%;
+}
+
+.sportix-home .spx-venues .cards {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: calc(17 * var(--u));
+
+  margin: 0;
+  padding: 0;
+}
+
+.sportix-home .spx-venues .venue,
+.sportix-home .spx-venues .venue-card {
+  position: relative;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+
+  border: 1px solid var(--border);
+  border-radius: calc(12 * var(--u));
+
+  box-shadow: var(--shadow);
+
+  overflow: hidden;
+}
+
+.sportix-home .spx-venues .venue:hover,
+.sportix-home .spx-venues .venue-card:hover {
+  box-shadow:
+    0 8px 20px rgba(11, 29, 51, 0.15);
+}
+
+.sportix-home .spx-venues .imagewrap,
+.sportix-home .spx-venues .venue-card-image {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+}
+
+.sportix-home .spx-venues .venue img,
+.sportix-home .spx-venues .venue-card img {
+  display: block;
+
+  width: 100%;
+
+  height: calc(80 * var(--u));
+
+  margin: 0;
+
+  border-radius: 0;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.sportix-home .spx-venues .pad,
+.sportix-home .spx-venues .venue-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-height: calc(112 * var(--u));
+
+  padding:
+    calc(8 * var(--u))
+    calc(14 * var(--u));
+}
+
+.sportix-home .spx-venues h3 {
+  margin-bottom: 3px;
+
+  color: var(--text);
+
+  font-size: calc(14 * var(--u));
+  font-weight: 850;
+
+  line-height: 1.25;
+}
+
+.sportix-home .spx-venues p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 4px;
+
+  margin: 3px 0;
+
+  color: var(--muted);
+
+  font-size: max(10px, calc(9.5 * var(--u)));
+  line-height: 1.35;
+}
+
+.sportix-home .spx-venues p svg {
+  color: var(--orange);
+
+  width: 13px;
+  height: 13px;
+}
+
+/* SPORTS TAGS */
+
+.sportix-home .spx-venues .venue-tags,
+.sportix-home .spx-venues .venue-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 4px;
+}
+
+.sportix-home .spx-venues .pill,
+.sportix-home .spx-venues .venue-tag {
+  display: inline-flex;
+  align-items: center;
+
+  margin: 3px 0;
+
+  padding: 2px 8px;
+
+  background: #ffe5d2;
+  color: #993700;
+
+  border: none;
+  border-radius: 20px;
+
+  font-size: max(10px, calc(9 * var(--u)));
+  font-weight: 750;
+}
+
+.sportix-home .spx-venues .venue-amenity {
+  display: inline-block;
+
+  padding: 2px 0;
+
+  color: var(--muted);
+
+  font-size: max(10px, calc(9 * var(--u)));
+}
+
+/* FAVOURITE BUTTON */
+
+.sportix-home .spx-venues .heart,
+.sportix-home .spx-venues .venue-heart {
+  position: absolute;
+
+  top: 8px;
+  right: 8px;
+
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+
+  width: 29px;
+  height: 29px;
+
+  margin: 0;
+  padding: 5px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #ffffff;
+  color: var(--navy);
+
+  box-shadow: 0 2px 7px #0002;
+}
+
+.sportix-home .spx-venues .heart svg,
+.sportix-home .spx-venues .venue-heart svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sportix-home .spx-venues .heart.liked,
+.sportix-home .spx-venues .venue-heart.liked {
+  background: #fff0ed;
+  color: #c62828;
+}
+
+.sportix-home .spx-venues .heart.liked svg,
+.sportix-home .spx-venues .venue-heart.liked svg {
+  fill: currentColor;
+}
+
+/* AVAILABILITY LABEL */
+
+.sportix-home .spx-venues .available-badge {
+  position: absolute;
+
+  top: 8px;
+  left: 8px;
+
+  padding: 4px 8px;
+
+  border-radius: 20px;
+
+  background: #ffffff;
+  color: var(--navy);
+
+  font-size: 10px;
+  font-weight: 750;
+}
+
+/* VENUE PRICE AND BUTTON */
+
+.sportix-home .spx-venues .spread,
+.sportix-home .spx-venues .venue-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  width: 100%;
+
+  gap: 7px;
+
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.sportix-home .spx-venues .spread strong,
+.sportix-home .spx-venues .venue-price {
+  color: var(--text);
+
+  font-size: calc(11.5 * var(--u));
+  font-weight: 850;
+}
+
+.sportix-home .spx-venues .venue-price small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sportix-home .spx-venues .btn {
+  min-height: calc(26 * var(--u));
+
+  padding:
+    calc(5 * var(--u))
+    calc(12 * var(--u));
+
+  border-radius: 7px;
+
+  font-size: max(10px, calc(10 * var(--u)));
+}
+
+/* ==================================================
+   11. FROM SEARCH TO GAME TIME
+================================================== */
+
+.sportix-home #how {
+  scroll-margin-top: 20px;
+}
+
+.sportix-home .spx-steps {
+  display: flex;
+  align-items: center;
+
+  gap: calc(14 * var(--u));
+
+  min-height: calc(55 * var(--u));
+
+  margin-top: calc(7 * var(--u));
+
+  padding:
+    calc(6 * var(--u))
+    calc(25 * var(--u));
+
+  border-radius: calc(14 * var(--u));
+
+  background: var(--light-blue);
+}
+
+.sportix-home .spx-step {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+
+  min-width: 0;
+
+  gap: calc(10 * var(--u));
+}
+
+.sportix-home .spx-step-icon {
+  display: grid;
+  place-items: center;
+
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+
+  flex-shrink: 0;
+
+  background: #ffffff;
+
+  border-radius: 11px;
+
+  box-shadow: var(--shadow);
+}
+
+.sportix-home .spx-step-icon svg {
+  width: calc(23 * var(--u));
+  height: calc(23 * var(--u));
+
+  color: var(--orange);
+}
+
+.sportix-home .spx-step-number {
+  color: var(--orange-dark);
+
+  font-size: calc(26 * var(--u));
+  font-weight: 900;
+}
+
+.sportix-home .spx-step-copy {
+  min-width: 0;
+}
+
+.sportix-home .spx-step-copy h3 {
+  color: var(--text);
+
+  font-size: calc(13 * var(--u));
+  font-weight: 850;
+}
+
+.sportix-home .spx-step-copy p {
+  margin-top: 2px;
+
+  color: var(--muted);
+
+  font-size: max(10px, calc(10 * var(--u)));
+
+  line-height: 1.3;
+}
+
+.sportix-home .spx-step-arrow {
+  width: 19px;
+  height: 19px;
+
+  color: var(--orange);
+
+  flex-shrink: 0;
+}
+
+/* ==================================================
+   12. WHY CHOOSE SPORTIX
+================================================== */
+
+.sportix-home .spx-why {
+  display: grid;
+
+  grid-template-columns:
+    37% minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: calc(19 * var(--u));
+}
+
+.sportix-home .spx-why-image {
+  display: block;
+
+  width: 100%;
+  height: calc(130 * var(--u));
+
+  border-radius: calc(12 * var(--u));
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.sportix-home .spx-why-content {
+  min-width: 0;
+}
+
+.sportix-home .spx-why-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    calc(10 * var(--u))
+    calc(15 * var(--u));
+
+  margin-top: calc(12 * var(--u));
+}
+
+.sportix-home .spx-why-item {
+  display: flex;
+  align-items: flex-start;
+
+  gap: calc(9 * var(--u));
+}
+
+.sportix-home .spx-why-item > svg {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+
+  flex-shrink: 0;
+
+  color: var(--orange);
+  stroke-width: 1.9;
+}
+
+.sportix-home .spx-why-item strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: max(11px, calc(11 * var(--u)));
+  font-weight: 850;
+
+  line-height: 1.25;
+}
+
+.sportix-home .spx-why-item p {
+  margin-top: 2px;
+
+  color: var(--muted);
+
+  font-size: max(10px, calc(10 * var(--u)));
+
+  line-height: 1.3;
+}
+
+/* ==================================================
+   13. VENUE PARTNER BANNER
+================================================== */
+
+.sportix-home .spx-main > .spx-partner {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+
+  grid-template-columns:
+    56% minmax(0, 44%);
+
+  align-items: center;
+
+  min-height: calc(135 * var(--u));
+
+  padding:
+    calc(11 * var(--u))
+    4%;
+
+  border-radius: calc(14 * var(--u));
+
+  background: linear-gradient(
+    120deg,
+    #0b1d33,
+    #102b49
+  );
+
+  color: #ffffff;
+
+  overflow: hidden;
+}
+
+.sportix-home .spx-partner::before {
+  content: '';
+
+  position: absolute;
+
+  top: -30%;
+  right: 8%;
+
+  z-index: -1;
+
+  width: 30%;
+  height: 160%;
+
+  background: linear-gradient(
+    90deg,
+    #a63f00,
+    #f56600,
+    #ff9300
+  );
+
+  transform: skewX(-35deg);
+}
+
+.sportix-home .spx-partner-content {
+  position: relative;
+  z-index: 2;
+
+  min-width: 0;
+}
+
+.sportix-home .spx-partner h2 {
+  margin-bottom: 4px;
+
+  color: #ffffff;
+
+  font-size: calc(21 * var(--u));
+  font-weight: 850;
+
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.sportix-home .spx-partner h2 span {
+  color: var(--gold);
+}
+
+.sportix-home .spx-partner-content > p {
+  max-width: calc(390 * var(--u));
+
+  color: #e2e8f0;
+
+  font-size: max(11px, calc(10.5 * var(--u)));
+
+  line-height: 1.4;
+}
+
+.sportix-home .spx-partner-features {
+  display: flex;
+  align-items: center;
+
+  gap: calc(12 * var(--u));
+
+  margin: calc(10 * var(--u)) 0;
+}
+
+.sportix-home .spx-partner-features > div {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  flex: 1;
+  min-width: 0;
+}
+
+.sportix-home .spx-partner-features svg {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+
+  flex-shrink: 0;
+
+  color: var(--gold);
+}
+
+.sportix-home .spx-partner-features span {
+  color: #ffffff;
+
+  font-size: max(10px, calc(10 * var(--u)));
+  font-weight: 700;
+
+  line-height: 1.25;
+}
+
+.sportix-home .spx-partner-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.sportix-home .spx-partner-buttons .spx-btn {
+  min-height: calc(27 * var(--u));
+
+  padding:
+    calc(5 * var(--u))
+    calc(14 * var(--u));
+
+  border-radius: 25px;
+
+  font-size: max(10px, calc(10 * var(--u)));
+}
+
+/* ==================================================
+   14. DASHBOARD PREVIEW
+================================================== */
+
+.sportix-home .spx-dashboard-preview {
+  display: grid;
+
+  grid-template-columns:
+    24% minmax(0, 1fr);
+
+  width: 90%;
+  min-width: 0;
+
+  height: calc(175 * var(--u));
+
+  margin:
+    calc(9 * var(--u))
+    0
+    calc(-45 * var(--u))
+    8%;
+
+  padding: 0;
+
+  background: #f4f7fa;
+
+  border: 5px solid #101010;
+  border-radius: calc(15 * var(--u));
+
+  box-shadow:
+    0 0 0 2px #9ca3af,
+    0 12px 25px #0005;
+
+  transform:
+    perspective(850px)
+    rotateY(-9deg)
+    rotateZ(-3deg);
+
+  overflow: hidden;
+}
+
+.sportix-home .spx-preview-sidebar {
+  display: flex;
+  flex-direction: column;
+
+  gap: calc(5 * var(--u));
+
+  min-width: 0;
+
+  padding:
+    calc(8 * var(--u))
+    calc(5 * var(--u));
+
+  background: var(--navy);
+
+  color: #ffffff;
+
+  font-size: max(8px, calc(7 * var(--u)));
+}
+
+.sportix-home .spx-preview-sidebar > div {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  padding: 3px;
+
+  white-space: nowrap;
+}
+
+.sportix-home .spx-preview-sidebar svg {
+  width: 10px;
+  height: 10px;
+}
+
+.sportix-home .spx-preview-logo {
+  color: #ffffff;
+  font-weight: 850;
+
+  font-size: calc(10 * var(--u));
+}
+
+.sportix-home .spx-preview-logo span {
+  color: var(--orange);
+
+  font-size: calc(18 * var(--u));
+  font-style: italic;
+  font-weight: 900;
+}
+
+.sportix-home .spx-preview-active {
+  background: var(--orange-dark);
+  border-radius: 4px;
+}
+
+.sportix-home .spx-preview-content {
+  min-width: 0;
+
+  padding: calc(9 * var(--u));
+}
+
+.sportix-home .spx-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 5px;
+
+  margin-bottom: 9px;
+
+  color: var(--text);
+
+  font-size: calc(12 * var(--u));
+}
+
+.sportix-home .spx-preview-header small {
+  color: var(--muted);
+
+  font-size: 8px;
+}
+
+.sportix-home .spx-preview-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 6px;
+}
+
+.sportix-home .spx-preview-stats > div {
+  min-width: 0;
+
+  padding: calc(6 * var(--u));
+
+  background: #ffffff;
+
+  border-radius: 5px;
+
+  box-shadow: 0 2px 6px #0b1d331a;
+}
+
+.sportix-home .spx-preview-stats small {
+  display: block;
+
+  color: var(--muted);
+
+  font-size: calc(7.5 * var(--u));
+
+  line-height: 1.25;
+}
+
+.sportix-home .spx-preview-stats strong {
+  display: block;
+
+  margin-top: 4px;
+
+  color: var(--text);
+
+  font-size: calc(11 * var(--u));
+
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.sportix-home .spx-preview-chart {
+  display: flex;
+  align-items: flex-end;
+
+  gap: calc(5 * var(--u));
+
+  height: calc(65 * var(--u));
+
+  margin-top: 12px;
+
+  padding: 4px;
+
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent 19px,
+    #dce4ed 20px
+  );
+}
+
+.sportix-home .spx-preview-chart > div {
+  flex: 1;
+
+  min-width: 0;
+
+  border-radius: 2px 2px 0 0;
+
+  background: linear-gradient(
+    180deg,
+    #ffba00,
+    #f56600
+  );
+}
+
+/* ==================================================
+   15. FUTURE SPORTS MODULES
+================================================== */
+
+.sportix-home .spx-future-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: calc(15 * var(--u));
+
+  margin-top: calc(9 * var(--u));
+}
+
+.sportix-home .spx-future-card {
+  display: flex;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  gap: calc(10 * var(--u));
+
+  padding: calc(11 * var(--u));
+
+  background: #ffffff;
+
+  border: 1px solid var(--border);
+  border-radius: calc(11 * var(--u));
+
+  box-shadow: var(--shadow);
+}
+
+.sportix-home .spx-future-icon {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+
+  flex-shrink: 0;
+
+  color: var(--orange);
+  stroke-width: 1.9;
+}
+
+.sportix-home .spx-future-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.sportix-home .spx-future-title {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+
+  gap: 5px;
+}
+
+.sportix-home .spx-future-title h3 {
+  color: var(--text);
+
+  font-size: max(11px, calc(11 * var(--u)));
+  font-weight: 850;
+
+  line-height: 1.25;
+}
+
+.sportix-home .spx-future-card p {
+  margin-top: 4px;
+
+  color: var(--muted);
+
+  font-size: max(10px, calc(10 * var(--u)));
+
+  line-height: 1.35;
+}
+
+.sportix-home .spx-module-badge {
+  display: inline-flex;
+
+  padding: 2px 6px;
+
+  border-radius: 20px;
+
+  color: #332006;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+.sportix-home .spx-module-badge.core {
+  background: #ffd64d;
+}
+
+.sportix-home .spx-module-badge.proposed {
+  background: #ffe1c6;
+}
+
+/* ==================================================
+   16. FAQ SECTION
+================================================== */
+
+.sportix-home .spx-main > .spx-faq {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 36%)
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: calc(24 * var(--u));
+
+  margin-top: calc(20 * var(--u));
+  margin-bottom: calc(15 * var(--u));
+}
+
+.sportix-home .spx-faq-left {
+  min-width: 0;
+}
+
+.sportix-home .spx-faq-image {
+  display: block;
+
+  width: min(100%, 230px);
+
+  height: calc(85 * var(--u));
+
+  margin-top: calc(10 * var(--u));
+
+  border-radius: 10px;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.sportix-home .spx-faq-right {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: calc(5 * var(--u));
+}
+
+.sportix-home .spx-faq-item {
+  margin: 0;
+  padding: 0;
+
+  background: #ffffff;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  box-shadow: 0 2px 5px #0b1d3310;
+
+  overflow: hidden;
+}
+
+.sportix-home .spx-faq-item summary {
+  position: relative;
+
+  margin: 0;
+
+  padding:
+    calc(7 * var(--u))
+    35px
+    calc(7 * var(--u))
+    13px;
+
+  list-style: none;
+
+  color: var(--text);
+
+  font-size: max(11px, calc(10.5 * var(--u)));
+  font-weight: 800;
+
+  line-height: 1.3;
+
+  cursor: pointer;
+}
+
+.sportix-home .spx-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.sportix-home .spx-faq-item summary::after {
+  content: '+';
+
+  position: absolute;
+
+  right: 15px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: var(--navy);
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sportix-home .spx-faq-item[open] summary::after {
+  content: '−';
+  color: var(--orange-dark);
+}
+
+.sportix-home .spx-faq-item p {
+  padding: 5px 13px 12px;
+
+  color: var(--muted);
+
+  font-size: max(12px, calc(11 * var(--u)));
+
+  line-height: 1.5;
+}
+
+/* ==================================================
+   17. READY FOR YOUR NEXT GAME
+================================================== */
+
+.sportix-home > .spx-ready {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: calc(50 * var(--u));
+
+  width: 100%;
+
+  min-height: calc(65 * var(--u));
+
+  margin: calc(28 * var(--u)) 0 calc(24 * var(--u));
+
+  padding:
+    calc(10 * var(--u))
+    7%
+    calc(10 * var(--u))
+    30%;
+
+  background: var(--navy);
+
+  border-radius: 15px;
+
+  color: #ffffff;
+
+  overflow: hidden;
+}
+
+.sportix-home .spx-ready-image {
+  position: absolute;
+
+  inset: 0 auto 0 0;
+
+  z-index: -3;
+
+  width: 36%;
+  height: 100%;
+
+  border-radius: 0;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.sportix-home .spx-ready-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: -2;
+
+  background: linear-gradient(
+    90deg,
+    rgba(11, 29, 51, 0.10),
+    rgba(11, 29, 51, 0.35) 23%,
+    #0b1d33 37%
+  );
+}
+
+.sportix-home .spx-ready-content {
+  position: relative;
+
+  text-align: center;
+}
+
+.sportix-home .spx-ready h2 {
+  color: #ffffff;
+
+  font-size: calc(24 * var(--u));
+  font-weight: 900;
+
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.sportix-home .spx-ready p {
+  margin-top: 4px;
+
+  color: #e2e8f0;
+
+  font-size: max(11px, calc(11 * var(--u)));
+}
+
+.sportix-home .spx-ready .spx-btn {
+  flex-shrink: 0;
+
+  border-radius: 30px;
+
+  padding-inline: calc(20 * var(--u));
+}
+
+/* ==================================================
+   18. FOOTER
+================================================== */
+
+.sportix-home > footer {
+  display: block;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+
+  padding:
+    calc(28 * var(--u))
+    6.3%
+    calc(18 * var(--u));
+
+  background: var(--navy-dark);
+  color: #ffffff;
+
+  border-top: 1px solid #718196;
+}
+
+.sportix-home > footer .footer-top {
+  display: grid;
+
+  grid-template-columns:
+    minmax(180px, 1.8fr)
+    repeat(4, minmax(0, 1fr));
+
+  align-items: start;
+
+  width: 100%;
+  max-width: none;
+
+  gap: calc(24 * var(--u));
+
+  margin: 0;
+  padding: 0;
+}
+
+.sportix-home > footer .footer-brand {
+  min-width: 0;
+  grid-column: auto;
+}
+
+.sportix-home > footer .footer-brand .logo {
+  display: inline-flex;
+
+  width: auto;
+
+  margin: 0 0 10px;
+}
+
+.sportix-home > footer .footer-brand .logo img {
+  width: calc(110 * var(--u));
+  height: auto;
+
+  border-radius: 0;
+
+  filter:
+    grayscale(1)
+    invert(1)
+    brightness(1.8);
+
+  mix-blend-mode: screen;
+}
+
+.sportix-home > footer h4 {
+  margin: 0 0 calc(12 * var(--u));
+
+  color: #ffffff;
+
+  font-size: max(13px, calc(12 * var(--u)));
+  font-weight: 800;
+}
+
+.sportix-home > footer .footer-col a {
+  display: block;
+
+  width: fit-content;
+
+  margin: 5px 0;
+
+  color: #f1f5f9;
+
+  font-size: max(12px, calc(11 * var(--u)));
+
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.sportix-home > footer .footer-col a:hover {
+  color: #ffad75;
+}
+
+.sportix-home > footer p {
+  color: #dce7f1;
+
+  font-size: max(12px, calc(11 * var(--u)));
+
+  line-height: 1.55;
+}
+
+.sportix-home > footer .footer-brand p {
+  max-width: 270px;
+}
+
+.sportix-home > footer .footer-loc {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sportix-home > footer .footer-social {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 12px;
+}
+
+.sportix-home > footer .footer-social a {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  margin: 0;
+
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+
+  color: #ffffff;
+
+  font-size: 9px;
+}
+
+.sportix-home > footer .footer-bottom {
+  width: 100%;
+  max-width: none;
+
+  margin:
+    calc(20 * var(--u))
+    0
+    0;
+
+  padding:
+    calc(12 * var(--u))
+    0
+    0;
+
+  border-top: 1px solid #ffffff35;
+
+  text-align: left;
+}
+
+.sportix-home > footer .footer-bottom small {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+
+  color: #dce7f1;
+
+  font-size: max(11px, calc(10 * var(--u)));
+}
+
+/* ==================================================
+   19. DEMO PORTAL BUTTON
+================================================== */
+
+body:has(.sportix-home) .demolink {
+  background: #0b1d33;
+  color: #ffffff;
+  border-color: #0b1d33;
+}
+
+/* ==================================================
+   20. SMALL DESKTOP / LAPTOP
+================================================== */
+
+@media (max-width: 1150px) {
+
+  .sportix-home > header nav {
+    gap: 18px;
+  }
+
+  .sportix-home > header .head-right,
+  .sportix-home > header .headright {
+    gap: 8px;
+  }
+
+  .sportix-home .spx-search {
+    width: 94%;
+  }
+
+  .sportix-home .spx-steps {
+    padding-inline: 14px;
+  }
+
+  .sportix-home .spx-step {
+    gap: 8px;
+  }
+
+}
+
+/* ==================================================
+   21. TABLET RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 900px) {
+
+  .sportix-home {
+    --u: 1px;
+    --content-width: 92%;
+  }
+
+  .sportix-home > header {
+    padding: 10px 4%;
+    min-height: 55px;
+  }
+
+  .sportix-home > header nav {
+    gap: 12px;
+  }
+
+  .sportix-home > header .lang-toggle,
+  .sportix-home > header .headright > span {
+    display: none;
+  }
+
+  .sportix-home > .spx-hero {
+    min-height: 300px;
+  }
+
+  .sportix-home .spx-hero-content {
+    max-width: 65%;
+  }
+
+  .sportix-home .spx-hero h1 {
+    font-size: 43px;
+  }
+
+  .sportix-home .spx-hero-photo {
+    width: 82%;
+  }
+
+  .sportix-home .spx-main > .spx-section {
+    margin-top: 20px;
+  }
+
+  .sportix-home .spx-search {
+    width: 100%;
+  }
+
+  .sportix-home .spx-search .searchbar {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    padding: 14px;
+  }
+
+  .sportix-home .spx-search .searchbar > label,
+  .sportix-home .spx-search .searchbar-field {
+    border: none;
+  }
+
+  .sportix-home .spx-search .searchbar .btn {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    min-height: 39px;
+
+    margin: 0;
+  }
+
+  .sportix-home .spx-benefits {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+
+    gap: 12px;
+
+    padding: 12px;
+  }
+
+  .sportix-home .spx-benefit {
+    justify-content: flex-start;
+  }
+
+  .sportix-home .spx-benefit:nth-child(2) {
+    border: none;
+  }
+
+  .sportix-home .spx-sports-grid {
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .sportix-home .spx-sport-card {
+    aspect-ratio: 1.25;
+  }
+
+  .sportix-home .spx-venues .cards {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .sportix-home .spx-venues .venue img,
+  .sportix-home .spx-venues .venue-card img {
+    height: 125px;
+  }
+
+  .sportix-home .spx-step {
+    flex-wrap: wrap;
+  }
+
+  .sportix-home .spx-step-copy {
+    flex-basis: 100%;
+  }
+
+  .sportix-home .spx-why-image {
+    height: 175px;
+  }
+
+  .sportix-home .spx-main > .spx-partner {
+    min-height: 175px;
+
+    padding: 18px 4%;
+  }
+
+  .sportix-home .spx-dashboard-preview {
+    width: 100%;
+
+    margin-left: 3%;
+  }
+
+  .sportix-home .spx-future-grid {
+    gap: 10px;
+  }
+
+  .sportix-home .spx-future-card {
+    padding: 10px;
+    gap: 7px;
+  }
+
+  .sportix-home > .spx-ready {
+    padding-left: 25%;
+    padding-right: 5%;
+
+    gap: 20px;
+  }
+
+  .sportix-home > footer {
+    padding: 22px 4%;
+  }
+
+  .sportix-home > footer .footer-top {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+  }
+
+  .sportix-home > footer .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* ==================================================
+   22. MOBILE RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 700px) {
+
+  .sportix-home {
+    --u: 1px;
+    --content-width: 92%;
+
+    font-size: 13px;
+  }
+
+  /* HEADER */
+
+  .sportix-home > header {
+    min-height: 60px;
+
+    padding: 10px 4%;
+
+    gap: 10px;
+  }
+
+  .sportix-home > header .logo img {
+    width: 115px;
+  }
+
+  .sportix-home > header nav {
+    display: none;
+  }
+
+  .sportix-home > header .mobile,
+  .sportix-home > header .mobile-menu {
+    display: grid;
+    place-items: center;
+  }
+
+  .sportix-home > header .head-right,
+  .sportix-home > header .headright {
+    gap: 6px;
+  }
+
+  .sportix-home > header .head-right > .btn.outline,
+  .sportix-home > header .headright > .btn.outline {
+    display: inline-flex;
+
+    padding: 7px 10px;
+
+    min-height: 33px;
+
+    font-size: 11px;
+  }
+
+  .sportix-home > header .head-right > .btn:not(.outline),
+  .sportix-home > header .headright > .btn:not(.outline) {
+    display: none;
+  }
+
+  .sportix-home > header nav.open {
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+
+    padding: 12px 5%;
+
+    background: #ffffff;
+
+    box-shadow: var(--shadow);
+  }
+
+  .sportix-home > header nav.open a {
+    display: block;
+
+    padding: 12px 5px;
+  }
+
+  /* HERO */
+
+  .sportix-home > .spx-hero {
+    min-height: 350px;
+
+    padding: 35px 0 55px;
+  }
+
+  .sportix-home .spx-hero-inner {
+    padding: 0 2%;
+  }
+
+  .sportix-home .spx-hero-content {
+    max-width: 100%;
+  }
+
+  .sportix-home .spx-hero-photo {
+    width: 100%;
+
+    object-position: 65% center;
+  }
+
+  .sportix-home .spx-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(8, 26, 44, 0.98),
+      rgba(8, 26, 44, 0.82) 58%,
+      rgba(8, 26, 44, 0.35)
+    );
+  }
+
+  .sportix-home .spx-hero-label {
+    font-size: 11px;
+  }
+
+  .sportix-home .spx-hero h1 {
+    font-size: clamp(34px, 9vw, 45px);
+
+    line-height: 1.05;
+  }
+
+  .sportix-home .spx-hero p {
+    max-width: 310px;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+  }
+
+  .sportix-home .spx-hero-buttons {
+    gap: 9px;
+  }
+
+  .sportix-home .spx-hero-buttons .spx-btn {
+    min-height: 39px;
+
+    padding: 9px 13px;
+
+    font-size: 12px;
+  }
+
+  .sportix-home .spx-hero-shape {
+    width: 40px;
+    height: 45%;
+  }
+
+  /* SEARCH BAR */
+
+  .sportix-home .spx-search {
+    width: 100%;
+
+    margin-top: -25px;
+    margin-bottom: 10px;
+  }
+
+  .sportix-home .spx-search .searchbar {
+    padding: 12px 10px;
+
+    gap: 12px;
+
+    border-radius: 13px;
+  }
+
+  .sportix-home .spx-search .searchbar > label,
+  .sportix-home .spx-search .searchbar-field {
+    padding: 0 6px;
+  }
+
+  .sportix-home .spx-search .searchbar input,
+  .sportix-home .spx-search .searchbar select {
+    font-size: 12px;
+
+    min-height: 30px;
+  }
+
+  /* BENEFITS */
+
+  .sportix-home .spx-benefits {
+    padding: 10px 7px;
+
+    gap: 10px 0;
+  }
+
+  .sportix-home .spx-benefit {
+    padding: 5px 7px;
+
+    gap: 7px;
+  }
+
+  .sportix-home .spx-benefit strong {
+    font-size: 11px;
+  }
+
+  .sportix-home .spx-benefit p {
+    font-size: 10px;
+  }
+
+  /* SECTION TITLES */
+
+  .sportix-home .spx-heading h2 {
+    font-size: 22px;
+  }
+
+  .sportix-home .spx-heading-center h2 {
+    font-size: 28px;
+  }
+
+  .sportix-home .spx-line {
+    width: 22px;
+  }
+
+  .sportix-home .spx-heading-line {
+    gap: 8px;
+  }
+
+  .sportix-home .spx-heading p {
+    padding-left: 0;
+
+    font-size: 12px;
+
+    margin-top: 5px;
+  }
+
+  .sportix-home .spx-section-row {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 8px;
+  }
+
+  /* SPORTS CARDS */
+
+  .sportix-home .spx-sports-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .sportix-home .spx-sport-card {
+    aspect-ratio: 1.25;
+  }
+
+  .sportix-home .spx-sport-label strong {
+    font-size: 16px;
+  }
+
+  /* VENUE CARDS */
+
+  .sportix-home .spx-venues .cards {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  .sportix-home .spx-venues .venue img,
+  .sportix-home .spx-venues .venue-card img {
+    height: 155px;
+  }
+
+  .sportix-home .spx-venues h3 {
+    font-size: 17px;
+  }
+
+  .sportix-home .spx-venues p {
+    font-size: 12px;
+  }
+
+  .sportix-home .spx-venues .pad,
+  .sportix-home .spx-venues .venue-card-body {
+    padding: 14px;
+  }
+
+  .sportix-home .spx-venues .btn {
+    min-height: 36px;
+
+    font-size: 12px;
+  }
+
+  /* HOW IT WORKS */
+
+  .sportix-home .spx-steps {
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 16px;
+
+    padding: 16px;
+  }
+
+  .sportix-home .spx-step {
+    flex-wrap: nowrap;
+
+    gap: 12px;
+  }
+
+  .sportix-home .spx-step-copy {
+    flex-basis: auto;
+  }
+
+  .sportix-home .spx-step-arrow {
+    display: none;
+  }
+
+  .sportix-home .spx-step-copy h3 {
+    font-size: 15px;
+  }
+
+  .sportix-home .spx-step-copy p {
+    font-size: 12px;
+  }
+
+  /* WHY CHOOSE SPORTIX */
+
+  .sportix-home .spx-why {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .sportix-home .spx-why-image {
+    height: 185px;
+  }
+
+  .sportix-home .spx-why-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 14px 10px;
+  }
+
+  .sportix-home .spx-why-item {
+    gap: 7px;
+  }
+
+  .sportix-home .spx-why-item strong {
+    font-size: 12px;
+  }
+
+  .sportix-home .spx-why-item p {
+    font-size: 11px;
+  }
+
+  /* VENUE PARTNER */
+
+  .sportix-home .spx-main > .spx-partner {
+    grid-template-columns: 1fr;
+
+    padding: 22px 5% 0;
+  }
+
+  .sportix-home .spx-partner h2 {
+    font-size: 24px;
+  }
+
+  .sportix-home .spx-partner-content > p {
+    font-size: 13px;
+  }
+
+  .sportix-home .spx-partner-features {
+    margin: 15px 0;
+  }
+
+  .sportix-home .spx-partner-features > div {
+    align-items: flex-start;
+  }
+
+  .sportix-home .spx-partner-features span {
+    font-size: 11px;
+  }
+
+  .sportix-home .spx-partner-buttons .spx-btn {
+    min-height: 35px;
+  }
+
+  .sportix-home .spx-dashboard-preview {
+    width: 92%;
+    max-width: 400px;
+
+    height: 185px;
+
+    margin: 25px auto -25px;
+  }
+
+  /* FUTURE MODULES */
+
+  .sportix-home .spx-future-grid {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .sportix-home .spx-future-card {
+    padding: 14px;
+
+    gap: 12px;
+  }
+
+  .sportix-home .spx-future-card h3 {
+    font-size: 14px;
+  }
+
+  .sportix-home .spx-future-card p {
+    font-size: 12px;
+  }
+
+  /* FAQ */
+
+  .sportix-home .spx-main > .spx-faq {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+  }
+
+  .sportix-home .spx-faq-image {
+    display: none;
+  }
+
+  .sportix-home .spx-faq-right {
+    gap: 8px;
+  }
+
+  .sportix-home .spx-faq-item summary {
+    padding: 12px 35px 12px 13px;
+
+    font-size: 12px;
+  }
+
+  /* FINAL CTA */
+
+  .sportix-home > .spx-ready {
+    flex-direction: column;
+
+    gap: 15px;
+
+    padding: 28px 5%;
+  }
+
+  .sportix-home .spx-ready-image {
+    width: 100%;
+  }
+
+  .sportix-home .spx-ready-overlay {
+    background: rgba(11, 29, 51, 0.88);
+  }
+
+  .sportix-home .spx-ready h2 {
+    font-size: 25px;
+  }
+
+  .sportix-home .spx-ready p {
+    font-size: 12px;
+  }
+
+  .sportix-home .spx-ready .spx-btn {
+    min-height: 39px;
+  }
+
+  /* FOOTER */
+
+  .sportix-home > footer {
+    padding: 24px 5% 18px;
+  }
+
+  .sportix-home > footer .footer-top {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+  }
+
+  .sportix-home > footer .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* ==================================================
+   23. SMALL MOBILE DEVICES
+================================================== */
+
+@media (max-width: 360px) {
+
+  .sportix-home .spx-hero h1 {
+    font-size: 32px;
+  }
+
+  .sportix-home .spx-hero-label {
+    font-size: 10px;
+  }
+
+  .sportix-home .spx-hero-buttons .spx-btn {
+    font-size: 11px;
+    padding-inline: 10px;
+  }
+
+  .sportix-home .spx-why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sportix-home .spx-partner-features {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+  }
+
+  .sportix-home .spx-heading-center .spx-heading-line {
+    gap: 8px;
+  }
+
+}
+
+/* ==================================================
+   24. ACCESSIBILITY
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sportix-home *,
+  .sportix-home *::before,
+  .sportix-home *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}
+
+/* ==================================================
+   END OF SPORTIX HOME.CSS
+================================================== */
